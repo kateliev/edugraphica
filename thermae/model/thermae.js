@@ -59,6 +59,7 @@ export function createThermae({ registry, M, t }) {
     water: std('#2f8cae', { roughness: .06, metalness: .05, transparent: true, opacity: .8, side: THREE.FrontSide }),
     tile: std('#b65f43', { roughness: .85 }),                                                                  // roof tiles
     paving: std('#cbbfa7', { roughness: 1 }),
+    bronze: std('#8d6b3c', { roughness: .4, metalness: .6 }),                                                 // fountain spouts
     brick: std('#ad6a4e', { roughness: .9 }),                                                                  // hypocaust floor and pillars, furnaces
     earth: std('#b49e80', { roughness: 1 }),                                                                   // the fill under the unheated rooms
     fire: std('#3a1d10', { emissive: '#ff7426', emissiveIntensity: 1.4 }),
@@ -273,8 +274,8 @@ export function createThermae({ registry, M, t }) {
   slab('shops', 'floor', 'base', rect(-28.8, .8, 28.8, 5.3), H.street - .3, H.street);
   roof('shops', -31.2, -.6, 31.2, 5.3, 5.85, 6.9, 'z');
 
-  // basilica hall (B) to the frigidarium (F): three arches
-  W(-16.5, 20.5, 16.5, 20.5, 1.8, H.fr, [{ at: 0, w: 6, h: 6, arch: true }, { at: -10.5, w: 3.6, h: 5, arch: true }, { at: 10.5, w: 3.6, h: 5, arch: true }]);
+  // basilica hall (B) to the frigidarium (F): two arches near the ends; the middle is solid, with a fountain (Fig. 8a, no. 10)
+  W(-16.5, 20.5, 16.5, 20.5, 1.8, H.fr, [{ at: -10.5, w: 3.6, h: 5, arch: true }, { at: 10.5, w: 3.6, h: 5, arch: true }]);
   slab('basilica', 'floor', 'base', rect(-28.8, 6.7, 28.8, 19.6), -.3, 0);
   barrel('basilica', 'x', 13.15, 6.45, -30, 30, H.bas, .9);
 
@@ -440,6 +441,43 @@ export function createThermae({ registry, M, t }) {
     put('pools', 'water', 'base', w);
   }
   half(-1); half(1);
+
+  /* =====================================================================
+     FOUNTAINS AND BASINS: the water points numbered on Vacheva 2008, Fig. 8a ("with the fountains and the
+     alvei marked"), each where it is drawn. The plan numbers only what was documented, so the list is not
+     symmetrical. Nos. 1, 2, 4, 5 are the four pools of the cold and warm rooms, 33 and 34 the basins (labra)
+     of the apodyteria; the other 28 stand at walls and are shown as wall fountains (their form is a guess:
+     documentation/varna-thermae-sources.md).
+     ===================================================================== */
+  // [no., plan x, plan z on the wall face, facing x, facing z (into the room)]
+  const FOUNTAINS = [[3, 16.5, 22, -1, 0], [6, -6.6, 21.4, 0, 1], [7, 8, 21.4, 0, 1], [8, -5.6, 31.4, 0, -1], [9, 5.2, 31.4, 0, -1],
+    [10, 0, 21.4, 0, 1], [11, -4.9, 33.2, 0, 1], [12, 5.2, 33.2, 0, 1], [13, 0, 43.2, 0, -1], [14, 0, 45, 0, 1], [15, 21.7, 45, 0, 1],
+    [16, 27.8, 45, 0, 1], [17, 29, 57, -1, 0], [18, 20.5, 57, 1, 0], [19, 37.5, 22.6, -1, 0], [20, -31.8, 43.2, 0, -1], [21, -37.5, 24.7, 1, 0],
+    [22, -36.5, 19.6, 0, -1], [23, -31.2, 4.5, -1, 0], [24, 31.2, 4.2, 1, 0], [25, 11.5, 6.7, 0, 1], [26, 28.8, 17.1, -1, 0], [27, -28.8, 17.6, 1, 0],
+    [28, 28.8, 8.3, -1, 0], [29, -17.6, 45, 0, 1], [30, -31.3, 45, 0, 1], [31, -29, 56.4, 1, 0], [32, -20.5, 56.3, -1, 0]];
+  // A marble basin on a foot against the wall, a bronze spout above it, a thin stream between.
+  function fountain(x, z, fx, fz) {
+    const y = z < 9.6 && Math.abs(x) > 30 ? H.street : 0;   // the upper floor of the entrance halls
+    const at = (mat, g) => { g.rotateY(Math.atan2(fx, fz)); g.translate(x, y, z - ZC); put('pools', mat, 'base', g); };
+    const half = (r, y0, y1) => {   // a half-disc against the wall (local z ≥ 0 is the room)
+      const sh = new THREE.Shape(); sh.moveTo(r, 0); sh.absarc(0, 0, r, 0, -Math.PI, true); sh.lineTo(r, 0);
+      const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 20 }); g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); return g;
+    };
+    at('basin', new THREE.BoxGeometry(.34, .62, .3).translate(0, .31, .17));
+    at('basin', half(.62, .62, .86));
+    const w = new THREE.CircleGeometry(.54, 20, Math.PI, Math.PI); w.rotateX(-Math.PI / 2); w.translate(0, .87, 0); at('water', w);   // the half on the room side
+    at('bronze', new THREE.CylinderGeometry(.035, .035, .24, 8).rotateX(Math.PI / 2).translate(0, 1.5, .12));
+    at('water', new THREE.CylinderGeometry(.018, .018, .62, 6).translate(0, 1.18, .22));
+  }
+  for (const [, x, z, fx, fz] of FOUNTAINS) fountain(x, z, fx, fz);
+  // shallow marble trays without a drain in front of the pools of the frigidarium and the tepidarium, and a square
+  // one round the labrum of the west apodyterium (found in the 1990s soundings: Vacheva 2008)
+  function tray(x0, z0, x1, z1) {
+    slab('pools', 'basin', 'base', rect(x0, z0, x1, z1), -.05, .015);
+    for (const [ax, az, bx, bz] of [[x0, z0, x1, z0], [x1, z0, x1, z1], [x1, z1, x0, z1], [x0, z1, x0, z0]]) W(ax, az, bx, bz, .1, .1, [], { y0: -.05, part: 'pools', mat: 'basin' });
+  }
+  for (const s of [-1, 1]) for (const [z0, z1] of [[22.6, 30.2], [35.4, 42.4]]) tray(Math.min(s * 12.5, s * 13.9), z0, Math.max(s * 12.5, s * 13.9), z1);
+  tray(-31.2, 30.7, -28, 33.9);
 
   // north portico on the street (Vacheva 2008: stylobate with column bases 0.60 m for shafts of 0.48 m, 3.20 m apart)
   slab('portico', 'stone', 'base', rect(-40.7, -4.8, 40.7, -3.3), H.found, H.street + .3);

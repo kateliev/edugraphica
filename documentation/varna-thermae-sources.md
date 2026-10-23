@@ -102,3 +102,27 @@ museum board draws barrel vaults with a lunette window); the latrine placed insi
 level of the side streets; the hypocaust depth, pillar size and spacing (typical Roman values, not measured
 here); where the furnaces stand; the vaulted service galleries and drains of the service floor (Fig. 8b) are
 not modelled yet.
+
+## Fountains and pools (Vacheva 2008, Fig. 8a)
+
+Fig. 8a is captioned "plan of the bath floor with the fountains and the *alvei* (pools) marked" and numbers
+34 points. The article does not give the key, and her paper on them ("The fountains in the thermae of Odessos",
+*Cura Aquarum in Sicilia*, Leiden 2000, 197–200) has not been read yet. The model places every point where it
+is drawn (to ±1 m, read on a metre grid over the scan); it does **not** mirror them, because the plan numbers
+only what was documented and is not symmetrical.
+
+| Nos. | Where | In the model | How sure |
+|---|---|---|---|
+| 1, 2, 4, 5 | the four pools at the ends of the frigidarium (2, 5) and the tepidarium (1, 4) | the pools | **Certain**: the pools are excavated |
+| — | shallow marble trays without a drain in front of those four pools | marble trays with a low rim | **Certain**: proven in the 1990s soundings (Vacheva 2008, p. 343–344) |
+| 33 | centre of the west apodyterium | fountain basin (*labrum*) on a foot, in a square marble tray | **Certain**: the tray and a floor drain from the labrum were found (Vacheva 2008, p. 344) |
+| 34 | centre of the east apodyterium | the same basin, no tray | **Drawn on the plan**; the text names only the west one |
+| 3, 6–32 (28 points) | at walls: entrance halls (23, 24), basilica north wall (25) and ends (26, 27, 28), frigidarium north (6, 10, 7) and south walls (8, 9) and its NE corner (3), tepidarium north wall (11, 12), the pier between tepidarium and caldarium (13, 14), apodyteria corners (19, 20, 21, 22), north walls of the heated rooms (15, 16, 29, 30), dividing walls of the heated rooms II and II′ (17, 18, 31, 32) | wall fountains: a half-round marble basin on a foot, a bronze spout, a thin stream | **Places**: drawn on the plan. **Form**: a guess — the plan does not show what each was (wall fountain, basin, small pool); to be checked in Vacheva 2000 |
+
+Not on the plan's numbers: the pools in the two side niches and in the apse of the caldarium (drawn in Fig. 8a
+and on the museum board; the apse pool is the board's "semicircular pool"). The article says nothing was found
+of how they were drained.
+
+Change made to fit the plan: the wall between the basilica hall and the frigidarium is solid in the middle
+(fountain no. 10 stands there); the model's earlier central arch was an invention and is gone. The two
+passages near its ends stay.
