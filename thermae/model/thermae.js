@@ -60,6 +60,7 @@ export function createThermae({ registry, M, t }) {
     tile: std('#b65f43', { roughness: .85 }),                                                                  // roof tiles
     paving: std('#cbbfa7', { roughness: 1 }),
     bronze: std('#8d6b3c', { roughness: .4, metalness: .6 }),                                                 // fountain spouts
+    marble: std('#f1ece3', { roughness: .45 }),                                                                // statues
     brick: std('#ad6a4e', { roughness: .9 }),                                                                  // hypocaust floor and pillars, furnaces
     earth: std('#b49e80', { roughness: 1 }),                                                                   // the fill under the unheated rooms
     fire: std('#3a1d10', { emissive: '#ff7426', emissiveIntensity: 1.4 }),
@@ -446,30 +447,70 @@ export function createThermae({ registry, M, t }) {
      FOUNTAINS AND BASINS: the water points numbered on Vacheva 2008, Fig. 8a ("with the fountains and the
      alvei marked"), each where it is drawn. The plan numbers only what was documented, so the list is not
      symmetrical. Nos. 1, 2, 4, 5 are the four pools of the cold and warm rooms, 33 and 34 the basins (labra)
-     of the apodyteria; the other 28 stand at walls and are shown as wall fountains (their form is a guess:
-     documentation/varna-thermae-sources.md).
+     of the apodyteria. The other 28 stand at walls; what each looked like is not known yet, so each takes a
+     form by analogy with other Roman baths, chosen by the room (documentation/varna-thermae-sources.md):
+       lion   cold rooms: water from a lion's head into a marble trough (lion-head spouts of baths and fountain-houses)
+       niche  the curved ends of the basilica: a fountain niche (nymphaeum) with a marble statue over a basin
+       labrum the hot and warm rooms by the central pier: a round basin on a foot (Pompeii, Forum Baths; Vitruvius 5.10)
+       spout  heated rooms: a basin under a bronze spout on a bronze plate, for pouring warm water
+       basin  entrances, apodyteria, basilica: a plain basin under a pipe, for hands and feet
      ===================================================================== */
-  // [no., plan x, plan z on the wall face, facing x, facing z (into the room)]
-  const FOUNTAINS = [[3, 16.5, 22, -1, 0], [6, -6.6, 21.4, 0, 1], [7, 8, 21.4, 0, 1], [8, -5.6, 31.4, 0, -1], [9, 5.2, 31.4, 0, -1],
-    [10, 0, 21.4, 0, 1], [11, -4.9, 33.2, 0, 1], [12, 5.2, 33.2, 0, 1], [13, 0, 43.2, 0, -1], [14, 0, 45, 0, 1], [15, 21.7, 45, 0, 1],
-    [16, 27.8, 45, 0, 1], [17, 29, 57, -1, 0], [18, 20.5, 57, 1, 0], [19, 37.5, 22.6, -1, 0], [20, -31.8, 43.2, 0, -1], [21, -37.5, 24.7, 1, 0],
-    [22, -36.5, 19.6, 0, -1], [23, -31.2, 4.5, -1, 0], [24, 31.2, 4.2, 1, 0], [25, 11.5, 6.7, 0, 1], [26, 28.8, 17.1, -1, 0], [27, -28.8, 17.6, 1, 0],
-    [28, 28.8, 8.3, -1, 0], [29, -17.6, 45, 0, 1], [30, -31.3, 45, 0, 1], [31, -29, 56.4, 1, 0], [32, -20.5, 56.3, -1, 0]];
-  // A marble basin on a foot against the wall, a bronze spout above it, a thin stream between.
-  function fountain(x, z, fx, fz) {
+  // [no., plan x, plan z on the wall face, facing x, facing z (into the room), form]
+  const FOUNTAINS = [[3, 16.5, 22, -1, 0, 'lion'], [6, -6.6, 21.4, 0, 1, 'lion'], [7, 8, 21.4, 0, 1, 'lion'], [8, -5.6, 31.4, 0, -1, 'lion'],
+    [9, 5.2, 31.4, 0, -1, 'lion'], [10, 0, 21.4, 0, 1, 'lion'], [11, -4.9, 33.2, 0, 1, 'spout'], [12, 5.2, 33.2, 0, 1, 'spout'],
+    [13, 0, 43.2, 0, -1, 'labrum'], [14, 0, 45, 0, 1, 'labrum'], [15, 21.7, 45, 0, 1, 'spout'], [16, 27.8, 45, 0, 1, 'spout'],
+    [17, 29, 57, -1, 0, 'spout'], [18, 20.5, 57, 1, 0, 'spout'], [19, 37.5, 22.6, -1, 0, 'basin'], [20, -31.8, 43.2, 0, -1, 'basin'],
+    [21, -37.5, 24.7, 1, 0, 'basin'], [22, -36.5, 19.6, 0, -1, 'basin'], [23, -31.2, 4.5, -1, 0, 'basin'], [24, 31.2, 4.2, 1, 0, 'basin'],
+    [25, 11.5, 6.7, 0, 1, 'basin'], [26, 28.8, 17.1, -1, 0, 'niche'], [27, -28.8, 17.6, 1, 0, 'niche'], [28, 28.8, 8.3, -1, 0, 'niche'],
+    [29, -17.6, 45, 0, 1, 'spout'], [30, -31.3, 45, 0, 1, 'spout'], [31, -29, 56.4, 1, 0, 'spout'], [32, -20.5, 56.3, -1, 0, 'spout']];
+  // Built in its own frame: the wall face at z = 0, the room towards +z, the floor at y = 0.
+  function fountain(x, z, fx, fz, form) {
     const y = z < 9.6 && Math.abs(x) > 30 ? H.street : 0;   // the upper floor of the entrance halls
     const at = (mat, g) => { g.rotateY(Math.atan2(fx, fz)); g.translate(x, y, z - ZC); put('pools', mat, 'base', g); };
-    const half = (r, y0, y1) => {   // a half-disc against the wall (local z ≥ 0 is the room)
+    const half = (r, y0, y1) => {   // a half-disc against the wall
       const sh = new THREE.Shape(); sh.moveTo(r, 0); sh.absarc(0, 0, r, 0, -Math.PI, true); sh.lineTo(r, 0);
       const g = new THREE.ExtrudeGeometry(sh, { depth: y1 - y0, bevelEnabled: false, curveSegments: 20 }); g.rotateX(-Math.PI / 2); g.translate(0, y0, 0); return g;
     };
-    at('basin', new THREE.BoxGeometry(.34, .62, .3).translate(0, .31, .17));
-    at('basin', half(.62, .62, .86));
-    const w = new THREE.CircleGeometry(.54, 20, Math.PI, Math.PI); w.rotateX(-Math.PI / 2); w.translate(0, .87, 0); at('water', w);   // the half on the room side
-    at('bronze', new THREE.CylinderGeometry(.035, .035, .24, 8).rotateX(Math.PI / 2).translate(0, 1.5, .12));
-    at('water', new THREE.CylinderGeometry(.018, .018, .62, 6).translate(0, 1.18, .22));
+    const surface = (r, h) => { const w = new THREE.CircleGeometry(r, 20, Math.PI, Math.PI); w.rotateX(-Math.PI / 2); w.translate(0, h, 0); at('water', w); };
+    const stream = (top, bottom, zz) => at('water', new THREE.CylinderGeometry(.02, .02, top - bottom, 6).translate(0, (top + bottom) / 2, zz));
+    const box = (mat, w, h, d, cx, cy, cz) => at(mat, new THREE.BoxGeometry(w, h, d).translate(cx, cy, cz));
+    const cyl = (mat, r0, r1, h, cy, cz = 0, seg = 16) => at(mat, new THREE.CylinderGeometry(r0, r1, h, seg).translate(0, cy, cz));
+    if (form === 'lion') {   // marble panel, lion's head, a trough standing on the floor
+      box('stone', 1.3, 2.0, .12, 0, 1.0, .06);
+      at('basin', half(.75, 0, .62)); surface(.66, .63);
+      at('marble', new THREE.CylinderGeometry(.33, .33, .09, 28).rotateX(Math.PI / 2).translate(0, 1.42, .165));   // mane
+      at('marble', new THREE.SphereGeometry(.17, 18, 12).scale(1, 1.05, .8).translate(0, 1.42, .24));               // head
+      box('marble', .15, .11, .14, 0, 1.34, .36);                                                                    // muzzle, the open mouth below
+      stream(1.31, .63, .4);
+    } else if (form === 'niche') {   // aedicula: two columns, an arched pediment, a statue on a plinth over a basin
+      box('stone', 2.4, 3.6, .2, 0, 1.8, .1);                                                             // back panel
+      for (const d of [-1, 1]) at('stone', new THREE.CylinderGeometry(.13, .15, 2.7, 16).translate(d * .95, 1.55, .55));
+      box('stone', 2.5, .3, .75, 0, 3.05, .4);                                                            // entablature
+      const arch = new THREE.Shape(); arch.moveTo(-1.25, 0); arch.lineTo(1.25, 0); arch.absellipse(0, 0, 1.25, .55, 0, Math.PI, false);
+      at('stone', new THREE.ExtrudeGeometry(arch, { depth: .75, bevelEnabled: false, curveSegments: 16 }).translate(0, 3.2, .025));   // arched pediment, flush on the entablature
+      at('basin', half(1.1, 0, .6)); surface(1.0, .56);
+      box('marble', .7, .55, .5, 0, .875, .35);                                                           // plinth
+      at('marble', new THREE.CylinderGeometry(.17, .27, 1.2, 14).translate(0, 1.75, .35));                // the statue: draped body
+      at('marble', new THREE.CylinderGeometry(.15, .18, .2, 14).translate(0, 2.42, .35));                 // shoulders
+      at('marble', new THREE.SphereGeometry(.12, 14, 10).translate(0, 2.62, .35));                         // head
+      at('marble', new THREE.CylinderGeometry(.045, .05, .55, 8).rotateZ(.5).translate(.28, 2.2, .38));   // an arm holding out a bowl
+      at('marble', new THREE.CylinderGeometry(.09, .05, .05, 12).translate(.42, 2.0, .4));
+      at('bronze', new THREE.CylinderGeometry(.03, .03, .2, 8).rotateX(Math.PI / 2).translate(0, .75, .7)); stream(.75, .56, .8);
+    } else if (form === 'labrum') {   // free-standing round basin on a foot, 1.6 m out from the wall, a low jet in the middle
+      const c = 1.6;
+      cyl('basin', .28, .38, .82, .41, c, 20);
+      at('basin', new THREE.CylinderGeometry(1.0, .5, .3, 32).translate(0, .97, c));
+      const w = new THREE.CircleGeometry(.9, 32); w.rotateX(-Math.PI / 2); w.translate(0, 1.125, c); at('water', w);   // just above the solid bowl
+      at('water', new THREE.CylinderGeometry(.025, .04, .32, 8).translate(0, 1.26, c));
+    } else {   // spout / basin: a half-round basin on a foot under a pipe; the warm rooms' spout sits on a bronze plate
+      box('basin', .34, .62, .3, 0, .31, .17);
+      at('basin', half(.62, .62, .86)); surface(.54, .87);
+      if (form === 'spout') { box('bronze', .36, .36, .03, 0, 1.5, .015); at('bronze', new THREE.CylinderGeometry(.045, .03, .26, 10).rotateX(Math.PI / 2).translate(0, 1.5, .14)); }
+      else at('bronze', new THREE.CylinderGeometry(.035, .035, .24, 8).rotateX(Math.PI / 2).translate(0, 1.5, .12));
+      stream(1.48, .87, .24);
+    }
   }
-  for (const [, x, z, fx, fz] of FOUNTAINS) fountain(x, z, fx, fz);
+  for (const [, x, z, fx, fz, form] of FOUNTAINS) fountain(x, z, fx, fz, form);
   // shallow marble trays without a drain in front of the pools of the frigidarium and the tepidarium, and a square
   // one round the labrum of the west apodyterium (found in the 1990s soundings: Vacheva 2008)
   function tray(x0, z0, x1, z1) {

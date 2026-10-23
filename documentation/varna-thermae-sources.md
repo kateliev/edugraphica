@@ -27,8 +27,8 @@ P. Georgiev (with K. Vacheva), "Architectural and Archaeological Problems of the
 *Ancient Bulgaria*, Nottingham 1983, 155ff.; K. Vacheva, „Входовете в римските терми на Одесос",
 *Археология* XXVIII/1, 1986, 1–8; „Засводявания в opus mixtum в термите на Одесос", *Археология* XXXI/3, 1989,
 15–19; "The Chimney System in the Roman Thermae of Odessos", Varna 1996; „Отоплението на римските терми на
-Одесос", Varna 2006, 56–68; "The fountains in the thermae of Odessos", *Cura Aquarum in Sicilia*, Leiden 2000,
-197–200; "The Window Elements from the Roman Public Buildings in Bulgaria", Strumica 2009, 105–118.
+Одесос", Varna 2006, 56–68; "The fountains of the thermae of Odessos", *Cura Aquarum in Sicilia*, Leiden 2000,
+195–200; "The Window Elements from the Roman Public Buildings in Bulgaria", Strumica 2009, 105–118.
 
 Copies of both Vacheva articles and crops of the plans: `documentation/private/thermae/` (local only).
 
@@ -106,8 +106,12 @@ not modelled yet.
 ## Fountains and pools (Vacheva 2008, Fig. 8a)
 
 Fig. 8a is captioned "plan of the bath floor with the fountains and the *alvei* (pools) marked" and numbers
-34 points. The article does not give the key, and her paper on them ("The fountains in the thermae of Odessos",
-*Cura Aquarum in Sicilia*, Leiden 2000, 197–200) has not been read yet. The model places every point where it
+34 points. The article does not give the key. Her paper on them has not been read yet: K. Vatcheva, "The
+fountains of the thermae of Odessos", in G. C. M. Jansen (ed.), *Cura Aquarum in Sicilia* (Proceedings of the
+10th International Congress on the History of Water Management and Hydraulic Engineering in the Mediterranean
+Region, Syracuse 1998), BABESCH Supplement 6, Leiden: Peeters 2000, pp. 195–200 (library catalogues; her own
+note in Vacheva 2008 gives 197–200). Print only, not online (Peeters, ISBN 978-90-429-0915-1).
+The model places every point where it
 is drawn (to ±1 m, read on a metre grid over the scan); it does **not** mirror them, because the plan numbers
 only what was documented and is not symmetrical.
 
@@ -117,7 +121,33 @@ only what was documented and is not symmetrical.
 | — | shallow marble trays without a drain in front of those four pools | marble trays with a low rim | **Certain**: proven in the 1990s soundings (Vacheva 2008, p. 343–344) |
 | 33 | centre of the west apodyterium | fountain basin (*labrum*) on a foot, in a square marble tray | **Certain**: the tray and a floor drain from the labrum were found (Vacheva 2008, p. 344) |
 | 34 | centre of the east apodyterium | the same basin, no tray | **Drawn on the plan**; the text names only the west one |
-| 3, 6–32 (28 points) | at walls: entrance halls (23, 24), basilica north wall (25) and ends (26, 27, 28), frigidarium north (6, 10, 7) and south walls (8, 9) and its NE corner (3), tepidarium north wall (11, 12), the pier between tepidarium and caldarium (13, 14), apodyteria corners (19, 20, 21, 22), north walls of the heated rooms (15, 16, 29, 30), dividing walls of the heated rooms II and II′ (17, 18, 31, 32) | wall fountains: a half-round marble basin on a foot, a bronze spout, a thin stream | **Places**: drawn on the plan. **Form**: a guess — the plan does not show what each was (wall fountain, basin, small pool); to be checked in Vacheva 2000 |
+| 3, 6–10 | frigidarium (cold): north wall (6, 10, 7), south wall (8, 9), NE corner (3) | **lion fountain**: water from a marble lion's head on a marble panel into a trough | Place: plan. Form: **analogy** (lion-head spouts of baths and fountain-houses) |
+| 26, 27, 28 | the curved niches at the ends of the basilica hall | **fountain niche (nymphaeum)**: two columns, an arched top, a marble statue on a plinth over a basin | Place: plan; the curved niches are drawn there. Form: **analogy**. The statue is generic: statues of Hygieia, Asclepius, Hercules, Nike and Mercury were found in the thermae, but where they stood is not known |
+| 13, 14 | the pier between the tepidarium (13) and the caldarium (14) | **labrum**: a round marble basin on a foot, 1.6 m out from the wall, a low jet | Place: plan. Form: **analogy** (Pompeii, Forum Baths; Vitruvius 5.10) |
+| 11, 12, 15–18, 29–32 | tepidarium north wall (11, 12); north walls (15, 16, 29, 30) and dividing walls (17, 18, 31, 32) of the heated rooms | **warm-water spout**: a bronze spout on a bronze plate over a half-round basin, for pouring water over yourself | Place: plan. Form: **analogy** |
+| 19–25 | entrance halls (23, 24), basilica north wall (25), apodyteria corners (19–22) | **plain basin** under a pipe, for hands and feet | Place: plan. Form: **analogy** (the simplest type) |
+
+### The forms by analogy
+
+The 28 wall points have known places but unknown forms, so for this educational model each takes a form well
+documented in other Roman baths, chosen by the kind of room it stands in. Every one is a reconstruction by
+analogy, to be replaced by what Vatcheva 2000 describes once it has been read; the site texts should say so.
+
+- **Labrum** in the hot room: Vitruvius, *De architectura* 5.10.4 — the labrum stands in a space of its own
+  (*schola labri*) and should be lit from above so that people waiting round it cast no shadow on it
+  ([text, Gwilt's translation](https://penelope.uchicago.edu/Thayer/E/Roman/Texts/Vitruvius/5*.html)).
+  Pompeii, Forum Baths (VII.5.24): a large marble labrum in the apse of the caldarium; bronze letters on its
+  rim (CIL X 817) say the duumvirs Cn. Melissaeus Aper and M. Staius Rufus had it made at public cost,
+  5,250 sesterces, in AD 3–4 ([pompeii.pictures](https://pompeii.pictures/R7/7%2005%2024%20quickie.htm)).
+- **Cold-water labrum and basins**: at the Roman fort of Newstead (Scotland) a small apse of the bath
+  opposite the warm bath held a labrum of cold water to pour over the bather
+  ([curlesnewstead.org.uk](https://curlesnewstead.org.uk/96.htm)).
+- **Lion-head spouts**: a usual way to bring water into basins in baths and public fountain-houses; e.g. a
+  marble lion's head from Antioch with a funnel at the back for a lead pipe through the open mouth
+  ([RISD Museum](https://risdmuseum.org/art-design/collection/lions-head-waterspout-14039)). Modelled here
+  as a simple stylised mask.
+- **Fountain niche (nymphaeum)** with a statue: the common Roman form of a decorated fountain; no direct bath
+  example was looked up yet — the weakest of the analogies.
 
 Not on the plan's numbers: the pools in the two side niches and in the apse of the caldarium (drawn in Fig. 8a
 and on the museum board; the apse pool is the board's "semicircular pool"). The article says nothing was found
