@@ -20,12 +20,12 @@
     "structure": "Structure"
   },
   "controls": {
-    "roofs": "Roofs",
-    "roofsTitle": "Show or take off the vaults and roofs",
+    "floors": "Floors",
     "section": "Section",
     "sectionTitle": "Cut the building in half along its axis",
     "people": "People",
-    "peopleTitle": "Show people for scale (1.70 m tall)"
+    "peopleTitle": "Show people for scale (1.70 m tall)",
+    "underground": "Underground"
   },
   "parts": {
     "portico": {
@@ -61,11 +61,20 @@
     "praefurnium": {
       "name": "Praefurnium and south terrace"
     },
+    "hypocaust": {
+      "name": "Hypocaust"
+    },
     "latrines": {
       "name": "Latrines"
     },
     "walls": {
       "name": "Walls"
     }
+  },
+  "levels": {
+    "whole": "Whole building",
+    "vaults": "Without the vaults",
+    "plan": "Floor plan",
+    "service": "Service floor"
   }
 }

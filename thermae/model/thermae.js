@@ -15,9 +15,9 @@
 // material per kind of surface (walls, vault outside, vault inside, floors, stone, water, tiles), so an ink-line
 // or flat-tone renderer can tell them apart.
 import * as THREE from 'three';
-import { mergeBufferGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V3, UP, rnd, gridGeo } from '../../assets/js/explorer/geometry.js';
-import { addSurfaceNoise } from '../../assets/js/explorer/surface.js';
+import { addSurfaceNoise, addCutCap } from '../../assets/js/explorer/surface.js';
 
 const ZC = 34;   // plan z of the world origin
 // Heights (bath floor = 0). South ground and the terrace from Vacheva 1985, plate I.2; spring = where a vault starts.
@@ -34,12 +34,11 @@ const H = {
   cal: 10,       // caldarium (crown 17.5, about 21 m above the south ground)
   sr: 4.8,       // the south rooms and their apses (cornice ≈ 4.6)
 };
-const LIFT = [0, 14, 0];   // exploded view: vaults and roofs lift off
 
 // Plan ground height at z: the town slopes down to the south (to the sea).
 export const groundAt = z => z <= 0 ? H.street : z <= 61.2 ? H.street + (H.south - H.street) * z / 61.2 : Math.max(H.south - Math.max(0, z - 80) * .025, -9);
 
-export function createThermae({ registry }) {
+export function createThermae({ registry, M, t }) {
   // The explorer builds the model before the stage, which switches three.js to sRGB colour management.
   // Switch it here already, so the colours below are read as the sRGB values they are (else they come out pale).
   THREE.ColorManagement.legacyMode = false;
@@ -49,18 +48,25 @@ export function createThermae({ registry }) {
      MATERIALS
      ===================================================================== */
   const cut = { cut: 'sec' };   // the section view clips these (registry.setCut)
-  const std = (color, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .9, side: THREE.DoubleSide, clipShadows: true, ...o }); m.userData = { ...cut }; return m; };
+  const std = (color, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .9, clipShadows: true, ...o }); m.userData = { ...cut }; return m; };
   const MAT = {
     wall: addSurfaceNoise(std('#e2cbb0'), { mottle: .45, color: .05, rough: .06, wave: 0, peel: 0 }),          // lime-plastered masonry (opus mixtum under it)
-    vaultOut: addSurfaceNoise(std('#d4a183'), { mottle: .5, color: .06, rough: .06, wave: 0, peel: 0 }),      // the mortar skin over the vaults
-    vaultIn: std('#f2ebe0', { roughness: .95 }),                                                               // plastered ceilings
+    vaultOut: addSurfaceNoise(std('#d4a183', { side: THREE.DoubleSide }), { mottle: .5, color: .06, rough: .06, wave: 0, peel: 0 }),   // the mortar skin over the vaults
+    vaultIn: std('#f2ebe0', { roughness: .95, side: THREE.DoubleSide }),                                       // plastered ceilings
     floor: std('#ebe7df', { roughness: .75, envMapIntensity: .45 }),                                           // marble (little sky in it: most floors are indoors)
     stone: addSurfaceNoise(std('#d8cdb9'), { mottle: .5, color: .05, rough: .06, wave: 0, peel: 0 }),         // dressed stone: terrace, steps, columns
     basin: std('#cfd9dc', { roughness: .4 }),                                                                  // grey-white marble of the pools
     water: std('#2f8cae', { roughness: .06, metalness: .05, transparent: true, opacity: .8, side: THREE.FrontSide }),
     tile: std('#b65f43', { roughness: .85 }),                                                                  // roof tiles
     paving: std('#cbbfa7', { roughness: 1 }),
+    brick: std('#ad6a4e', { roughness: .9 }),                                                                  // hypocaust floor and pillars, furnaces
+    earth: std('#b49e80', { roughness: 1 }),                                                                   // the fill under the unheated rooms
+    fire: std('#3a1d10', { emissive: '#ff7426', emissiveIntensity: 1.4 }),
   };
+  // Cut faces. Walls, floors and every other closed solid get a true cut face drawn on the cutting plane
+  // (CUT FACES below); the vault shells, which are not closed, show their inside in the same colour.
+  const CUT = '#b39478';
+  addCutCap(MAT.vaultOut, CUT); addCutCap(MAT.vaultIn, CUT);
 
   /* =====================================================================
      BUCKETS: every piece goes into (part, material, role); one merged mesh each.
@@ -76,6 +82,7 @@ export function createThermae({ registry }) {
   const put = (part, mat, role, g) => { const k = `${part}|${mat}|${role}`; (buckets.get(k) || buckets.set(k, []).get(k)).push(prep(g)); };
 
   // ---- geometry helpers (plan coordinates in, world out)
+  const CREASE = Math.PI / 6;   // faces meeting at less than this share their normals
   const rect = (x0, z0, x1, z1) => [[x0, z0], [x1, z0], [x1, z1], [x0, z1]];
   const arc = (cx, cz, r, a0, a1, n = 32) => [...Array(n + 1)].map((_, i) => { const a = a0 + (a1 - a0) * i / n; return [cx + r * Math.cos(a), cz + r * Math.sin(a)]; });
   const v2 = ([x, z]) => new THREE.Vector2(x, ZC - z);
@@ -86,7 +93,7 @@ export function createThermae({ registry }) {
     for (const h of holes) s.holes.push(new THREE.Path(h.map(v2)));
     const g = new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false });
     g.rotateX(-Math.PI / 2); g.translate(0, y0, 0);
-    put(part, mat, role, g);
+    put(part, mat, role, toCreasedNormals(g, CREASE));   // curved sides shade smoothly (no facets), corners stay sharp
   }
   // Flat sheet facing up (water surfaces).
   function sheet(part, mat, pts, y) {
@@ -109,7 +116,7 @@ export function createThermae({ registry }) {
     const g = new THREE.ExtrudeGeometry(shape, { depth: t, bevelEnabled: false, curveSegments: 32 });
     g.translate(0, 0, -t / 2);
     g.rotateY(Math.atan2(-(bz - az), bx - ax)); g.translate(ax, 0, az - ZC);
-    return g;
+    return toCreasedNormals(g, CREASE);   // smooth arches and lunettes
   }
   // Straight wall on its centre line a→b, thickness t, from y0 up to y1.
   // holes: [{ at, w, y = 0, h, arch, ry }] — at = plan x (wall along x) or z (wall along z) of the opening's centre.
@@ -297,11 +304,37 @@ export function createThermae({ registry }) {
   gable(-8.7, 60.6, 8.7, 60.6, 1.2, H.cal, 8.4, { w: 5, y: H.cal + 1, h: 2 });
 
   // praefurnium: the furnace corridor under the south terrace, round the three apses (Vacheva 1985: 101 m long)
-  const ae = R => Math.asin(7.3 / R);
-  const terrace = [[-50.5, 60.6], [-42, 60.6], [-42, 58], [42, 58], [42, 60.6], [50.5, 60.6], [50.5, 67.3],
-    ...arc(35.25, 60, 10.4, ae(10.4), Math.PI - ae(10.4), 24), ...arc(0, 60, 12.2, ae(12.2), Math.PI - ae(12.2), 32),
-    ...arc(-35.25, 60, 10.4, ae(10.4), Math.PI - ae(10.4), 24), [-50.5, 67.3]];
-  slab('praefurnium', 'stone', 'base', terrace, H.found, -.05);
+  // Hollow: a floor at the south ground, an outer wall of dressed stone 1.4 m thick, the terrace slab on top;
+  // the building's own south walls close it on the north. Six furnaces (Vacheva 1985) by the three apses.
+  const ae = (R, o) => Math.asin((7.3 - o) / (R - o));
+  const southFace = o => [[-50.5 + o, 67.3 - o],   // the outside of the terrace from west to east, o metres in
+    ...arc(-35.25, 60, 10.4 - o, Math.PI - ae(10.4, o), ae(10.4, o), 24), ...arc(0, 60, 12.2 - o, Math.PI - ae(12.2, o), ae(12.2, o), 32),
+    ...arc(35.25, 60, 10.4 - o, Math.PI - ae(10.4, o), ae(10.4, o), 24), [50.5 - o, 67.3 - o]];
+  const terrace = [[-50.5, 60.6], [50.5, 60.6], ...southFace(0).reverse()];
+  const outerWall = [[-50.5, 60.6], ...southFace(0), [50.5, 60.6], [49.1, 60.6], ...southFace(1.4).reverse(), [-49.1, 60.6]];
+  slab('praefurnium', 'stone', 'base', terrace, H.found, H.south);
+  slab('praefurnium', 'stone', 'base', outerWall, H.south, -.6);
+  slab('praefurnium', 'stone', 'base', terrace, -.6, -.05);
+  for (const [cx, r, da] of [[-35.25, 7.5, .42], [0, 9.3, .34], [35.25, 7.5, .42]]) for (const a of [Math.PI / 2 - da, Math.PI / 2 + da]) {
+    const yaw = Math.atan2(-Math.cos(a), -Math.sin(a)), at = g => g.rotateY(yaw).translate(cx + r * Math.cos(a), H.south, 60 + r * Math.sin(a) - ZC);
+    put('praefurnium', 'brick', 'base', at(new THREE.BoxGeometry(1.8, 1.8, 1.3).translate(0, .9, 0)));
+    put('praefurnium', 'fire', 'base', at(new THREE.BoxGeometry(.8, .6, .1).translate(0, .55, .66)));   // the glowing mouth, towards the room
+  }
+
+  // hypocaust under the heated rooms: a tiled floor 1.75 m below the bath floor on which brick pillars
+  // (pilae) carry it, so the hot air from the furnaces flowed under the whole room
+  const HY = -1.75;
+  function hypocaust(x0, z0, x1, z1, skip = []) {
+    slab('hypocaust', 'brick', 'base', rect(x0, z0, x1, z1), HY - .15, HY);
+    for (let x = x0 + .45; x < x1 - .2; x += .9) for (let z = z0 + .45; z < z1 - .2; z += .9) {
+      if (skip.some(([a, b, c, d]) => x > a - .3 && x < c + .3 && z > b - .3 && z < d + .3)) continue;
+      put('hypocaust', 'brick', 'base', new THREE.BoxGeometry(.38, -.3 - HY, .38).translate(x, (HY - .3) / 2, z - ZC));
+    }
+  }
+  hypocaust(-7.5, 45, 7.5, 60);
+  hypocaust(-16.5, 33.2, 16.5, 43.2, [[-16.2, 35.4, -13.9, 42.4], [13.9, 35.4, 16.2, 42.4]]);
+  for (const s of [-1, 1]) for (const [a, b] of [[-40, -30.5], [-29, -20.5], [-19, -12]]) hypocaust(Math.min(s * a, s * b), 44.6, Math.max(s * a, s * b), 60);
+  slab('walls', 'earth', 'base', rect(-45.9, .9, 45.9, 60), H.found, -1.95);   // packed earth under the unheated rooms (inside the outer walls)
   for (const s of [-1, 1]) steps('praefurnium', s < 0 ? -56.5 : 50.5, 61.4, s < 0 ? -50.5 : 56.5, 64.6, H.south, -.05, s < 0 ? '+x' : '-x');
 
   /* =====================================================================
@@ -432,24 +465,65 @@ export function createThermae({ registry }) {
   }
   for (const [gk, g] of groups) {
     const [part, role] = gk.split('|'), up = role !== 'base';
-    registry.add(root, part, g, { off: up ? LIFT : [0, 0, 0], shadow: true });
+    registry.add(root, part, g, { shadow: true });
     if (up) lifted.push(g);
+  }
+
+  /* =====================================================================
+     CUT FACES
+     Where a cutting plane goes through a solid, a face is drawn on the plane itself, lit and shaded like
+     the rest: the cut wall shows its full thickness. The usual stencil method: the solids are drawn once
+     more, invisibly, counting the faces behind the plane (back faces +1, front faces −1); where the count
+     is not zero the plane lies inside a solid, and only there the cap is drawn. Needs closed solids, so the
+     open vault shells are left out (they show their inside instead, addCutCap above).
+     ===================================================================== */
+  // cuts: [section along the axis (keeps x ≤ constant), floor cut (keeps y ≤ constant)]; 1e5 = keep everything.
+  // The constants change, never the number of planes, so no shader is rebuilt.
+  const cutPlanes = [new THREE.Plane(new V3(-1, 0, 0), 1e5), new THREE.Plane(new V3(0, -1, 0), 1e5)];
+  const solids = { base: [], roof: [] };
+  for (const [k, geos] of buckets) { const [, mat, role] = k.split('|'); if (mat !== 'water' && solids[role]) solids[role].push(...geos); }
+  const caps = cutPlanes.map((plane, i) => {
+    const g = new THREE.Group(); g.visible = false; root.add(g);
+    const pass = (side, op) => new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false,
+      stencilWrite: true, stencilFunc: THREE.AlwaysStencilFunc, stencilFail: op, stencilZFail: op, stencilZPass: op, clippingPlanes: [plane] });
+    const back = pass(THREE.BackSide, THREE.IncrementWrapStencilOp), front = pass(THREE.FrontSide, THREE.DecrementWrapStencilOp);
+    const sets = {};
+    for (const role in solids) {
+      const set = sets[role] = new THREE.Group(), geo = mergeBufferGeometries(solids[role]);
+      for (const m of [back, front]) { const o = new THREE.Mesh(geo, m); o.renderOrder = 1 + i; set.add(o); }
+      g.add(set);
+    }
+    const capMat = addSurfaceNoise(new THREE.MeshStandardMaterial({ color: CUT, roughness: .95, side: THREE.DoubleSide, clippingPlanes: [cutPlanes[1 - i]],
+      stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
+      stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp }), { mottle: .6, color: .07, rough: .05, wave: 0, peel: 0 });
+    const face = new THREE.Mesh(i ? new THREE.PlaneGeometry(260, 260).rotateX(-Math.PI / 2) : new THREE.PlaneGeometry(260, 90).rotateY(Math.PI / 2).translate(0, 20, 0), capMat);
+    face.renderOrder = 1.1 + i; face.receiveShadow = true;
+    face.onAfterRender = r => r.clearStencil();   // ready for the next plane
+    g.add(face);
+    return { g, sets, face, plane };
+  });
+  function updateCaps() {
+    caps.forEach(({ g, sets, face, plane }, i) => {
+      const on = plane.constant < 1e4;
+      g.visible = on; sets.roof.visible = lifted[0]?.visible ?? true;
+      if (i) face.position.y = plane.constant; else face.position.x = plane.constant;
+    });
   }
 
   /* =====================================================================
      PEOPLE FOR SCALE (1.70 m): simple figures in tunics
      ===================================================================== */
-  const secPlanes = [new THREE.Plane(new V3(-1, 0, 0), 1e5)];   // section: keeps x ≤ constant (1e5 = everything)
-  const people = new THREE.Group(); root.add(people);
+  const peoplePlanes = [cutPlanes[0], new THREE.Plane(new V3(0, -1, 0), 1e5)];   // people are never cut through the waist
+  const people = new THREE.Group(), outdoors = new THREE.Group(); root.add(people); people.add(outdoors);   // outdoors: on the streets, not in the Studio
   {
-    const COLS = ['#f1ece0', '#e6d6b2', '#b4573f', '#6e86a3', '#d3ad55'], skin = [], cloth = COLS.map(() => []);
+    const COLS = ['#f1ece0', '#e6d6b2', '#b4573f', '#6e86a3', '#d3ad55'], lists = [0, 1].map(() => ({ skin: [], cloth: COLS.map(() => []) }));
     const FIG = [[-20, 10, 0], [-8, 15, 0], [5, 12, 0], [18, 9, 0], [-30, 26, 0], [-25, 38, 0], [-33, 34, 0], [30, 30, 0], [24, 40, 0],
       [-6, 25, 0], [4, 28, 0], [-3, 37, 0], [9, 40, 0], [-3, 50, 0], [2, 55, 0], [5, 47.5, 0], [-35, 52, 0], [-24, 50, 0], [36, 14, 0],
       [-25, 64.5, 0], [20, 65, 0], [36, 70.2, 0], [-20, -1.8, H.street], [6, -2.5, H.street], [25, -7, H.street], [-10, -9, H.street],
       [-12, 78, H.south], [14, 81, H.south], [-50.5, 10, ground(10)], [-51, 30, ground(30)], [51, 22, ground(22)]];
     const part = (g, x, y, z, list, yaw) => { g.rotateY(yaw); g.translate(x, y, z); list.push(prep(g)); };
     FIG.forEach(([x, z, y], i) => {
-      const Z = z - ZC, yaw = rnd() * 6.28, c = cloth[i % COLS.length];
+      const L = lists[y === 0 ? 0 : 1], skin = L.skin, Z = z - ZC, yaw = rnd() * 6.28, c = L.cloth[i % COLS.length];
       for (const d of [-1, 1]) part(new THREE.CylinderGeometry(.06, .055, .52, 6).translate(d * .09, .26, 0), x, y, Z, skin, yaw);
       part(new THREE.CylinderGeometry(.19, .27, .78, 12).translate(0, .52 + .39, 0), x, y, Z, c, yaw);        // tunic
       part(new THREE.CylinderGeometry(.15, .19, .2, 12).translate(0, 1.4, 0), x, y, Z, c, yaw);               // shoulders
@@ -457,57 +531,110 @@ export function createThermae({ registry }) {
       part(new THREE.CylinderGeometry(.05, .05, .1, 8).translate(0, 1.53, 0), x, y, Z, skin, yaw);
       part(new THREE.SphereGeometry(.105, 14, 10).translate(0, 1.6, 0), x, y, Z, skin, yaw);
     });
-    const pm = color => new THREE.MeshStandardMaterial({ color, roughness: .8, clippingPlanes: secPlanes, clipShadows: true });
-    const add = (list, color) => { const m = new THREE.Mesh(mergeBufferGeometries(list), pm(color)); m.castShadow = m.receiveShadow = true; people.add(m); };
-    add(skin, '#c4946f'); cloth.forEach((l, i) => add(l, COLS[i]));
+    const pm = color => new THREE.MeshStandardMaterial({ color, roughness: .8, clippingPlanes: peoplePlanes, clipShadows: true });
+    const add = (to, list, color) => { if (!list.length) return; const m = new THREE.Mesh(mergeBufferGeometries(list), pm(color)); m.castShadow = m.receiveShadow = true; to.add(m); };
+    lists.forEach((L, k) => { const to = k ? outdoors : people; add(to, L.skin, '#c4946f'); L.cloth.forEach((l, i) => add(to, l, COLS[i])); });
   }
 
   /* =====================================================================
      CONTROLS, LABELS, API
      ===================================================================== */
-  registry.setCut({ sec: secPlanes });
-  let roofsOn = true;
+  registry.setCut({ sec: cutPlanes });
+  // Floors, from the top down: the whole building; without the vaults and roofs; the floor plan (walls cut
+  // 1.4 m above the floor); the service floor (cut below the bath floor: hypocaust, furnace corridor,
+  // foundations). The service floor is shown in the Studio (out on the site the ground would hide it).
+  const LEVELS = ['whole', 'vaults', 'plan', 'service'];
+  let level = 0, mode = 'water', peopleOn = true, ui = null;
+  function setLevel(v) {
+    level = v;
+    for (const g of lifted) g.visible = v === 0;
+    cutPlanes[1].constant = v === 2 ? 1.4 : v === 3 ? -.7 : 1e5;
+    updateCaps();
+    people.visible = peopleOn && v < 3;
+    if (v === 3 && mode !== 'studio') ui?.setMode('studio');
+  }
   const controls = [
-    { id: 'roofs', type: 'toggle', label: 'controls.roofs', title: 'controls.roofsTitle', value: true, set: on => { roofsOn = on; for (const g of lifted) g.visible = on; } },
-    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => { secPlanes[0].constant = on ? 0 : 1e5; } },
-    { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: true, set: on => { people.visible = on; } },
+    { id: 'floors', type: 'range', min: 0, max: 3, step: 1, value: 0, label: 'controls.floors', format: v => t(M, `levels.${LEVELS[v]}`), set: setLevel },
+    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => { cutPlanes[0].constant = on ? 0 : 1e5; updateCaps(); } },
+    { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: true, set: on => { peopleOn = on; people.visible = on && level < 3; } },
   ];
 
   // label spots: [plan x, plan z, height with the roofs on, height with them off]
   const SPOT = {
     portico: [-14, -4.1, 6.4, 6.4], shops: [-16.8, 3, 7.4, 2.6], vestibules: [-35.25, 12, 13, 2.5], basilica: [0, 13.15, 17.6, 2.5],
     apodyteria: [-29.6, 32.3, 23, 2.5], frigidarium: [0, 26.4, 22.6, 2.5], tepidarium: [-6, 38.2, 18.5, 2.5], caldarium: [0, 52, 18.6, 2.5],
-    heatedRooms: [-24.75, 52.5, 10.2, 2.5], pools: [0, 63, 1, 1], praefurnium: [-21, 66.5, .4, .4], latrines: [-44.2, 52, ground(52) + 5.6, ground(52) + 2],
+    heatedRooms: [-24.75, 52.5, 10.2, 2.5], pools: [0, 63, 1, 1], praefurnium: [-21, 66.5, .4, -2], latrines: [-44.2, 52, ground(52) + 5.6, ground(52) + 2],
+    hypocaust: [-24.75, 47, .5, -1.2],
   };
   function anchor(id, out) {
     const p = SPOT[id]; if (!p) return false;
-    out.set(p[0], roofsOn ? p[2] : p[3], p[1] - ZC).applyMatrix4(root.matrixWorld); return true;
+    out.set(p[0], level === 0 ? p[2] : p[3], p[1] - ZC).applyMatrix4(root.matrixWorld); return true;
   }
 
-  // the town around the baths and the paved streets: added to the stage scenery (hidden in the Studio)
-  function attach(stage) { stage.scenery.add(createSite()); }
+  // the site (ground, streets, trees) fading into the sky: added to the stage scenery (hidden in the Studio)
+  function attach(stage) { stage.scenery.add(createSite(stage)); }
 
   return {
     root, waterline: { x0: 0, x1: 0, hb: [0, 0] }, floorY: H.found,
     home: { pos: new V3(-112, 74, 128), target: new V3(0, 4, 4), tallDrop: 12 },   // from the south-west: the south terrace and the west side
-    stage: { scale: 14, ground: { y: -9.2 }, view: { minDistance: 2, maxDistance: 700 }, shadowMap: 4096, scenery: false,
-      palette: { sunDir: [-5, 6.5, 5], sunI: 1.45, hemiI: .32, envI: .45, exposure: .92, horizon: '#d3dde2', mid: '#93bfdc', top: '#3f86c2',
-        hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#9a9670' } },
+    // The site fades to warm paper near the building and to the sky's horizon colour further out (createSite),
+    // and the far ground has the horizon colour: the sky comes down into the haze.
+    // Underground (the Studio): dark (thermae/site.css --stage) with a pool of warm grey under the building.
+    stage: { scale: 14, ground: { y: -9.2 }, studioDisc: { color: '#a49e94', r: 6.8 }, paper: true, view: { minDistance: 2, maxDistance: 700 }, shadowMap: 4096, scenery: false,
+      palette: { sunDir: [-5, 6.5, 5], sunI: 1.45, hemiI: .32, envI: .45, exposure: .92, horizon: '#d3d9d6', mid: '#a9c5d6', top: '#6b9cc6',
+        hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' } },
     shadowSize: 72,
     motion: { heave: 0, roll: 0, pitch: 0 },
+    explode: false,   // the Floors control takes the building apart instead
     controls, update() {}, anchor, attach,
+    onMode: m => {   // 'studio' is shown as Underground: going there opens the service floor, leaving it closes it
+      mode = m; outdoors.visible = m !== 'studio';
+      if (m === 'studio' && level === 0) ui?.controls.floors.set(3);
+      if (m !== 'studio' && level === 3) ui?.controls.floors.set(0);
+    },
+    bindUI: api => { ui = api; },
   };
 }
 
 /* =====================================================================
-   THE SITE: terrain sloping to the south, streets, houses of Odessos, cypresses
+   THE SITE: terrain sloping to the south, streets, cypresses — fading out
    ===================================================================== */
-function createSite() {
-  const g = new THREE.Group();
-  const mat = (color, o) => new THREE.MeshStandardMaterial({ color, roughness: 1, ...o });
+// Painted fade: away from the baths the ground, streets and trees dissolve into the horizon colour, with
+// an uneven, smeared edge (value noise), like the undrawn margin of a painting: the eye stays on the building.
+const PAPER = '#e4dfd6';   // warm paper, the colour the site melts into near the building
+const FADE_GLSL = `
+uniform vec3 egFadeC, egFadeS; uniform vec4 egFadeR;   // paper, sky at the horizon; (start, end, edge wobble, wobble frequency)
+varying vec3 vFadeW;
+float egFh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+float egFn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+  return mix(mix(egFh(i), egFh(i + vec2(1.0, 0.0)), f.x), mix(egFh(i + vec2(0.0, 1.0)), egFh(i + vec2(1.0, 1.0)), f.x), f.y); }`;
+function fading(mat, fade) {
+  mat.onBeforeCompile = shader => {
+    Object.assign(shader.uniforms, fade);
+    shader.vertexShader = shader.vertexShader
+      .replace('#include <common>', '#include <common>\nvarying vec3 vFadeW;')
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFadeW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+    shader.fragmentShader = shader.fragmentShader
+      .replace('#include <common>', `#include <common>\n${FADE_GLSL}`)
+      .replace('#include <encodings_fragment>', `#include <encodings_fragment>
+        vec2 egQ = vFadeW.xz * egFadeR.w;
+        float egN = egFn(egQ) * .55 + egFn(egQ * 2.1 + 5.0) * .3 + egFn(egQ * 4.3 + 9.0) * .15;
+        float egD = length(vFadeW.xz * vec2(.84, 1.0)) + (egN - .5) * 2.0 * egFadeR.z;
+        vec3 egTo = mix(egFadeC, egFadeS, smoothstep(egFadeR.y * .8, egFadeR.y * 2.4, egD));   // paper near the building, the sky further out
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, egTo, smoothstep(egFadeR.x, egFadeR.y, egD));   // in screen colours, after tone mapping`);
+  };
+  mat.customProgramCacheKey = () => 'eg-fade';
+  return mat;
+}
 
-  // terrain: grid lines on the building's outline; under the building it stays just below the floors
-  // (so the section view shows ground, not a pit), and drops with the slope where that is lower
+function createSite(stage) {
+  const g = new THREE.Group();
+  const fade = { egFadeC: { value: new THREE.Color(PAPER).convertLinearToSRGB() }, egFadeS: { value: new THREE.Color() }, egFadeR: { value: new THREE.Vector4(58, 130, 20, 1 / 38) } };
+  stage.onPalette(p => fade.egFadeS.value.set(p.horizon).convertLinearToSRGB());   // screen colours (stage option paper)
+  const mat = (color, o) => fading(new THREE.MeshStandardMaterial({ color, roughness: 1, ...o }), fade);
+
+  // terrain: grid lines on the building's outline; under the building it lies below the hypocaust
+  // (so a section shows the service floor, not ground)
   const lines = (a, b, fine, near) => {
     const s = new Set(near);
     for (let v = a; v <= b; v += 10) s.add(Math.round(v * 100) / 100);
@@ -517,7 +644,7 @@ function createSite() {
   const xs = lines(-400, 400, [-75, 75], [-50.5, -46.5, 46.5, 50.5]), zs = lines(-380, 460, [-60, 110], [0, 61.2, 67.3]);
   const pos = [], idx = [], nx = xs.length;
   const under = (x, z) => Math.abs(x) < 46.5 && z > 0 && z < 61.2;
-  for (const z of zs) for (const x of xs) pos.push(x, under(x, z) ? Math.min(groundAt(z), -.35) : groundAt(z), z - ZC);
+  for (const z of zs) for (const x of xs) pos.push(x, under(x, z) ? Math.min(groundAt(z), -2) : groundAt(z), z - ZC);
   for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) {
     const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx.push(a, c, b, b, c, d);
   }
@@ -531,20 +658,6 @@ function createSite() {
     const st = new THREE.Mesh(gridGeo(1, 40, (u, v) => { const z = -13 + 88 * v; return [s * (46.5 + 9.5 * u), groundAt(z) + .04, z - ZC]; }, [0, 1, 0]), pave);
     st.receiveShadow = true; g.add(st);
   }
-
-  // houses: whitewashed walls, tiled hip roofs, on a loose grid of blocks, clear of the baths and the streets
-  const walls = [], roofs = [];
-  for (let gx = -230; gx <= 230; gx += 24) for (let gz = -170; gz <= 280; gz += 22) {
-    if (Math.abs(gx) < 78 && gz > -26 && gz < 98) continue;
-    if (gz > -22 && gz < 2) continue;
-    if (rnd() < .2) continue;
-    const w = 9 + rnd() * 8, d = 8 + rnd() * 7, h = 3.4 + rnd() * 3.2, x = gx + (rnd() - .5) * 4, z = gz + (rnd() - .5) * 4, y = groundAt(z) - .6, rh = 2 + rnd();
-    walls.push(new THREE.BoxGeometry(w, h + .6, d).translate(x, y + (h + .6) / 2, z - ZC));
-    roofs.push(new THREE.ConeGeometry(Math.SQRT1_2, 1, 4, 1).rotateY(Math.PI / 4).scale(w * 1.08, rh, d * 1.08).translate(x, y + h + .6 + rh / 2, z - ZC));
-  }
-  const house = new THREE.Mesh(mergeBufferGeometries(walls.map(b => b.toNonIndexed())), mat('#e7dcc6', { roughness: .95 }));
-  const tiles = new THREE.Mesh(mergeBufferGeometries(roofs.map(b => b.toNonIndexed())), mat('#b15c41', { roughness: .85 }));
-  for (const m of [house, tiles]) { m.castShadow = m.receiveShadow = true; g.add(m); }
 
   // cypresses (the museum drawing has them by the north-east corner)
   const trees = [];

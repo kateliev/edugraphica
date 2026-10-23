@@ -21,8 +21,14 @@ const LIGHT = { sun: '#fff3df', sunI: 2.1, sunDir: [5, 8, 4.5], hemiSky: '#dff1f
 // opts: { scale = 1, view: { minDistance, maxDistance, fov }, marks = false, scenery = true, shadowMap = 2048,
 //         waterAlpha = .56, ground, palette: { …COL/LIGHT keys }, palettes: [{ key, …COL/LIGHT keys }] }
 //   waterAlpha: how opaque the sea is next to the model (lower shows more of the hull under water).
-//   ground: { y } — a model on land (a building): no sea, a plain far ground at height y instead
-//   (colour palette.ground); the model adds its own terrain near it to `scenery`.
+//   ground: { y } — a model on land (a building): no sea, a plain unlit far ground at height y instead
+//   (colour palette.ground: give it the horizon colour and it melts into the sky); the model adds its
+//   own terrain near it to `scenery`.
+//   studioDisc: false — the Studio floor is the plain stage colour, with no lighter disc and rings;
+//   { color, r } — a pool of that colour (exact, not tone-mapped) under the model, r × scale metres across,
+//   fading into the stage colour, no rings.
+//   paper: true — the sky and the far ground keep their exact colours (no tone mapping), so a horizon
+//   colour equal to the page colour (--stage) shows as exactly that: the scene can melt into the page.
 //   palette overrides the base sky, sea and light (e.g. a darker sea). palettes are presets on top of
 //   that base (the first one is the start): setPalette(key) switches, onPalette(fn) lets a model
 //   recolour its own scenery. scenery: false leaves out the islands and clouds.
@@ -75,6 +81,7 @@ export function createStage(canvas, opts = {}) {
         #include <encodings_fragment>
       }`,
   });
+  if (opts.paper) skyMat.toneMapped = false;
   const sky = new THREE.Mesh(new THREE.SphereGeometry(900 * k, 48, 24), skyMat);
   scene.add(sky);
   const pmrem = new THREE.PMREMGenerator(renderer);
@@ -152,7 +159,7 @@ export function createStage(canvas, opts = {}) {
   const onLand = !!opts.ground;
   let ground = null;
   if (onLand) {
-    ground = new THREE.Mesh(new THREE.PlaneGeometry(1600 * k, 1600 * k), new THREE.MeshStandardMaterial({ color: C.ground, roughness: 1 }));
+    ground = new THREE.Mesh(new THREE.PlaneGeometry(1600 * k, 1600 * k), new THREE.MeshBasicMaterial({ color: C.ground, toneMapped: !opts.paper }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = opts.ground.y ?? 0; scene.add(ground);
     water.visible = seabed.visible = false;
   }
@@ -186,11 +193,16 @@ export function createStage(canvas, opts = {}) {
   const studio = new THREE.Group(); studio.visible = false; scene.add(studio);
   const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(6 * k, 64), new THREE.ShadowMaterial({ opacity: .2 }));
   shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.receiveShadow = true; studio.add(shadowFloor);
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(4.2 * k, 64), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, map: canvasTex(512, 512, (c, w) => {
-    const gr = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2); gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); c.fillStyle = gr; c.fillRect(0, 0, w, w);
+  const sd = opts.studioDisc, pool = sd?.color && new THREE.Color(sd.color).convertLinearToSRGB(), rgb = pool && [pool.r, pool.g, pool.b].map(v => Math.round(v * 255)).join();
+  const disc = new THREE.Mesh(new THREE.CircleGeometry((sd?.r ?? 4.2) * k, 64), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: !pool, map: canvasTex(512, 512, (c, w) => {
+    const gr = c.createRadialGradient(w / 2, w / 2, 0, w / 2, w / 2, w / 2);
+    if (pool) { gr.addColorStop(0, `rgba(${rgb},1)`); gr.addColorStop(.45, `rgba(${rgb},.85)`); gr.addColorStop(1, `rgba(${rgb},0)`); }
+    else { gr.addColorStop(0, 'rgba(255,255,255,.55)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
+    c.fillStyle = gr; c.fillRect(0, 0, w, w);
+    if (pool) return;
     c.strokeStyle = 'rgba(40,80,110,.18)'; c.lineWidth = 2; for (const r of [.2, .32, .44]) { c.beginPath(); c.arc(w / 2, w / 2, w * r, 0, Math.PI * 2); c.stroke(); }
   }) }));
-  disc.rotation.x = -Math.PI / 2; studio.add(disc);
+  disc.rotation.x = -Math.PI / 2; if (sd !== false) studio.add(disc);
 
   // Model hooks
   function setWaterline({ x0, x1, hb }) {   // model-local x range and half-breadths at the waterline

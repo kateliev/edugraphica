@@ -49,11 +49,18 @@ float egFadeAt(float freq) { return 1.0 - smoothstep(0.25, 0.8, length(fwidth(vE
 
 // The settings are uniforms, not numbers written into the shader, so every material with surface noise
 // shares one shader (per three.js variant): fewer shaders to compile when the page opens.
+// The same hook also paints cut faces (userData.cap, see addCutCap).
 function install(mat) {
-  const o = mat.userData.noise, V = (a, b, c, d) => ({ value: new THREE.Vector4(a, b, c, d) });
-  const u = { egA: V(o.mottle, o.color, o.rough, o.peelRough), egB: V(o.wave, o.waveFreq, o.dent, o.dentFreq), egC: V(o.streak, o.streakFreq, o.peel, o.peelFreq) };
+  const o = mat.userData.noise, cap = mat.userData.cap, V = (a, b, c, d) => ({ value: new THREE.Vector4(a, b, c, d) });
+  const u = o ? { egA: V(o.mottle, o.color, o.rough, o.peelRough), egB: V(o.wave, o.waveFreq, o.dent, o.dentFreq), egC: V(o.streak, o.streakFreq, o.peel, o.peelFreq) } : {};
+  if (cap) u.egCap = { value: new THREE.Color(cap) };
   mat.onBeforeCompile = shader => {
-    shader.uniforms.egStrength = SURFACE_NOISE; shader.uniforms.egRelief = SURFACE_RELIEF; Object.assign(shader.uniforms, u);
+    Object.assign(shader.uniforms, u);
+    if (cap) shader.fragmentShader = shader.fragmentShader   // the back faces take the cut colour, before the light (so they are shaded)
+      .replace('#include <common>', '#include <common>\nuniform vec3 egCap;')
+      .replace('#include <color_fragment>', '#include <color_fragment>\n  if (!gl_FrontFacing) diffuseColor.rgb = egCap;');
+    if (!o) return;
+    shader.uniforms.egStrength = SURFACE_NOISE; shader.uniforms.egRelief = SURFACE_RELIEF;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vEgPos, vEgN0, vEgN1, vEgN2, vEgNrm;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>
@@ -83,7 +90,8 @@ function install(mat) {
           normal = normalize(normal - (egG - dot(egG, normal) * normal));
         }`);
   };
-  mat.customProgramCacheKey = () => 'eg-noise5';
+  const key = (o ? 'eg-noise5' : 'eg') + (cap ? '-cap' : '');
+  mat.customProgramCacheKey = () => key;
   mat.needsUpdate = true;
   return mat;
 }
@@ -92,5 +100,12 @@ export function addSurfaceNoise(mat, opts = {}) {
   mat.userData.noise = { ...DEFAULTS, ...opts };
   return install(mat);
 }
+// Cut faces of thin shells (vaults): where a clipping plane opens a shell, its inside (the back faces) is
+// shown in one colour, still lit, so the cut reads as solid. Needs side: DoubleSide. Thick solids (walls,
+// floors) get true cut faces drawn on the cutting plane instead (stencil caps, see the thermae model).
+export function addCutCap(mat, color) {
+  mat.userData.cap = color;
+  return install(mat);
+}
 // Material.clone() does not carry onBeforeCompile: the part registry calls this on its copies.
-export function reapplySurfaceNoise(mat) { return mat.userData?.noise ? install(mat) : mat; }
+export function reapplySurfaceNoise(mat) { return mat.userData?.noise || mat.userData?.cap ? install(mat) : mat; }

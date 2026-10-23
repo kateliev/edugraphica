@@ -76,7 +76,8 @@ startExplorer({ site: 'drazki', ns: 'ship', createModel, parts: PARTS, groups: G
 | `root` | the THREE.Group of the model; metres; +x forward, +y up (0 = waterline), +z right (starboard) |
 | `waterline` | `{x0, x1, hb[]}` footprint at the waterline, so the water is hidden inside the hull |
 | `floorY`, `home` | studio floor height; home camera `{pos, target}` |
-| `stage` | options for the scene: `scale` (1 = dinghy, 4.5 = Drazki: scenery, fog, waves and shadows grow), camera `view` limits, `shadowMap`, `waterAlpha` (how opaque the sea is next to the model; default 0.56), `palette` (base sky, sea and light), `palettes` (scene colour presets; with two or more the toolbar shows swatches, names in `looks.<key>`), `scenery: false` (no default islands and clouds; the model adds its own backdrop to `stage.scenery` and recolours it with `stage.onPalette`), `ground: { y }` (a model on land, e.g. a building: no sea, a plain far ground at height `y` coloured `palette.ground`; the model adds its own terrain to `stage.scenery`; the toolbar's first scene button then reads `ui.site`) |
+| `explode` | `false` hides the Explode button (the model takes itself apart its own way, e.g. the thermae's Floors control) |
+| `stage` | options for the scene: `scale` (1 = dinghy, 4.5 = Drazki: scenery, fog, waves and shadows grow), camera `view` limits, `shadowMap`, `waterAlpha` (how opaque the sea is next to the model; default 0.56), `palette` (base sky, sea and light), `palettes` (scene colour presets; with two or more the toolbar shows swatches, names in `looks.<key>`), `scenery: false` (no default islands and clouds; the model adds its own backdrop to `stage.scenery` and recolours it with `stage.onPalette`), `ground: { y }` (a model on land, e.g. a building: no sea, a plain unlit far ground at height `y` coloured `palette.ground`; the model adds its own terrain to `stage.scenery`; the toolbar's first scene button then reads `ui.site`), `paper: true` (sky and far ground in their exact colours, no tone mapping, so a horizon equal to the page's `--stage` melts into the page), `studioDisc: false` (plain Studio floor, no disc or rings) or `{ color, r }` (a pool of that colour under the model, fading into the stage colour, no rings) |
 | `controls` | toolbar controls the model adds: `range` (slider with a readout), `toggle`, `button` |
 | `update(time, dt, state)` | animation step |
 | `anchor`, `labelHidden`, `onMode`, `bindUI`, `redraw` | optional hooks (label positions, hiding labels, scene changes, UI access, repaint after fonts load) |
@@ -129,3 +130,17 @@ python tools/serve.py 8130
 
 Open <http://127.0.0.1:8130/>. Pages use ES modules and load JSON, so they do not work from `file://`.
 Debug handle on 3D pages: `window.edugraphica` (stage, registry, model, state, ui).
+
+### Cut faces
+
+Two methods, used together in the thermae model:
+
+- **Stencil caps** (in `thermae/model/thermae.js`, "CUT FACES") for closed solids — walls, floors, slabs:
+  for each cutting plane the solids are drawn once more, invisibly, counting the faces behind the plane
+  (back +1, front −1); where the count is not zero a lit face is drawn on the plane itself. The cut shows
+  the wall's full thickness, sits exactly on the plane, and nothing flickers. The solids are `FrontSide`.
+- **`addCutCap(material, colour)`** (surface.js) for open shells such as vaults: their inside (back faces)
+  takes the cut colour, still lit. The material must be `DoubleSide`. It shares the surface-noise shader
+  hook, so the part registry keeps it on its material copies.
+
+Overlapping solids are fine for the stencil count; a solid that is not closed would leave stray caps.

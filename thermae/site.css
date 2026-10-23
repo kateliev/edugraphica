@@ -5,8 +5,9 @@
 
 :root {
   --sea: #9a4b2f;                 /* links: a Roman terracotta */
+  --stage: #1f1c19;               /* the page and the Underground view: dark, a warm grey pool under the building */
 }
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sea: #e39b7c; }
+  :root:not([data-theme="light"]) { --sea: #e39b7c; --stage: #1f1c19; }
 }
-:root[data-theme="dark"] { --sea: #e39b7c; }
+:root[data-theme="dark"] { --sea: #e39b7c; --stage: #1f1c19; }

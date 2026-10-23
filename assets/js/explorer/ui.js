@@ -173,6 +173,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   refreshControls();
 
   $('explode').onclick = e => { state.explodeTarget = state.explodeTarget ? 0 : 1; press(e.currentTarget, !!state.explodeTarget); };
+  if (model.explode === false) $('explode').style.display = 'none';   // a model with its own way of taking itself apart
   $('labelsBtn').onclick = e => { state.labels = !state.labels; press(e.currentTarget, state.labels); labelsEl.hidden = !state.labels; };
   $('spin').onclick = e => { controls.autoRotate = !controls.autoRotate; press(e.currentTarget, controls.autoRotate); };
   $('reset').onclick = resetView;

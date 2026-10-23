@@ -5,8 +5,7 @@
 // Order = list order and tour order: the way a bather went, from the street to the hot room.
 //   group   key into i18n "groups"
 //   label   shown when "Labels" is on
-// A room part is its floor and its vault; in the exploded view the vaults and roofs lift off
-// (thermae.js gives them their own offset), the rest stays in place.
+// A room part is its floor and its vault (the Floors control takes the vaults off, then cuts lower).
 
 export const GROUPS = ['town', 'rooms', 'baths', 'service', 'structure'];
 
@@ -22,6 +21,7 @@ export const PARTS = [
   { id: 'heatedRooms', group: 'baths', label: true },
   { id: 'pools', group: 'baths', label: true },
   { id: 'praefurnium', group: 'service', label: true },
+  { id: 'hypocaust', group: 'service', label: true },
   { id: 'latrines', group: 'service', label: true },
   { id: 'walls', group: 'structure' },
 ];

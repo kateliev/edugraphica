@@ -2,7 +2,7 @@
 
 Research for a possible microsite on the Big Roman Thermae of Odessos (Големите римски терми, Varna),
 built the same way as Drazki: a 3D model with labelled parts, ways of operation, and a story page.
-Status: prototype model in `thermae/` (2026-10-22): the building and its site, names only, no texts yet; not on the landing page (`ready: false`).
+Status: prototype model in `thermae/` (2026-10-22, reworked 2026-10-23): the building, its service floor and its site, names only, no texts yet; not on the landing page (`ready: false`).
 
 ## Sources
 
@@ -93,8 +93,12 @@ Heights follow Vacheva 1985 (plate I.2); the vault forms follow the museum's own
 | Praefurnium / terrace | top at the bath floor, 3.7 m above the south ground; 101 m long; steps at both ends |
 | Pools | F and T: 2.3 × 7.6 m at the outer ends; C: two in the side niches and one in the apse; depth 0.9 m |
 | North portico | columns Ø 0.48 m, 3.2 m apart (Vacheva 2008, finds north of the facade), 4.3 m high |
+| Furnace corridor (praefurnium) | floor at the south ground (−3.7), outer wall 1.4 m thick, 3.1 m high inside, the terrace slab on top; six furnaces, two by each apse (Vacheva 1985: six hearths) |
+| Hypocaust | under the caldarium, the tepidarium and the six south rooms: tiled floor 1.75 m below the bath floor, brick pillars 0.38 m square every 0.9 m |
 
 Guesses made for the prototype (to check): the A/A′ vaults (Vacheva 1985 draws domes there, 29 m high; the
 museum board draws barrel vaults with a lunette window); the latrine placed inside the south-west corner
 (the museum says it was in the outer west gallery); shops along the east and west sides and their doors; the
-level of the side streets; the hypocaust and service floor are not modelled; the town around is generic.
+level of the side streets; the hypocaust depth, pillar size and spacing (typical Roman values, not measured
+here); where the furnaces stand; the vaulted service galleries and drains of the service floor (Fig. 8b) are
+not modelled yet.
