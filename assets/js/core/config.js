@@ -56,4 +56,10 @@ export const MICROSITES = [
       { id: 'model', path: '' },
     ],
   },
+  {
+    id: 'anatomy', path: 'anatomy/', ready: true, card: null,   // 2D: body diagram + bilingual quiz, no card picture yet
+    pages: [
+      { id: 'body', path: '' },
+    ],
+  },
 ];

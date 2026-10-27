@@ -1,0 +1,85 @@
+/* The Human Body — page layout (anatomy/index.html only).
+   Built on tokens.css and base.css: a header panel, the body diagram on the left and a side
+   column with the controls, the info / quiz card and the word list. Phones: one column. */
+
+body.anatomy { min-height: 100%; }
+.ana-wrap { max-width: 1180px; margin: 0 auto; padding: 12px var(--gutter) 28px; }
+.ana-wrap > .site-nav { margin: 0 0 12px; }
+.ana-wrap > .site-foot { margin-top: 18px; }
+
+.ana-head { padding: 16px 22px 18px; margin-bottom: 14px; }
+.ana-head h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 5.5vw, 52px); line-height: .95; text-transform: uppercase; margin: 6px 0 8px; }
+.ana-head .lead { font-size: 16px; line-height: 1.5; margin: 0; max-width: 70ch; }
+
+.ana-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
+.ana-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+/* diagram */
+.ana-figure { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; position: sticky; top: 12px; }
+#body { display: block; width: auto; max-width: 100%; height: clamp(420px, calc(100vh - 100px), 860px); overflow: visible; touch-action: manipulation; }
+#body .paper { fill: var(--paper); }
+.ana-segs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+
+/* markers */
+.pt { cursor: pointer; outline: none; }
+.pt .hit { fill: transparent; }
+.pt .mk { fill: var(--accent); stroke: var(--panel-solid); stroke-width: 1.4; transition: r .12s; }
+.pt:hover .mk, .pt:focus-visible .mk { r: 5.6; }
+.pt:focus-visible .hit { stroke: var(--accent); stroke-width: 1; fill: none; }
+.pt.sel .mk { fill: var(--ink); r: 5.6; }
+.pt.target .mk { r: 5.4; }
+.pt .ring { fill: none; stroke: var(--accent); stroke-width: 1.6; animation: ana-pulse 1.4s ease-out infinite; transform-origin: center; }
+@keyframes ana-pulse { from { r: 5; opacity: 1; } to { r: 14; opacity: 0; } }
+#tag text { font-family: var(--font-display); font-weight: 700; paint-order: stroke; stroke: var(--panel-solid); stroke-width: 3px; stroke-linejoin: round; pointer-events: none; }
+#tag .tag-en { font-size: 9px; fill: var(--ink); }
+#tag .tag-bg { font-size: 7.5px; font-weight: 600; fill: var(--ink-2); }
+
+/* controls */
+.ana-ctl { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ana-ctl .seg button { flex: 1 1 0; }
+.ana-ctl .note { margin: 0; }
+
+/* info / quiz card */
+.ana-card { padding: 14px 16px; min-height: 150px; }
+.ana-card p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.ana-hint { color: var(--ink-2); }
+.ana-names { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ana-names h2 { font-family: var(--font-display); font-weight: 700; font-size: 32px; line-height: 1; margin: 0; }
+.ana-bgname { font-family: var(--font-display); font-weight: 600; font-size: 22px; color: var(--ink-2); margin: 2px 0 10px !important; }
+.ana-texts p .chip { font-size: 11px; padding: 0 6px; margin-right: 4px; vertical-align: 1px; }
+.ana-say { white-space: nowrap; }
+.ana-qhead { display: flex; justify-content: space-between; align-items: baseline; }
+.ana-score b { color: var(--accent); font-size: 18px; }
+.ana-progress { height: 5px; background: var(--chip); border-radius: 3px; margin: 6px 0 12px; overflow: hidden; }
+.ana-progress i { display: block; height: 100%; background: var(--accent); transition: width .3s; }
+.ana-word { font-family: var(--font-display); font-weight: 700; font-size: 36px; line-height: 1.05; margin: 0 0 8px !important; }
+.ana-form .row { flex-wrap: nowrap; }
+.ana-form input { flex: 1 1 auto; min-width: 0; font: inherit; font-size: 17px; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--panel-solid); color: var(--ink); }
+.ana-form label { display: block; margin-bottom: 4px; }
+.ana-fb { font-weight: 700; margin-top: 10px !important; }
+.ana-fb.ok { color: var(--ok); }
+.ana-fb.warn { color: var(--warn); }
+.ana-fb.bad { color: var(--danger); }
+.ana-reveal { border-top: 1px solid var(--line); padding-top: 10px; }
+.ana-reveal .ana-names h2 { font-size: 24px; }
+.ana-reveal .ana-bgname { font-size: 18px; }
+.ana-final { font-family: var(--font-display); font-weight: 700; font-size: 56px; color: var(--accent); line-height: 1; margin-bottom: 6px; }
+
+/* word list */
+.ana-list { padding: 12px 14px; }
+.ana-list h2 { margin: 0 0 8px; }
+.ana-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.ana-chip { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); background: var(--panel-solid); border-radius: var(--radius-sm); padding: 4px 9px; cursor: pointer; line-height: 1.2; }
+.ana-chip b { font-size: 13.5px; }
+.ana-chip span { font-size: 11.5px; color: var(--ink-2); }
+.ana-chip:hover { border-color: var(--accent); }
+.ana-chip[aria-pressed="true"] { background: var(--ink); color: var(--panel-solid); border-color: var(--ink); }
+.ana-chip[aria-pressed="true"] span { color: inherit; opacity: .8; }
+
+/* phones and tablets: one column — controls, the card (quiz word and answer box), the body, the word list */
+@media (max-width: 900px) {
+  .ana-cols { grid-template-columns: 1fr; }
+  .ana-side { display: contents; }
+  .ana-ctl { order: 1; } .ana-card { order: 2; min-height: 0; } .ana-figure { order: 3; position: static; } .ana-list { order: 4; }
+  #body { height: clamp(380px, 64vh, 640px); }
+}

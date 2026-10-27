@@ -1,0 +1,10 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "name": "The Human Body",
+  "tagline": "Body words in English and Bulgarian",
+  "card": "Point at the body to learn the names of its parts, bones and organs in English and Bulgarian, then test yourself in a quiz with three levels.",
+  "nav": {
+    "body": "The body"
+  }
+}

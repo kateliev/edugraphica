@@ -1,0 +1,12 @@
+/* The Human Body — microsite theme.
+   Loaded after tokens.css, base.css and the page layout (anatomy.css). Change the look of this
+   microsite here by overriding the design tokens; never edit assets/css/ for one microsite. */
+
+:root {
+  --sea: #1f6f6a;                 /* links: a calm teal */
+  --paper: transparent;           /* behind the pictures; light in dark mode, where their white gaps would glare */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sea: #6fd0c6; --paper: #ece8e0; }
+}
+:root[data-theme="dark"] { --sea: #6fd0c6; --paper: #ece8e0; }
