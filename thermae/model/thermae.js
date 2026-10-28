@@ -661,7 +661,12 @@ export function createThermae({ registry, M, t }) {
     // Underground (the Studio): dark (thermae/site.css --stage) with a pool of warm grey under the building.
     stage: { scale: 14, ground: { y: -9.2 }, studioDisc: { color: '#a49e94', r: 6.8 }, paper: true, view: { minDistance: 2, maxDistance: 700 }, shadowMap: 4096, scenery: false,
       palette: { sunDir: [-5, 6.5, 5], sunI: 1.45, hemiI: .32, envI: .45, exposure: .92, horizon: '#d3d9d6', mid: '#a9c5d6', top: '#6b9cc6',
-        hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' } },
+        hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' },
+      // Looks: an ink-and-wash drawing (the start: nothing here is certain, and a drawing says so) and the painted model.
+      palettes: [
+        { key: 'drawn', drawn: { paper: PAPER }, sunI: 1.75, hemiI: .26, exposure: .95, swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
+        { key: 'painted', swatch: 'linear-gradient(180deg, #6b9cc6, #d3d9d6 54%, #d4a183 56%, #b65f43)' },
+      ] },
     shadowSize: 72,
     motion: { heave: 0, roll: 0, pitch: 0 },
     explode: false,   // the Floors control takes the building apart instead
@@ -700,7 +705,9 @@ function fading(mat, fade) {
         float egN = egFn(egQ) * .55 + egFn(egQ * 2.1 + 5.0) * .3 + egFn(egQ * 4.3 + 9.0) * .15;
         float egD = length(vFadeW.xz * vec2(.84, 1.0)) + (egN - .5) * 2.0 * egFadeR.z;
         vec3 egTo = mix(egFadeC, egFadeS, smoothstep(egFadeR.y * .8, egFadeR.y * 2.4, egD));   // paper near the building, the sky further out
-        gl_FragColor.rgb = mix(gl_FragColor.rgb, egTo, smoothstep(egFadeR.x, egFadeR.y, egD));   // in screen colours, after tone mapping`);
+        float egF = smoothstep(egFadeR.x, egFadeR.y, egD);
+        gl_FragColor.rgb = mix(gl_FragColor.rgb, egTo, egF);   // in screen colours, after tone mapping
+        gl_FragColor.a = 1.0 - egF;   // how much is left: the drawn look fades its ink with it (the canvas ignores alpha)`);
   };
   mat.customProgramCacheKey = () => 'eg-fade';
   return mat;

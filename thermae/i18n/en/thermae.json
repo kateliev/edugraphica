@@ -27,6 +27,10 @@
     "peopleTitle": "Show people for scale (1.70 m tall)",
     "underground": "Underground"
   },
+  "looks": {
+    "drawn": "Drawing",
+    "painted": "Painted model"
+  },
   "parts": {
     "portico": {
       "name": "Portico"

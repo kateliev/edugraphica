@@ -8,6 +8,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { canvasTex, rnd } from './geometry.js';
+import { createDrawn } from './drawn.js';
 
 export const COL = { top: '#2c82cf', mid: '#8fc9ee', horizon: '#d6ecf8', deep: '#0b4c70', shallow: '#1d88ad', skyRefl: '#a7d6f1', seabed: '#0e5677', ground: '#9a9670' };
 const HB_N = 32;   // waterline samples passed to the water shader
@@ -32,6 +33,8 @@ const LIGHT = { sun: '#fff3df', sunI: 2.1, sunDir: [5, 8, 4.5], hemiSky: '#dff1f
 //   palette overrides the base sky, sea and light (e.g. a darker sea). palettes are presets on top of
 //   that base (the first one is the start): setPalette(key) switches, onPalette(fn) lets a model
 //   recolour its own scenery. scenery: false leaves out the islands and clouds.
+//   A palette with drawn: true or { …settings } shows the scene as an ink-and-wash drawing (drawn.js);
+//   swatch: a CSS background for its button in the looks (default: sky over sea).
 export function createStage(canvas, opts = {}) {
   const k = opts.scale || 1, rk = Math.sqrt(k), C = { ...COL, ...LIGHT, ...opts.palette };
   THREE.ColorManagement.legacyMode = false;
@@ -242,6 +245,7 @@ export function createStage(canvas, opts = {}) {
     renderer.toneMappingExposure = p.exposure;
     envRT?.dispose(); envRT = pmrem.fromScene(envScene, .04); scene.environment = envRT.texture;
     applyEnvI();
+    setDrawn(p);
     paletteHooks.forEach(f => f(p));
   }
   function applyEnvI() {   // also called by the explorer once the model is in the scene
@@ -250,6 +254,14 @@ export function createStage(canvas, opts = {}) {
     } });
   }
   function onPalette(fn) { paletteHooks.push(fn); fn(palette); }
+  // The drawn look: made the first time a palette asks for it, so other pages never build it.
+  let drawn = null;
+  function setDrawn(p) {
+    if (!p.drawn) return;
+    drawn ??= createDrawn(renderer);
+    drawn.set(p.drawn === true ? {} : p.drawn);
+  }
+  function render() { if (palette.drawn) drawn.render(scene, camera); else renderer.render(scene, camera); }
   setPalette(palettes[0].key);
 
   function tick(t, root) {
@@ -259,5 +271,5 @@ export function createStage(canvas, opts = {}) {
   }
 
   return { renderer, scene, camera, controls, sun, scenery, scale: k, palettes, get palette() { return palette; },
-    setWaterline, setFloor, setShadowSize, setMode, setPalette, onPalette, applyEnvI, tick };
+    setWaterline, setFloor, setShadowSize, setMode, setPalette, onPalette, applyEnvI, tick, render };
 }

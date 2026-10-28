@@ -27,6 +27,10 @@
     "peopleTitle": "Покажи хора за мащаб (1,70 м)",
     "underground": "Под земята"
   },
+  "looks": {
+    "drawn": "Рисунка",
+    "painted": "Оцветен модел"
+  },
   "parts": {
     "portico": {
       "name": "Портик"

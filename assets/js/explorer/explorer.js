@@ -78,7 +78,7 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
     ui.tweenStep(dt);
     controls.update();
     ui.processHover();
-    renderer.render(scene, camera);
+    stage.render();
     ui.updateLabels();
     requestAnimationFrame(frame);
   }

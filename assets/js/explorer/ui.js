@@ -202,7 +202,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     lk.setAttribute('role', 'group'); lk.setAttribute('aria-label', t(S, 'ui.look'));
     for (const p of stage.palettes) {
       const b = document.createElement('button'), label = t(M, `looks.${p.key}`);
-      b.style.background = `linear-gradient(180deg, ${p.top}, ${p.horizon} 54%, ${p.shallow} 56%, ${p.deep})`;
+      b.style.background = p.swatch || `linear-gradient(180deg, ${p.top}, ${p.horizon} 54%, ${p.shallow} 56%, ${p.deep})`;
       b.title = label; b.setAttribute('aria-label', label); press(b, p === stage.palette);
       b.onclick = () => { stage.setPalette(p.key); lk.querySelectorAll('button').forEach(x => press(x, x === b)); };
       lk.appendChild(b);
