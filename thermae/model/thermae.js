@@ -18,6 +18,7 @@ import * as THREE from 'three';
 import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V3, UP, rnd, gridGeo } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise, addCutCap } from '../../assets/js/explorer/surface.js';
+import { DRAWING } from '../../assets/js/explorer/drawn.js';
 
 const ZC = 34;   // plan z of the world origin
 // Heights (bath floor = 0). South ground and the terrace from Vacheva 1985, plate I.2; spring = where a vault starts.
@@ -664,7 +665,7 @@ export function createThermae({ registry, M, t }) {
         hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' },
       // Looks: an ink-and-wash drawing (the start: nothing here is certain, and a drawing says so) and the painted model.
       palettes: [
-        { key: 'drawn', drawn: { paper: PAPER }, sunI: 1.75, hemiI: .26, exposure: .95, swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
+        { key: 'drawn', drawn: { paper: PAPER }, farGround: false, stageColor: PAPER, sunI: 1.75, hemiI: .26, exposure: .95, swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
         { key: 'painted', swatch: 'linear-gradient(180deg, #6b9cc6, #d3d9d6 54%, #d4a183 56%, #b65f43)' },
       ] },
     shadowSize: 72,
@@ -688,13 +689,14 @@ export function createThermae({ registry, M, t }) {
 const PAPER = '#e4dfd6';   // warm paper, the colour the site melts into near the building
 const FADE_GLSL = `
 uniform vec3 egFadeC, egFadeS; uniform vec4 egFadeR;   // paper, sky at the horizon; (start, end, edge wobble, wobble frequency)
+uniform float egDrawing;   // 1 in the drawn look (drawn.js DRAWING)
 varying vec3 vFadeW;
 float egFh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float egFn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(egFh(i), egFh(i + vec2(1.0, 0.0)), f.x), mix(egFh(i + vec2(0.0, 1.0)), egFh(i + vec2(1.0, 1.0)), f.x), f.y); }`;
 function fading(mat, fade) {
   mat.onBeforeCompile = shader => {
-    Object.assign(shader.uniforms, fade);
+    Object.assign(shader.uniforms, fade, { egDrawing: DRAWING });
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vFadeW;')
       .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFadeW = (modelMatrix * vec4(transformed, 1.0)).xyz;');
@@ -707,7 +709,7 @@ function fading(mat, fade) {
         vec3 egTo = mix(egFadeC, egFadeS, smoothstep(egFadeR.y * .8, egFadeR.y * 2.4, egD));   // paper near the building, the sky further out
         float egF = smoothstep(egFadeR.x, egFadeR.y, egD);
         gl_FragColor.rgb = mix(gl_FragColor.rgb, egTo, egF);   // in screen colours, after tone mapping
-        gl_FragColor.a = 1.0 - egF;   // how much is left: the drawn look fades its ink with it (the canvas ignores alpha)`);
+        gl_FragColor.a = 1.0 - egF * egDrawing;   // in the drawn look, how much is left: its ink fades with it`);
   };
   mat.customProgramCacheKey = () => 'eg-fade';
   return mat;

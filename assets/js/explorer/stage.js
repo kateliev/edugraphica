@@ -8,7 +8,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { canvasTex, rnd } from './geometry.js';
-import { createDrawn } from './drawn.js';
+import { createDrawn, DRAWING, DRAWN } from './drawn.js';
 
 export const COL = { top: '#2c82cf', mid: '#8fc9ee', horizon: '#d6ecf8', deep: '#0b4c70', shallow: '#1d88ad', skyRefl: '#a7d6f1', seabed: '#0e5677', ground: '#9a9670' };
 const HB_N = 32;   // waterline samples passed to the water shader
@@ -35,6 +35,10 @@ const LIGHT = { sun: '#fff3df', sunI: 2.1, sunDir: [5, 8, 4.5], hemiSky: '#dff1f
 //   recolour its own scenery. scenery: false leaves out the islands and clouds.
 //   A palette with drawn: true or { …settings } shows the scene as an ink-and-wash drawing (drawn.js);
 //   swatch: a CSS background for its button in the looks (default: sky over sea).
+//   farGround: false hides the far ground of a land stage in that palette (the sky then comes down to the
+//   model's own terrain, with no seam at the horizon: right for the drawn look, where it melts into paper).
+//   stageColor: the Studio colour in that palette, over the page's (--stage).
+//   tune({ …keys }) changes the current palette live (developer panel): only what changed is redone.
 export function createStage(canvas, opts = {}) {
   const k = opts.scale || 1, rk = Math.sqrt(k), C = { ...COL, ...LIGHT, ...opts.palette };
   THREE.ColorManagement.legacyMode = false;
@@ -194,7 +198,8 @@ export function createStage(canvas, opts = {}) {
 
   // ---- studio: plain floor with a soft shadow
   const studio = new THREE.Group(); studio.visible = false; scene.add(studio);
-  const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(6 * k, 64), new THREE.ShadowMaterial({ opacity: .2 }));
+  // (no depth: its rim would be an edge to the drawn look's ink)
+  const shadowFloor = new THREE.Mesh(new THREE.CircleGeometry(6 * k, 64), new THREE.ShadowMaterial({ opacity: .2, depthWrite: false }));
   shadowFloor.rotation.x = -Math.PI / 2; shadowFloor.receiveShadow = true; studio.add(shadowFloor);
   const sd = opts.studioDisc, pool = sd?.color && new THREE.Color(sd.color).convertLinearToSRGB(), rgb = pool && [pool.r, pool.g, pool.b].map(v => Math.round(v * 255)).join();
   const disc = new THREE.Mesh(new THREE.CircleGeometry((sd?.r ?? 4.2) * k, 64), new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, toneMapped: !pool, map: canvasTex(512, 512, (c, w) => {
@@ -217,21 +222,25 @@ export function createStage(canvas, opts = {}) {
   function setShadowSize(r) {   // half-size of the sun's shadow box: bigger models need more, small ones keep the detail
     Object.assign(sun.shadow.camera, { left: -r, right: r, top: r, bottom: -r }); sun.shadow.camera.updateProjectionMatrix();
   }
-  function setMode(mode, stageColor) {
-    const w = mode === 'water';
+  let mode = 'water', pageStage = null;
+  function setMode(m, stageColor) {
+    mode = m; pageStage = stageColor; const w = mode === 'water';
     scenery.visible = sky.visible = w; studio.visible = !w;
-    water.visible = seabed.visible = w && !onLand; if (ground) ground.visible = w;
+    water.visible = seabed.visible = w && !onLand; if (ground) ground.visible = w && palette.farGround !== false;
     // the studio has no haze: push the fog out of reach instead of removing it, which would rebuild every shader
     fog.near = w ? 70 * k : 1e7; fog.far = w ? 420 * k : 2e7;
-    scene.background = w ? null : new THREE.Color(stageColor || '#d3e8f5');
+    scene.background = w ? null : new THREE.Color(palette.stageColor || stageColor || '#d3e8f5');
     controls.maxPolarAngle = w ? 1.62 : 1.78;
   }
   // Scene colour presets: sky, clouds, sea, fog, sun and fill light, and the reflections made from them.
   const palettes = (opts.palettes?.length ? opts.palettes : [{ key: 'base' }]).map(p => ({ ...C, ...p }));
   const paletteHooks = [];
   let palette = null;
-  function setPalette(key) {
-    const p = palettes.find(x => x.key === key) || palettes[0]; palette = p;
+  // keys that change the sky, so the reflections made from it must be made again
+  const SKY = ['top', 'mid', 'horizon', 'sunDir', 'glow', 'glowA', 'cloudC', 'cloudS', 'clouds', 'envGround'];
+  function setPalette(key) { palette = palettes.find(x => x.key === key) || palettes[0]; apply(palette, true); }
+  function tune(o) { Object.assign(palette, o); apply(palette, SKY.some(x => x in o)); }
+  function apply(p, sky) {
     SUN.set(...p.sunDir).normalize();
     for (const u of [skyMat.uniforms, envSkyMat.uniforms]) {
       u.top.value.set(p.top); u.mid.value.set(p.mid); u.bottom.value.set(p.horizon); u.sunDir.value.copy(SUN);
@@ -239,11 +248,12 @@ export function createStage(canvas, opts = {}) {
     }
     waterUniforms.uDeep.value.set(p.deep); waterUniforms.uShallow.value.set(p.shallow); waterUniforms.uSkyC.value.set(p.skyRefl); waterUniforms.uHorizon.value.set(p.horizon);
     seabed.material.color.set(p.seabed); fog.color.set(p.horizon); envGround.material.color.set(p.envGround);
-    ground?.material.color.set(p.ground);
+    if (ground) { ground.material.color.set(p.ground); ground.visible = mode === 'water' && p.farGround !== false; }
+    if (mode !== 'water') scene.background = new THREE.Color(p.stageColor || pageStage || '#d3e8f5');
     hemi.color.set(p.hemiSky); hemi.groundColor.set(p.hemiGround); hemi.intensity = p.hemiI;
     sun.color.set(p.sun); sun.intensity = p.sunI; sun.position.copy(SUN).multiplyScalar(14 * k);
     renderer.toneMappingExposure = p.exposure;
-    envRT?.dispose(); envRT = pmrem.fromScene(envScene, .04); scene.environment = envRT.texture;
+    if (sky) { envRT?.dispose(); envRT = pmrem.fromScene(envScene, .04); scene.environment = envRT.texture; }
     applyEnvI();
     setDrawn(p);
     paletteHooks.forEach(f => f(p));
@@ -257,9 +267,10 @@ export function createStage(canvas, opts = {}) {
   // The drawn look: made the first time a palette asks for it, so other pages never build it.
   let drawn = null;
   function setDrawn(p) {
+    DRAWING.value = p.drawn ? 1 : 0;
     if (!p.drawn) return;
     drawn ??= createDrawn(renderer);
-    drawn.set(p.drawn === true ? {} : p.drawn);
+    drawn.set({ ...DRAWN, ...(p.drawn === true ? {} : p.drawn) });   // from the defaults: nothing left over from another look
   }
   function render() { if (palette.drawn) drawn.render(scene, camera); else renderer.render(scene, camera); }
   setPalette(palettes[0].key);
@@ -270,6 +281,6 @@ export function createStage(canvas, opts = {}) {
     marks.forEach((m, i) => { m.position.y = Math.sin(t * 1.1 + i * 2) * .06; m.rotation.z = Math.sin(t * .8 + i) * .06; });
   }
 
-  return { renderer, scene, camera, controls, sun, scenery, scale: k, palettes, get palette() { return palette; },
-    setWaterline, setFloor, setShadowSize, setMode, setPalette, onPalette, applyEnvI, tick, render };
+  return { renderer, scene, camera, controls, sun, scenery, scale: k, palettes, get palette() { return palette; }, get drawn() { return drawn; },
+    setWaterline, setFloor, setShadowSize, setMode, setPalette, tune, onPalette, applyEnvI, tick, render };
 }

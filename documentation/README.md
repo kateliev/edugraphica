@@ -21,7 +21,7 @@ assets/                    SHARED by every page — the single source of truth f
   js/core/config.js        SITE (name, owner, licences), LANGS, MICROSITES (+ their pages)
   js/core/i18n.js          language choice, string loading with English fallback, t(), applyDom()
   js/core/sitenav.js       navigation bar (site mark, microsite tabs, language menu) and the footer
-  js/explorer/             reusable 3D explorer: stage.js, registry.js, ui.js, geometry.js, explorer.js
+  js/explorer/             reusable 3D explorer: stage.js, registry.js, ui.js, geometry.js, explorer.js, surface.js, drawn.js, devtools.js
   js/pages/article.js      story page renderer;  js/pages/landing.js  landing cards
   icons/, fonts/, img/     shared files
 i18n/<lang>/common.json    site-wide interface words (buttons, footer, errors)
@@ -77,10 +77,63 @@ startExplorer({ site: 'drazki', ns: 'ship', createModel, parts: PARTS, groups: G
 | `waterline` | `{x0, x1, hb[]}` footprint at the waterline, so the water is hidden inside the hull |
 | `floorY`, `home` | studio floor height; home camera `{pos, target}` |
 | `explode` | `false` hides the Explode button (the model takes itself apart its own way, e.g. the thermae's Floors control) |
-| `stage` | options for the scene: `scale` (1 = dinghy, 4.5 = Drazki: scenery, fog, waves and shadows grow), camera `view` limits, `shadowMap`, `waterAlpha` (how opaque the sea is next to the model; default 0.56), `palette` (base sky, sea and light), `palettes` (scene colour presets; with two or more the toolbar shows swatches, names in `looks.<key>`), `scenery: false` (no default islands and clouds; the model adds its own backdrop to `stage.scenery` and recolours it with `stage.onPalette`), `ground: { y }` (a model on land, e.g. a building: no sea, a plain unlit far ground at height `y` coloured `palette.ground`; the model adds its own terrain to `stage.scenery`; the toolbar's first scene button then reads `ui.site`), `paper: true` (sky and far ground in their exact colours, no tone mapping, so a horizon equal to the page's `--stage` melts into the page), `studioDisc: false` (plain Studio floor, no disc or rings) or `{ color, r }` (a pool of that colour under the model, fading into the stage colour, no rings) |
+| `stage` | options for the scene: `scale` (1 = dinghy, 4.5 = Drazki: scenery, fog, waves and shadows grow), camera `view` limits, `shadowMap`, `waterAlpha` (how opaque the sea is next to the model; default 0.56), `palette` (base sky, sea and light), `palettes` (scene colour presets; with two or more the toolbar shows swatches, names in `looks.<key>`), `scenery: false` (no default islands and clouds; the model adds its own backdrop to `stage.scenery` and recolours it with `stage.onPalette`), `ground: { y }` (a model on land, e.g. a building: no sea, a plain unlit far ground at height `y` coloured `palette.ground`; the model adds its own terrain to `stage.scenery`; the toolbar's first scene button then reads `ui.site`), `paper: true` (sky and far ground in their exact colours, no tone mapping, so a horizon equal to the page's `--stage` melts into the page), `studioDisc: false` (plain Studio floor, no disc or rings) or `{ color, r }` (a pool of that colour under the model, fading into the stage colour, no rings). A palette may also carry `drawn` (the drawn look, see below), `farGround: false` (no far ground in that look), `stageColor` (its Studio colour, over the page's `--stage`) and `swatch` (a CSS background for its button) |
 | `controls` | toolbar controls the model adds: `range` (slider with a readout), `toggle`, `button` |
 | `update(time, dt, state)` | animation step |
 | `anchor`, `labelHidden`, `onMode`, `bindUI`, `redraw` | optional hooks (label positions, hiding labels, scene changes, UI access, repaint after fonts load) |
+
+### The drawn look
+
+A stage palette with `drawn: true` or `drawn: { …settings }` shows the scene as an ink-and-watercolour
+drawing on paper (`assets/js/explorer/drawn.js`), after the reconstruction drawings of J.-C. Golvin. For
+speculative subjects such as the thermae: a drawing says "this is how it may have looked", where a
+photo-like render claims more than is known. It is a post pass: the scene renders into an off-screen buffer
+that three.js treats like the screen (same shaders, so switching the look compiles nothing new), then one
+full-screen shader adds ink outlines (from the depth: silhouettes and creases; from the colour, but not the
+light: a roof against a wall, not a shadow edge), watercolour washes (soft value bands, uneven density,
+pigment at the wash edges, the wash a little off the lines), pencil hatching in the shade and paper grain.
+Settings and defaults: `DRAWN` in drawn.js; live from the console:
+`edugraphica.stage.drawn.set({ inkA: .6, hatch: 0 })`. The explorer draws every frame with `stage.render()`.
+
+A model can keep ink off what it has faded out: while `DRAWING.value` (drawn.js) is 1 it writes the fade
+to alpha (1 = drawn, 0 = gone); each line takes the alpha of the nearest surface it touches. On screen alpha
+must stay 1 (the canvas is see-through), so write it only through that uniform — see `fading()` in the
+thermae model.
+
+Ready-made sets are in `DRAWN_PRESETS` (drawn.js): `basic` (the model as rendered, edges in black),
+`inkWash` (the defaults), `watercolour`, `pencil`. A model can use one in a palette:
+`drawn: { ...DRAWN_PRESETS.pencil, paper: '#…' }`.
+
+### Developer panel
+
+`assets/js/core/devpanel.js` is a hideable side panel with tabs of live controls (sliders, colours,
+toggles, selects, button rows, readouts, folding groups), declared as plain objects. It has no imports and
+brings its own styles, so it can be reused in other projects as is: `createDevPanel({ title, hotkey,
+storageKey })` → `panel.addTab({ id, label, controls, export?, import? })`. A tab with `export()` gets
+**Copy** (JSON to the clipboard and the console) and **Download** (a .json file); with `import(settings)`
+too it gets **Paste** (load JSON pasted in), **Open** (load a .json file) and **Save** (named sets kept in this
+browser, in localStorage `<storageKey>.saved.<tab id>`, with Load and Delete). `isDevMode(key)` reads `?dev` from the
+address and remembers it; `?dev=0` forgets it. It is a developer tool: its words are English only and are
+not in the i18n JSON.
+
+In the explorer, `?dev` loads it with `assets/js/explorer/devtools.js` (visitors never download either).
+The backtick key (`` ` ``) or the DEV button shows and hides it.
+- **Graphics**: the page's looks; the drawn presets (Basic + black edges, Ink & wash, Watercolour,
+  Pencil hatch, Off); every drawn setting, the light (sun, fill, exposure, reflections, relief, sun bearing
+  and height, far ground) and the surface noise. Its settings are the current look as a palette entry
+  (every drawn setting included), ready to paste into the model's `stage.palettes`; loading one puts it on the
+  look with that key.
+- **Colour bleed** (`bleed`, `bleedPx` in drawn.js): the wash runs out under the ink into the next wash,
+  darker colour into lighter, further in some places than others; the lines do not move.
+- **UI** (`assets/js/core/devui.js`, usable on any edugraphica page): a glimpse of other page styles, not a
+  theme editor. Style Current or Metro (after Microsoft Metro: flat, square, solid panels, no blur or shadows,
+  Segoe UI, light lowercase headings, a blue accent; in `:root[data-ui="metro"]` rules), theme auto / light /
+  dark, and a few fields on top (accent, panel colour and opacity, text colour, corners, display and body
+  font) set as inline variables on `<html>`. Reset clears the fields; a reload shows the site as it is.
+- **Info**: frame rate, draw calls, triangles, shaders, buffer size, a pixel-ratio switch, the camera
+  (its settings are a `home` view and the field of view; loading one moves the camera there).
+Changes are live; a reload starts from the page's own looks again. The stage's `tune({ …palette keys })` applies them; it makes the sky
+reflections again only when a sky key changes.
 
 Large plain surfaces get procedural **surface noise** from `assets/js/explorer/surface.js`:
 `addSurfaceNoise(material, { mottle, color, rough, wave, waveFreq, dent, dentFreq, streak, streakFreq, peel, peelFreq, peelRough })`

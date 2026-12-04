@@ -104,6 +104,11 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
   // Handle for later stages (lessons, quizzes) and for debugging from the console.
   // noise: SURFACE_NOISE.value = 0…1 changes the surface noise live (or ?noise=0 in the address).
   window.edugraphica = { THREE, stage, registry, model, state, ui, strings: { S, W, M, G }, t, noise: SURFACE_NOISE };
+  // Developer panel (devtools.js): ?dev in the address turns it on and keeps it on, ?dev=0 turns it off.
+  // Its code is fetched only then.
+  let dev = false; try { dev = localStorage.getItem('eg.dev') === '1'; } catch {}
+  if (dev || new URLSearchParams(location.search).has('dev'))
+    import('../core/devpanel.js').then(({ isDevMode }) => isDevMode('eg.dev') && import('./devtools.js')).then(m => m && m.mountDevTools(window.edugraphica));
   return window.edugraphica;
 }
 
