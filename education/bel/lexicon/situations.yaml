@@ -1,0 +1,17 @@
+# Situations for „Видове общуване“ (I клас).
+- {what: разговор с приятел в двора, language: езиково, medium: устно, electronic: неелектронно}
+- {what: писмо до баба, language: езиково, medium: писмено, electronic: неелектронно}
+- {what: съобщение на телефона, language: езиково, medium: писмено, electronic: електронно}
+- {what: разговор по телефона, language: езиково, medium: устно, electronic: електронно}
+- {what: махане с ръка за довиждане, language: неезиково, medium: null, electronic: null}
+- {what: усмивка към приятел, language: неезиково, medium: null, electronic: null}
+- {what: кимане с глава за „да“, language: неезиково, medium: null, electronic: null}
+- {what: поздравителна картичка, language: езиково, medium: писмено, electronic: неелектронно}
+- {what: видеоразговор с татко, language: езиково, medium: устно, electronic: електронно}
+- {what: бележка на хладилника, language: езиково, medium: писмено, electronic: неелектронно}
+- {what: имейл до учителката, language: езиково, medium: писмено, electronic: електронно}
+- {what: вдигната ръка в час, language: неезиково, medium: null, electronic: null}
+- {what: намръщено лице, language: неезиково, medium: null, electronic: null}
+- {what: учителката разказва приказка, language: езиково, medium: устно, electronic: неелектронно}
+- {what: пръст на устните за „тихо“, language: неезиково, medium: null, electronic: null}
+- {what: покана за рожден ден на хартия, language: езиково, medium: писмено, electronic: неелектронно}

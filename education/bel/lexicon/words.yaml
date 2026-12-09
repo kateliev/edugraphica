@@ -1,0 +1,6309 @@
+# Word bank. Drafted by tools/draft_lexicon.py from lexicon/draft/; the owner verifies.
+# stress = stressed syllable, 1-based. Forms are {w: word, s: stressed syllable}.
+- word: стол
+  stress: 1
+  syllables: [стол]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🪑
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: столове, s: 1}
+    diminutive: {w: столче, s: 1}
+    article_short: {w: стола, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: маса
+  stress: 1
+  syllables: [ма, са]
+  hyphenation: [ма-са]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: маси, s: 1}
+    diminutive: {w: масичка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: врата
+  stress: 2
+  syllables: [вра, та]
+  hyphenation: [вра-та]
+  pos: noun
+  grade_min: 1
+  emoji: 🚪
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: врати, s: 1}
+    diminutive: {w: вратичка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: стена
+  stress: 2
+  syllables: [сте, на]
+  hyphenation: [сте-на]
+  pos: noun
+  grade_min: 1
+  emoji: 🧱
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: стени, s: 1}
+  check_forms:
+  - form: стена
+    stress: 2
+    at: 2
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: стени, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: къща
+  stress: 1
+  syllables: [къ, ща]
+  hyphenation: [къ-ща]
+  pos: noun
+  grade_min: 1
+  emoji: 🏡
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: къщи, s: 1}
+    diminutive: {w: къщичка, s: 1}
+  synonyms: [дом]
+  source: agent draft 2026-12
+  verified: false
+- word: стая
+  stress: 1
+  syllables: [ста, я]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: стаи, s: 1}
+    diminutive: {w: стаичка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: баня
+  stress: 1
+  syllables: [ба, ня]
+  hyphenation: [ба-ня]
+  pos: noun
+  grade_min: 1
+  emoji: 🛁
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: бани, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: легло
+  stress: 2
+  syllables: [ле, гло]
+  hyphenation: [ле-гло, лег-ло]
+  pos: noun
+  grade_min: 1
+  emoji: 🛏️
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: легла, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: лампа
+  stress: 1
+  syllables: [лам, па]
+  hyphenation: [ла-мпа, лам-па]
+  pos: noun
+  grade_min: 1
+  emoji: 💡
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: лампи, s: 1}
+    diminutive: {w: лампичка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: огледало
+  stress: 3
+  syllables: [о, гле, да, ло]
+  hyphenation: [ог-ледало, огле-дало, огледа-ло]
+  pos: noun
+  grade_min: 2
+  emoji: 🪞
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: огледала, s: 3}
+  gloss: В него виждаме себе си.
+  source: agent draft 2026-12
+  verified: false
+- word: прозорец
+  stress: 2
+  syllables: [про, зо, рец]
+  hyphenation: [про-зорец, прозо-рец]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: прозорци, s: 2}
+    article_short: {w: прозореца, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: дом
+  stress: 1
+  syllables: [дом]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🏠
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: домове, s: 3}
+    article_short: {w: дома, s: 1}
+  synonyms: [къща]
+  check_forms:
+  - form: домове
+    stress: 3
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: дом, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: двор
+  stress: 1
+  syllables: [двор]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  doubt: [article_short]
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: дворове, s: 3}
+    article_short: {w: двора, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: майка
+  stress: 1
+  syllables: [май, ка]
+  hyphenation: [май-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 👩
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: майки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: баба
+  stress: 1
+  syllables: [ба, ба]
+  hyphenation: [ба-ба]
+  pos: noun
+  grade_min: 1
+  emoji: 👵
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: баби, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: сестра
+  stress: 2
+  syllables: [се, стра]
+  hyphenation: [се-стра, сес-тра, сест-ра]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: f
+    kind: common
+    topic: home
+    plural: {w: сестри, s: 2}
+    diminutive: {w: сестричка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: брат
+  stress: 1
+  syllables: [брат]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: братя, s: 1}
+    diminutive: {w: братче, s: 1}
+    article_short: {w: брата, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: дядо
+  stress: 1
+  syllables: [дя, до]
+  hyphenation: [дя-до]
+  pos: noun
+  grade_min: 1
+  emoji: 👴
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: дядовци, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: татко
+  stress: 1
+  syllables: [та, тко]
+  hyphenation: [та-тко, тат-ко]
+  pos: noun
+  grade_min: 1
+  emoji: 👨
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: татковци, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: дете
+  stress: 2
+  syllables: [де, те]
+  hyphenation: [де-те]
+  pos: noun
+  grade_min: 1
+  emoji: 🧒
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: деца, s: 2}
+  check_forms:
+  - form: дете
+    stress: 2
+    at: 1
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: детски, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: бебе
+  stress: 1
+  syllables: [бе, бе]
+  hyphenation: [бе-бе]
+  pos: noun
+  grade_min: 1
+  emoji: 👶
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: бебета, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: момче
+  stress: 2
+  syllables: [мом, че]
+  hyphenation: [мо-мче, мом-че]
+  pos: noun
+  grade_min: 1
+  emoji: 👦
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: момчета, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: момиче
+  stress: 2
+  syllables: [мо, ми, че]
+  hyphenation: [мо-миче, моми-че]
+  pos: noun
+  grade_min: 1
+  emoji: 👧
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: момичета, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: приятел
+  stress: 2
+  syllables: [при, я, тел]
+  hyphenation: [при-ятел, прия-тел]
+  pos: noun
+  grade_min: 1
+  emoji: 🤝
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: приятели, s: 2}
+    article_short: {w: приятеля, s: 2}
+  synonyms: [другар]
+  source: agent draft 2026-12
+  verified: false
+- word: другар
+  stress: 2
+  syllables: [дру, гар]
+  hyphenation: [дру-гар]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: другари, s: 2}
+    article_short: {w: другаря, s: 2}
+  synonyms: [приятел]
+  source: agent draft 2026-12
+  verified: false
+- word: семейство
+  stress: 2
+  syllables: [се, мей, ство]
+  hyphenation: [се-мейство, семей-ство, семейс-тво, семейст-во]
+  pos: noun
+  grade_min: 2
+  emoji: 👪
+  noun:
+    gender: n
+    kind: common
+    topic: home
+    plural: {w: семейства, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: гост
+  stress: 1
+  syllables: [гост]
+  hyphenation: []
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: home
+    plural: {w: гости, s: 1}
+    article_short: {w: госта, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: училище
+  stress: 2
+  syllables: [у, чи, ли, ще]
+  hyphenation: [учи-лище, учили-ще]
+  pos: noun
+  grade_min: 1
+  emoji: 🏫
+  noun:
+    gender: n
+    kind: common
+    topic: things
+    plural: {w: училища, s: 2}
+  family: [уча, ученик, учител, учебник]
+  root: уч
+  check_forms:
+  - form: училище
+    stress: 2
+    at: 0
+    letter: у
+    kind: vowel
+    heard: о
+    check: {w: уча, s: 1}
+  gloss: Сграда, в която децата учат.
+  source: agent draft 2026-12
+  verified: false
+- word: ученик
+  stress: 3
+  syllables: [у, че, ник]
+  hyphenation: [уче-ник]
+  pos: noun
+  grade_min: 1
+  emoji: 🧑‍🎓
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: ученици, s: 3}
+    article_short: {w: ученика, s: 4}
+  family: [уча, учител, училище, учебник]
+  root: уч
+  check_forms:
+  - form: ученик
+    stress: 3
+    at: 0
+    letter: у
+    kind: vowel
+    heard: о
+    check: {w: уча, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: учител
+  stress: 2
+  syllables: [у, чи, тел]
+  hyphenation: [учи-тел]
+  pos: noun
+  grade_min: 1
+  emoji: 🧑‍🏫
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: учители, s: 2}
+    article_short: {w: учителя, s: 2}
+  family: [уча, ученик, училище, учебник]
+  root: уч
+  check_forms:
+  - form: учител
+    stress: 2
+    at: 0
+    letter: у
+    kind: vowel
+    heard: о
+    check: {w: уча, s: 1}
+  gloss: Човек, който учи децата.
+  source: agent draft 2026-12
+  verified: false
+- word: учебник
+  stress: 2
+  syllables: [у, че, бник]
+  hyphenation: [уче-бник, учеб-ник]
+  pos: noun
+  grade_min: 1
+  emoji: 📘
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: учебници, s: 2}
+    article_short: {w: учебника, s: 2}
+  family: [уча, ученик, учител, училище]
+  root: уч
+  check_forms:
+  - form: учебник
+    stress: 2
+    at: 0
+    letter: у
+    kind: vowel
+    heard: о
+    check: {w: уча, s: 1}
+  gloss: Книга, по която учим в училище.
+  source: agent draft 2026-12
+  verified: false
+- word: молив
+  stress: 2
+  syllables: [мо, лив]
+  hyphenation: [мо-лив]
+  pos: noun
+  grade_min: 1
+  emoji: ✏️
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: моливи, s: 2}
+    diminutive: {w: моливче, s: 2}
+    article_short: {w: молива, s: 2}
+  check_forms:
+  - form: молив
+    stress: 2
+    at: 4
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: моливи, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: тетрадка
+  stress: 2
+  syllables: [те, тра, дка]
+  hyphenation: [те-традка, тет-радка, тетра-дка, тетрад-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 📓
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: тетрадки, s: 2}
+  gloss: В нея пишем в училище.
+  source: agent draft 2026-12
+  verified: false
+- word: книга
+  stress: 1
+  syllables: [кни, га]
+  hyphenation: [кни-га]
+  pos: noun
+  grade_min: 1
+  emoji: 📖
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: книги, s: 1}
+    diminutive: {w: книжка, s: 1}
+  family: [книжка, книга]
+  root: книг
+  source: agent draft 2026-12
+  verified: false
+- word: чанта
+  stress: 1
+  syllables: [чан, та]
+  hyphenation: [ча-нта, чан-та]
+  pos: noun
+  grade_min: 1
+  emoji: 🎒
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: чанти, s: 1}
+    diminutive: {w: чантичка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: писмо
+  stress: 1
+  syllables: [пи, смо]
+  hyphenation: [пи-смо, пис-мо]
+  pos: noun
+  grade_min: 2
+  emoji: ✉️
+  noun:
+    gender: n
+    kind: common
+    topic: things
+    plural: {w: писма, s: 2}
+  family: [пиша, писател, препиша, напиша, подпиша]
+  root: пис
+  gloss: Нещо написано, което изпращаме на някого.
+  source: agent draft 2026-12
+  verified: false
+- word: игра
+  stress: 2
+  syllables: [и, гра]
+  hyphenation: [иг-ра]
+  pos: noun
+  grade_min: 1
+  emoji: 🎲
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: игри, s: 2}
+  family: [играя, играчка]
+  root: игр
+  source: agent draft 2026-12
+  verified: false
+- word: играчка
+  stress: 2
+  syllables: [и, гра, чка]
+  hyphenation: [иг-рачка, игра-чка, играч-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🧸
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: играчки, s: 2}
+  family: [играя, игра]
+  root: игр
+  source: agent draft 2026-12
+  verified: false
+- word: топка
+  stress: 1
+  syllables: [то, пка]
+  hyphenation: [то-пка, топ-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🏀
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: топки, s: 1}
+    diminutive: {w: топчица, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: кукла
+  stress: 1
+  syllables: [ку, кла]
+  hyphenation: [ку-кла, кук-ла]
+  pos: noun
+  grade_min: 1
+  emoji: 🪆
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: кукли, s: 1}
+    diminutive: {w: кукличка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: балон
+  stress: 2
+  syllables: [ба, лон]
+  hyphenation: [ба-лон]
+  pos: noun
+  grade_min: 1
+  emoji: 🎈
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: балони, s: 2}
+    diminutive: {w: балонче, s: 2}
+    article_short: {w: балона, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: подарък
+  stress: 2
+  syllables: [по, да, рък]
+  hyphenation: [по-дарък, пода-рък]
+  pos: noun
+  grade_min: 1
+  emoji: 🎁
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: подаръци, s: 2}
+    article_short: {w: подаръка, s: 2}
+  prefix: по
+  root: дар
+  gloss: Нещо, което даваме на някого с обич.
+  source: agent draft 2026-12
+  verified: false
+- word: празник
+  stress: 1
+  syllables: [пра, зник]
+  hyphenation: [пра-зник, праз-ник]
+  pos: noun
+  grade_min: 2
+  emoji: 🎉
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: празници, s: 1}
+    article_short: {w: празника, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: рисунка
+  stress: 2
+  syllables: [ри, сун, ка]
+  hyphenation: [ри-сунка, рису-нка, рисун-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🖼️
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: рисунки, s: 2}
+  family: [рисувам, нарисувам]
+  root: рис
+  source: agent draft 2026-12
+  verified: false
+- word: песен
+  stress: 1
+  syllables: [пе, сен]
+  hyphenation: [пе-сен]
+  pos: noun
+  grade_min: 1
+  emoji: 🎵
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: песни, s: 1}
+    diminutive: {w: песничка, s: 1}
+  family: [пея, певец, изпея]
+  root: пе
+  source: agent draft 2026-12
+  verified: false
+- word: приказка
+  stress: 1
+  syllables: [при, ка, зка]
+  hyphenation: [при-казка, прика-зка, приказ-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 📚
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: приказки, s: 1}
+  family: [разказ, приказвам]
+  root: каз
+  prefix: при
+  source: agent draft 2026-12
+  verified: false
+- word: разказ
+  stress: 1
+  syllables: [ра, зказ]
+  hyphenation: [ра-зказ, раз-каз]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: разкази, s: 1}
+    article_short: {w: разказа, s: 1}
+  family: [приказка, приказвам]
+  root: каз
+  prefix: раз
+  source: agent draft 2026-12
+  verified: false
+- word: отговор
+  stress: 1
+  syllables: [о, тго, вор]
+  hyphenation: [от-говор, отго-вор]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: отговори, s: 1}
+    article_short: {w: отговора, s: 1}
+  family: [говоря, разговор]
+  root: говор
+  prefix: от
+  check_forms:
+  - {form: отговор, stress: 1, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: разговор
+  stress: 3
+  syllables: [ра, зго, вор]
+  hyphenation: [ра-зговор, раз-говор, разго-вор]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: разговори, s: 3}
+    article_short: {w: разговора, s: 3}
+  family: [говоря, отговор]
+  root: говор
+  prefix: раз
+  source: agent draft 2026-12
+  verified: false
+- word: вестник
+  stress: 1
+  syllables: [ве, стник]
+  hyphenation: [ве-стник, вес-тник, вест-ник]
+  pos: noun
+  grade_min: 3
+  emoji: 📰
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: вестници, s: 1}
+    article_short: {w: вестника, s: 1}
+  check_forms:
+  - form: вестник
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: вест, s: 1}
+  gloss: Листове с новини, които излизат всеки ден.
+  source: agent draft 2026-12
+  verified: false
+- word: телефон
+  stress: 3
+  syllables: [те, ле, фон]
+  hyphenation: [те-лефон, теле-фон]
+  pos: noun
+  grade_min: 1
+  emoji: 📱
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: телефони, s: 3}
+    article_short: {w: телефона, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: компютър
+  stress: 2
+  syllables: [ком, пю, тър]
+  hyphenation: [ко-мпютър, ком-пютър, компю-тър]
+  pos: noun
+  grade_min: 2
+  emoji: 💻
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: компютри, s: 2}
+    article_short: {w: компютъра, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: барабан
+  stress: 3
+  syllables: [ба, ра, бан]
+  hyphenation: [ба-рабан, бара-бан]
+  pos: noun
+  grade_min: 1
+  emoji: 🥁
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: барабани, s: 3}
+    article_short: {w: барабана, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: китара
+  stress: 2
+  syllables: [ки, та, ра]
+  hyphenation: [ки-тара, кита-ра]
+  pos: noun
+  grade_min: 1
+  emoji: 🎸
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: китари, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: звънец
+  stress: 2
+  syllables: [звъ, нец]
+  hyphenation: [звъ-нец]
+  pos: noun
+  grade_min: 1
+  emoji: 🔔
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: звънци, s: 2}
+    article_short: {w: звънеца, s: 3}
+  gloss: Звъни, когато започва или свършва часът.
+  source: agent draft 2026-12
+  verified: false
+- word: ножица
+  stress: 1
+  syllables: [но, жи, ца]
+  hyphenation: [но-жица, ножи-ца]
+  pos: noun
+  grade_min: 1
+  emoji: ✂️
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: ножици, s: 1}
+  gloss: С нея режем хартия.
+  source: agent draft 2026-12
+  verified: false
+- word: четка
+  stress: 1
+  syllables: [че, тка]
+  hyphenation: [че-тка, чет-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🪥
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: четки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: сапун
+  stress: 2
+  syllables: [са, пун]
+  hyphenation: [са-пун]
+  pos: noun
+  grade_min: 1
+  emoji: 🧼
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: сапуни, s: 2}
+    article_short: {w: сапуна, s: 2}
+  gloss: С него мием ръцете си.
+  source: agent draft 2026-12
+  verified: false
+- word: чаша
+  stress: 1
+  syllables: [ча, ша]
+  hyphenation: [ча-ша]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: чаши, s: 1}
+    diminutive: {w: чашка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: чиния
+  stress: 2
+  syllables: [чи, ни, я]
+  hyphenation: [чи-ния]
+  pos: noun
+  grade_min: 1
+  emoji: 🍽️
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: чинии, s: 2}
+    diminutive: {w: чинийка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: лъжица
+  stress: 2
+  syllables: [лъ, жи, ца]
+  hyphenation: [лъ-жица, лъжи-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🥄
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: лъжици, s: 2}
+    diminutive: {w: лъжичка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: вилица
+  stress: 1
+  syllables: [ви, ли, ца]
+  hyphenation: [ви-лица, вили-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🍴
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: вилици, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: нож
+  stress: 1
+  syllables: [нож]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🔪
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: ножове, s: 3}
+    diminutive: {w: ножче, s: 1}
+    article_short: {w: ножа, s: 2}
+  check_forms:
+  - form: ножове
+    stress: 3
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: нож, s: 1}
+  - form: нож
+    stress: 1
+    at: 2
+    letter: ж
+    kind: final
+    heard: ш
+    check: {w: ножове, s: 3}
+  - form: ножче
+    stress: 1
+    at: 2
+    letter: ж
+    kind: before_voiceless
+    heard: ш
+    check: {w: ножове, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: чайник
+  stress: 1
+  syllables: [чай, ник]
+  hyphenation: [чай-ник]
+  pos: noun
+  grade_min: 2
+  emoji: 🫖
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: чайници, s: 1}
+    article_short: {w: чайника, s: 1}
+  gloss: Съд, в който се вари вода.
+  source: agent draft 2026-12
+  verified: false
+- word: джоб
+  stress: 1
+  syllables: [джоб]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: джобове, s: 1}
+    diminutive: {w: джобче, s: 1}
+    article_short: {w: джоба, s: 1}
+  check_forms:
+  - form: джоб
+    stress: 1
+    at: 3
+    letter: б
+    kind: final
+    heard: п
+    check: {w: джобове, s: 1}
+  - form: джобче
+    stress: 1
+    at: 3
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: джобове, s: 1}
+  gloss: Малка торбичка, пришита към дрехата.
+  source: agent draft 2026-12
+  verified: false
+- word: чорап
+  stress: 2
+  syllables: [чо, рап]
+  hyphenation: [чо-рап]
+  pos: noun
+  grade_min: 1
+  emoji: 🧦
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: чорапи, s: 2}
+    diminutive: {w: чорапче, s: 2}
+    article_short: {w: чорапа, s: 2}
+  check_forms:
+  - form: чорап
+    stress: 2
+    at: 4
+    letter: п
+    kind: final
+    check: {w: чорапи, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: шал
+  stress: 1
+  syllables: [шал]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🧣
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: шалове, s: 1}
+    article_short: {w: шала, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: ботуш
+  stress: 2
+  syllables: [бо, туш]
+  hyphenation: [бо-туш]
+  pos: noun
+  grade_min: 1
+  emoji: 👢
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: ботуши, s: 2}
+    article_short: {w: ботуша, s: 2}
+  check_forms:
+  - form: ботуш
+    stress: 2
+    at: 4
+    letter: ш
+    kind: final
+    check: {w: ботуши, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: гардероб
+  stress: 3
+  syllables: [гар, де, роб]
+  hyphenation: [га-рдероб, гар-дероб, гарде-роб]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: things
+    plural: {w: гардероби, s: 3}
+    article_short: {w: гардероба, s: 3}
+  check_forms:
+  - form: гардероб
+    stress: 3
+    at: 7
+    letter: б
+    kind: final
+    heard: п
+    check: {w: гардероби, s: 3}
+  gloss: Шкаф за дрехи.
+  source: agent draft 2026-12
+  verified: false
+- word: ваза
+  stress: 1
+  syllables: [ва, за]
+  hyphenation: [ва-за]
+  pos: noun
+  grade_min: 1
+  emoji: 🏺
+  noun:
+    gender: f
+    kind: common
+    topic: things
+    plural: {w: вази, s: 1}
+  gloss: Съд, в който слагаме цветя.
+  source: agent draft 2026-12
+  verified: false
+- word: хляб
+  stress: 1
+  syllables: [хляб]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🍞
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: хлябове, s: 1}
+    diminutive: {w: хлебец, s: 1}
+    article_short: {w: хляба, s: 1}
+  family: [хлебец, хляб]
+  root: хляб
+  check_forms:
+  - form: хляб
+    stress: 1
+    at: 3
+    letter: б
+    kind: final
+    heard: п
+    check: {w: хлябове, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мед
+  stress: 1
+  syllables: [мед]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🍯
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    article_short: {w: меда, s: 1}
+  family: [меден]
+  root: мед
+  check_forms:
+  - form: мед
+    stress: 1
+    at: 2
+    letter: д
+    kind: final
+    heard: т
+    check: {w: меден, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мляко
+  stress: 1
+  syllables: [мля, ко]
+  hyphenation: [мля-ко]
+  pos: noun
+  grade_min: 1
+  emoji: 🥛
+  noun: {gender: n, kind: common, topic: food}
+  family: [млечен]
+  root: мляк
+  source: agent draft 2026-12
+  verified: false
+- word: сирене
+  stress: 1
+  syllables: [си, ре, не]
+  hyphenation: [си-рене, сире-не]
+  pos: noun
+  grade_min: 1
+  emoji: 🧀
+  noun: {gender: n, kind: common, topic: food}
+  source: agent draft 2026-12
+  verified: false
+- word: яйце
+  stress: 2
+  syllables: [яй, це]
+  hyphenation: [яй-це]
+  pos: noun
+  grade_min: 1
+  emoji: 🥚
+  noun:
+    gender: n
+    kind: common
+    topic: food
+    plural: {w: яйца, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: супа
+  stress: 1
+  syllables: [су, па]
+  hyphenation: [су-па]
+  pos: noun
+  grade_min: 1
+  emoji: 🍲
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: супи, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: торта
+  stress: 1
+  syllables: [тор, та]
+  hyphenation: [то-рта, тор-та]
+  pos: noun
+  grade_min: 1
+  emoji: 🎂
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: торти, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: бонбон
+  stress: 2
+  syllables: [бон, бон]
+  hyphenation: [бо-нбон, бон-бон]
+  pos: noun
+  grade_min: 1
+  emoji: 🍬
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: бонбони, s: 2}
+    article_short: {w: бонбона, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: салата
+  stress: 2
+  syllables: [са, ла, та]
+  hyphenation: [са-лата, сала-та]
+  pos: noun
+  grade_min: 1
+  emoji: 🥗
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: салати, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: сладолед
+  stress: 3
+  syllables: [сла, до, лед]
+  hyphenation: [сла-долед, сладо-лед]
+  pos: noun
+  grade_min: 1
+  emoji: 🍦
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: сладоледи, s: 3}
+    article_short: {w: сладоледа, s: 3}
+  check_forms:
+  - form: сладолед
+    stress: 3
+    at: 2
+    letter: а
+    kind: vowel
+    heard: ъ
+    check: {w: сладък, s: 1}
+  - form: сладолед
+    stress: 3
+    at: 7
+    letter: д
+    kind: final
+    heard: т
+    check: {w: сладоледи, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: сладкиш
+  stress: 2
+  syllables: [сла, дкиш]
+  hyphenation: [сла-дкиш, слад-киш]
+  pos: noun
+  grade_min: 2
+  emoji: 🧁
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: сладкиши, s: 2}
+    article_short: {w: сладкиша, s: 2}
+  family: [сладък]
+  root: слад
+  check_forms:
+  - form: сладкиш
+    stress: 2
+    at: 2
+    letter: а
+    kind: vowel
+    heard: ъ
+    check: {w: сладък, s: 1}
+  - form: сладкиш
+    stress: 2
+    at: 3
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: сладък, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: сок
+  stress: 1
+  syllables: [сок]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🧃
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: сокове, s: 1}
+    article_short: {w: сока, s: 1}
+  check_forms:
+  - form: сок
+    stress: 1
+    at: 2
+    letter: к
+    kind: final
+    check: {w: сокове, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: плод
+  stress: 1
+  syllables: [плод]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: плодове, s: 3}
+    article_short: {w: плода, s: 2}
+  check_forms:
+  - form: плодове
+    stress: 3
+    at: 2
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: плод, s: 1}
+  - form: плод
+    stress: 1
+    at: 3
+    letter: д
+    kind: final
+    heard: т
+    check: {w: плодове, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: ябълка
+  stress: 1
+  syllables: [я, бъл, ка]
+  hyphenation: [ябъ-лка, ябъл-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🍎
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: ябълки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: круша
+  stress: 1
+  syllables: [кру, ша]
+  hyphenation: [кру-ша]
+  pos: noun
+  grade_min: 1
+  emoji: 🍐
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: круши, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: череша
+  stress: 2
+  syllables: [че, ре, ша]
+  hyphenation: [че-реша, чере-ша]
+  pos: noun
+  grade_min: 1
+  emoji: 🍒
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: череши, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: ягода
+  stress: 1
+  syllables: [я, го, да]
+  hyphenation: [яго-да]
+  pos: noun
+  grade_min: 1
+  emoji: 🍓
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: ягоди, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: грозде
+  stress: 1
+  syllables: [гро, зде]
+  hyphenation: [гро-зде, гроз-де]
+  pos: noun
+  grade_min: 1
+  emoji: 🍇
+  noun: {gender: n, kind: common, topic: food}
+  source: agent draft 2026-12
+  verified: false
+- word: домат
+  stress: 2
+  syllables: [до, мат]
+  hyphenation: [до-мат]
+  pos: noun
+  grade_min: 1
+  emoji: 🍅
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: домати, s: 2}
+    article_short: {w: домата, s: 2}
+  check_forms:
+  - form: домат
+    stress: 2
+    at: 4
+    letter: т
+    kind: final
+    check: {w: домати, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: морков
+  stress: 1
+  syllables: [мор, ков]
+  hyphenation: [мо-рков, мор-ков]
+  pos: noun
+  grade_min: 1
+  emoji: 🥕
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: моркови, s: 1}
+    article_short: {w: моркова, s: 1}
+  check_forms:
+  - form: морков
+    stress: 1
+    at: 5
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: моркови, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: картоф
+  stress: 2
+  syllables: [кар, тоф]
+  hyphenation: [ка-ртоф, кар-тоф]
+  pos: noun
+  grade_min: 1
+  emoji: 🥔
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: картофи, s: 2}
+    article_short: {w: картофа, s: 2}
+  check_forms:
+  - form: картоф
+    stress: 2
+    at: 5
+    letter: ф
+    kind: final
+    check: {w: картофи, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: банан
+  stress: 2
+  syllables: [ба, нан]
+  hyphenation: [ба-нан]
+  pos: noun
+  grade_min: 1
+  emoji: 🍌
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: банани, s: 2}
+    article_short: {w: банана, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: лимон
+  stress: 2
+  syllables: [ли, мон]
+  hyphenation: [ли-мон]
+  pos: noun
+  grade_min: 1
+  emoji: 🍋
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: лимони, s: 2}
+    article_short: {w: лимона, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: пъпеш
+  stress: 1
+  syllables: [пъ, пеш]
+  hyphenation: [пъ-пеш]
+  pos: noun
+  grade_min: 1
+  emoji: 🍈
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: пъпеши, s: 1}
+    article_short: {w: пъпеша, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: тиква
+  stress: 1
+  syllables: [ти, ква]
+  hyphenation: [ти-ква, тик-ва]
+  pos: noun
+  grade_min: 1
+  emoji: 🎃
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: тикви, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: йогурт
+  stress: 1
+  syllables: [йо, гурт]
+  hyphenation: [йо-гурт]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: food
+    plural: {w: йогурти, s: 1}
+    article_short: {w: йогурта, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: майонеза
+  stress: 3
+  syllables: [ма, йо, не, за]
+  hyphenation: [ма-йонеза, майо-неза, майоне-за]
+  pos: noun
+  grade_min: 2
+  noun: {gender: f, kind: common, topic: food}
+  source: agent draft 2026-12
+  verified: false
+- word: гъба
+  stress: 1
+  syllables: [гъ, ба]
+  hyphenation: [гъ-ба]
+  pos: noun
+  grade_min: 1
+  emoji: 🍄
+  noun:
+    gender: f
+    kind: common
+    topic: food
+    plural: {w: гъби, s: 1}
+    diminutive: {w: гъбка, s: 1}
+  check_forms:
+  - form: гъбка
+    stress: 1
+    at: 2
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: гъба, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: котка
+  stress: 1
+  syllables: [ко, тка]
+  hyphenation: [ко-тка, кот-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐱
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: котки, s: 1}
+    diminutive: {w: котенце, s: 1}
+  family: [котенце, котка]
+  root: кот
+  check_forms:
+  - form: котка
+    stress: 1
+    at: 2
+    letter: т
+    kind: before_voiceless
+    check: {w: коте, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: куче
+  stress: 1
+  syllables: [ку, че]
+  hyphenation: [ку-че]
+  pos: noun
+  grade_min: 1
+  emoji: 🐶
+  noun:
+    gender: n
+    kind: common
+    topic: animals
+    plural: {w: кучета, s: 3}
+    diminutive: {w: кученце, s: 1}
+  family: [кученце, куче]
+  root: куч
+  source: agent draft 2026-12
+  verified: false
+- word: кон
+  stress: 1
+  syllables: [кон]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🐴
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: коне, s: 1}
+    diminutive: {w: конче, s: 1}
+    article_short: {w: коня, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: крава
+  stress: 1
+  syllables: [кра, ва]
+  hyphenation: [кра-ва]
+  pos: noun
+  grade_min: 1
+  emoji: 🐄
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: крави, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: коза
+  stress: 2
+  syllables: [ко, за]
+  hyphenation: [ко-за]
+  pos: noun
+  grade_min: 1
+  emoji: 🐐
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: кози, s: 1}
+  check_forms:
+  - form: коза
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: кози, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: овца
+  stress: 2
+  syllables: [о, вца]
+  hyphenation: [ов-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🐑
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: овце, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: кокошка
+  stress: 2
+  syllables: [ко, ко, шка]
+  hyphenation: [ко-кошка, коко-шка, кокош-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐔
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: кокошки, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: петел
+  stress: 2
+  syllables: [пе, тел]
+  hyphenation: [пе-тел]
+  pos: noun
+  grade_min: 1
+  emoji: 🐓
+  doubt: [diminutive, article_short]
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: петли, s: 2}
+    diminutive: {w: петле, s: 2}
+    article_short: {w: петела, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: патица
+  stress: 1
+  syllables: [па, ти, ца]
+  hyphenation: [па-тица, пати-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🦆
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: патици, s: 1}
+    diminutive: {w: патенце, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мишка
+  stress: 1
+  syllables: [ми, шка]
+  hyphenation: [ми-шка, миш-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐭
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: мишки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: заек
+  stress: 1
+  syllables: [за, ек]
+  hyphenation: [за-ек]
+  pos: noun
+  grade_min: 1
+  emoji: 🐰
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: зайци, s: 1}
+    diminutive: {w: зайче, s: 1}
+    article_short: {w: заека, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лисица
+  stress: 2
+  syllables: [ли, си, ца]
+  hyphenation: [ли-сица, лиси-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🦊
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: лисици, s: 2}
+    diminutive: {w: лисичка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: вълк
+  stress: 1
+  syllables: [вълк]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🐺
+  doubt: [diminutive]
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: вълци, s: 2}
+    diminutive: {w: вълче, s: 2}
+    article_short: {w: вълка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мечка
+  stress: 1
+  syllables: [ме, чка]
+  hyphenation: [ме-чка, меч-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐻
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: мечки, s: 1}
+    diminutive: {w: мече, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: слон
+  stress: 1
+  syllables: [слон]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🐘
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: слонове, s: 1}
+    diminutive: {w: слонче, s: 1}
+    article_short: {w: слона, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лъв
+  stress: 1
+  syllables: [лъв]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🦁
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: лъвове, s: 1}
+    diminutive: {w: лъвче, s: 1}
+    article_short: {w: лъва, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: тигър
+  stress: 1
+  syllables: [ти, гър]
+  hyphenation: [ти-гър]
+  pos: noun
+  grade_min: 1
+  emoji: 🐯
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: тигри, s: 1}
+    article_short: {w: тигъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: жираф
+  stress: 2
+  syllables: [жи, раф]
+  hyphenation: [жи-раф]
+  pos: noun
+  grade_min: 1
+  emoji: 🦒
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: жирафи, s: 2}
+    article_short: {w: жирафа, s: 2}
+  check_forms:
+  - form: жираф
+    stress: 2
+    at: 4
+    letter: ф
+    kind: final
+    check: {w: жирафи, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: зебра
+  stress: 1
+  syllables: [зе, бра]
+  hyphenation: [зе-бра, зеб-ра]
+  pos: noun
+  grade_min: 1
+  emoji: 🦓
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: зебри, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: крокодил
+  stress: 3
+  syllables: [кро, ко, дил]
+  hyphenation: [кро-кодил, кроко-дил]
+  pos: noun
+  grade_min: 1
+  emoji: 🐊
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: крокодили, s: 3}
+    article_short: {w: крокодила, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: маймуна
+  stress: 3
+  syllables: [май, му, на]
+  hyphenation: [май-муна, майму-на]
+  pos: noun
+  doubt: [stress, plural]
+  grade_min: 1
+  emoji: 🐒
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: маймуни, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: бобър
+  stress: 1
+  syllables: [бо, бър]
+  hyphenation: [бо-бър]
+  pos: noun
+  grade_min: 2
+  emoji: 🦫
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: бобри, s: 1}
+    article_short: {w: бобъра, s: 1}
+  gloss: Животно, което строи бент от клони в реката.
+  source: agent draft 2026-12
+  verified: false
+- word: риба
+  stress: 1
+  syllables: [ри, ба]
+  hyphenation: [ри-ба]
+  pos: noun
+  grade_min: 1
+  emoji: 🐟
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: риби, s: 1}
+    diminutive: {w: рибка, s: 1}
+  family: [рибка, рибар, риба]
+  root: риб
+  check_forms:
+  - form: рибка
+    stress: 1
+    at: 2
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: риба, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: жаба
+  stress: 1
+  syllables: [жа, ба]
+  hyphenation: [жа-ба]
+  pos: noun
+  grade_min: 1
+  emoji: 🐸
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: жаби, s: 1}
+    diminutive: {w: жабка, s: 1}
+  check_forms:
+  - form: жабка
+    stress: 1
+    at: 2
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: жаба, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пчела
+  stress: 2
+  syllables: [пче, ла]
+  hyphenation: [пче-ла]
+  pos: noun
+  grade_min: 1
+  emoji: 🐝
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: пчели, s: 2}
+    diminutive: {w: пчеличка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: мравка
+  stress: 1
+  syllables: [мра, вка]
+  hyphenation: [мра-вка, мрав-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐜
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: мравки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пеперуда
+  stress: 3
+  syllables: [пе, пе, ру, да]
+  hyphenation: [пе-перуда, пепе-руда, пеперу-да]
+  pos: noun
+  grade_min: 1
+  emoji: 🦋
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: пеперуди, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: птица
+  stress: 1
+  syllables: [пти, ца]
+  hyphenation: [пти-ца]
+  pos: noun
+  grade_min: 1
+  emoji: 🐦
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: птици, s: 1}
+    diminutive: {w: птичка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: щъркел
+  stress: 1
+  syllables: [щър, кел]
+  hyphenation: [щъ-ркел, щър-кел]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: щъркели, s: 1}
+    article_short: {w: щъркела, s: 1}
+  gloss: Голяма бяла птица с червен клюн и дълги крака.
+  source: agent draft 2026-12
+  verified: false
+- word: щурец
+  stress: 2
+  syllables: [щу, рец]
+  hyphenation: [щу-рец]
+  pos: noun
+  grade_min: 1
+  emoji: 🦗
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: щурци, s: 2}
+    article_short: {w: щуреца, s: 3}
+  gloss: Насекомо, което свири вечер в тревата.
+  source: agent draft 2026-12
+  verified: false
+- word: гущер
+  stress: 1
+  syllables: [гу, щер]
+  hyphenation: [гу-щер]
+  pos: noun
+  grade_min: 1
+  emoji: 🦎
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: гущери, s: 1}
+    article_short: {w: гущера, s: 1}
+  gloss: Малко животно с опашка, което обича да се пече на слънце.
+  source: agent draft 2026-12
+  verified: false
+- word: охлюв
+  stress: 1
+  syllables: [о, хлюв]
+  hyphenation: [ох-люв]
+  pos: noun
+  grade_min: 1
+  emoji: 🐌
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: охлюви, s: 1}
+    article_short: {w: охлюва, s: 1}
+  check_forms:
+  - form: охлюв
+    stress: 1
+    at: 4
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: охлюви, s: 1}
+  gloss: Бавно животно с черупка на гърба.
+  source: agent draft 2026-12
+  verified: false
+- word: паяк
+  stress: 1
+  syllables: [па, як]
+  hyphenation: [па-як]
+  pos: noun
+  grade_min: 1
+  emoji: 🕷️
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: паяци, s: 1}
+    article_short: {w: паяка, s: 1}
+  gloss: Животно с осем крака, което плете паяжина.
+  source: agent draft 2026-12
+  verified: false
+- word: сова
+  stress: 2
+  syllables: [со, ва]
+  hyphenation: [со-ва]
+  pos: noun
+  doubt: [stress, plural]
+  grade_min: 1
+  emoji: 🦉
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: сови, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: гълъб
+  stress: 1
+  syllables: [гъ, лъб]
+  hyphenation: [гъ-лъб]
+  pos: noun
+  grade_min: 1
+  emoji: 🕊️
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: гълъби, s: 1}
+    diminutive: {w: гълъбче, s: 1}
+    article_short: {w: гълъба, s: 1}
+  check_forms:
+  - form: гълъб
+    stress: 1
+    at: 4
+    letter: б
+    kind: final
+    heard: п
+    check: {w: гълъби, s: 1}
+  - form: гълъбче
+    stress: 1
+    at: 4
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: гълъби, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: костенурка
+  stress: 3
+  syllables: [ко, сте, нур, ка]
+  hyphenation: [ко-стенурка, кос-тенурка, косте-нурка, костену-рка, костенур-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🐢
+  noun:
+    gender: f
+    kind: common
+    topic: animals
+    plural: {w: костенурки, s: 3}
+  gloss: Животно с твърда черупка, което ходи много бавно.
+  source: agent draft 2026-12
+  verified: false
+- word: дракон
+  stress: 2
+  syllables: [дра, кон]
+  hyphenation: [дра-кон]
+  pos: noun
+  grade_min: 1
+  emoji: 🐉
+  noun:
+    gender: m
+    kind: common
+    topic: animals
+    plural: {w: дракони, s: 2}
+    article_short: {w: дракона, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: джудже
+  stress: 2
+  syllables: [джу, дже]
+  hyphenation: [джу-дже]
+  pos: noun
+  grade_min: 1
+  emoji: 🧙
+  noun:
+    gender: n
+    kind: common
+    topic: animals
+    plural: {w: джуджета, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: вода
+  stress: 2
+  syllables: [во, да]
+  hyphenation: [во-да]
+  pos: noun
+  grade_min: 1
+  emoji: 💧
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: води, s: 1}
+    diminutive: {w: водичка, s: 2}
+  family: [водичка, воден, водопад, вода]
+  root: вод
+  check_forms:
+  - form: вода
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: води, s: 1}
+  - form: водичка
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: води, s: 1}
+  gloss: Течност, която пием и с която се мием.
+  source: agent draft 2026-12
+  verified: false
+- word: гора
+  stress: 2
+  syllables: [го, ра]
+  hyphenation: [го-ра]
+  pos: noun
+  grade_min: 1
+  emoji: 🌲
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: гори, s: 1}
+    diminutive: {w: горичка, s: 2}
+  family: [горичка, горски, гора]
+  root: гор
+  check_forms:
+  - form: гора
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: гори, s: 1}
+  - form: горичка
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: гори, s: 1}
+  gloss: Много дървета, които растат заедно.
+  source: agent draft 2026-12
+  verified: false
+- word: трева
+  stress: 2
+  syllables: [тре, ва]
+  hyphenation: [тре-ва]
+  pos: noun
+  grade_min: 1
+  emoji: 🌿
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: треви, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: река
+  stress: 2
+  syllables: [ре, ка]
+  hyphenation: [ре-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🏞️
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: реки, s: 2}
+  gloss: Вода, която тече дълго през полето.
+  source: agent draft 2026-12
+  verified: false
+- word: планина
+  stress: 3
+  syllables: [пла, ни, на]
+  hyphenation: [пла-нина, плани-на]
+  pos: noun
+  grade_min: 1
+  emoji: ⛰️
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: планини, s: 3}
+  gloss: Висока земя с много върхове.
+  source: agent draft 2026-12
+  verified: false
+- word: звезда
+  stress: 2
+  syllables: [зве, зда]
+  hyphenation: [зве-зда, звез-да]
+  pos: noun
+  grade_min: 1
+  emoji: ⭐
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: звезди, s: 2}
+    diminutive: {w: звездичка, s: 2}
+  family: [звездичка, звезден, звезда]
+  root: звезд
+  check_forms:
+  - form: звезда
+    stress: 2
+    at: 2
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: звезден, s: 1}
+  - form: звездичка
+    stress: 2
+    at: 2
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: звезден, s: 1}
+  gloss: Свети високо на нощното небе.
+  source: agent draft 2026-12
+  verified: false
+- word: земя
+  stress: 2
+  syllables: [зе, мя]
+  hyphenation: [зе-мя]
+  pos: noun
+  grade_min: 1
+  emoji: 🌍
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: земи, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: слънце
+  stress: 1
+  syllables: [слън, це]
+  hyphenation: [слъ-нце, слън-це]
+  pos: noun
+  grade_min: 1
+  emoji: ☀️
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: слънца, s: 1}
+    diminutive: {w: слънчице, s: 1}
+  family: [слънчице, слънчев, слънце]
+  root: слънц
+  source: agent draft 2026-12
+  verified: false
+- word: небе
+  stress: 2
+  syllables: [не, бе]
+  hyphenation: [не-бе]
+  pos: noun
+  grade_min: 1
+  emoji: 🌌
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: небеса, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: облак
+  stress: 1
+  syllables: [о, блак]
+  hyphenation: [об-лак]
+  pos: noun
+  grade_min: 1
+  emoji: ☁️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: облаци, s: 1}
+    diminutive: {w: облаче, s: 1}
+    article_short: {w: облака, s: 1}
+  gloss: Нещо бяло или сиво на небето, от което може да вали.
+  source: agent draft 2026-12
+  verified: false
+- word: дъжд
+  stress: 1
+  syllables: [дъжд]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🌧️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: дъждове, s: 3}
+    article_short: {w: дъжда, s: 2}
+  check_forms:
+  - form: дъжд
+    stress: 1
+    at: 3
+    letter: д
+    kind: final
+    heard: т
+    check: {w: дъждове, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: сняг
+  stress: 1
+  syllables: [сняг]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: ❄️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: снегове, s: 3}
+    article_short: {w: снега, s: 1}
+  family: [снежен, снежинка]
+  root: сняг
+  check_forms:
+  - form: сняг
+    stress: 1
+    at: 3
+    letter: г
+    kind: final
+    heard: к
+    check: {w: снегове, s: 3}
+  gloss: Бели пухчета, които падат от небето през зимата.
+  source: agent draft 2026-12
+  verified: false
+- word: снежинка
+  stress: 2
+  syllables: [сне, жин, ка]
+  hyphenation: [сне-жинка, снежи-нка, снежин-ка]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: снежинки, s: 2}
+  family: [сняг, снежен]
+  root: снеж
+  check_forms:
+  - form: снежинка
+    stress: 2
+    at: 2
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: снежен, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лед
+  stress: 1
+  syllables: [лед]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🧊
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: ледове, s: 3}
+    article_short: {w: леда, s: 2}
+  family: [леден]
+  root: лед
+  check_forms:
+  - form: лед
+    stress: 1
+    at: 2
+    letter: д
+    kind: final
+    heard: т
+    check: {w: ледове, s: 3}
+  gloss: Замръзнала вода.
+  source: agent draft 2026-12
+  verified: false
+- word: дъга
+  stress: 1
+  syllables: [дъ, га]
+  hyphenation: [дъ-га]
+  pos: noun
+  grade_min: 1
+  emoji: 🌈
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: дъги, s: 1}
+  gloss: Цветна ивица на небето след дъжд.
+  source: agent draft 2026-12
+  verified: false
+- word: вятър
+  stress: 1
+  syllables: [вя, тър]
+  hyphenation: [вя-тър]
+  pos: noun
+  grade_min: 2
+  emoji: 💨
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: ветрове, s: 3}
+    article_short: {w: вятъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: огън
+  stress: 1
+  syllables: [о, гън]
+  hyphenation: []
+  pos: noun
+  grade_min: 2
+  emoji: 🔥
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: огньове, s: 2}
+    article_short: {w: огъня, s: 1}
+  family: [огнен]
+  root: огън
+  gloss: Пламъци, които горят и топлят.
+  source: agent draft 2026-12
+  verified: false
+- word: камък
+  stress: 1
+  syllables: [ка, мък]
+  hyphenation: [ка-мък]
+  pos: noun
+  grade_min: 2
+  emoji: 🪨
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: камъни, s: 1}
+    diminutive: {w: камъче, s: 1}
+    article_short: {w: камъка, s: 1}
+  family: [каменен, камъче, камък]
+  root: кам
+  gloss: Твърдо парче от скала.
+  source: agent draft 2026-12
+  verified: false
+- word: дърво
+  stress: 2
+  syllables: [дър, во]
+  hyphenation: [дъ-рво, дър-во]
+  pos: noun
+  grade_min: 1
+  emoji: 🌳
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: дървета, s: 3}
+    diminutive: {w: дървенце, s: 2}
+  family: [дървенце, дървен, дървар, дърво]
+  root: дърв
+  check_forms:
+  - form: дърво
+    stress: 2
+    at: 1
+    letter: ъ
+    kind: vowel
+    heard: а
+    check: {w: дървен, s: 1}
+  - form: дървенце
+    stress: 2
+    at: 1
+    letter: ъ
+    kind: vowel
+    heard: а
+    check: {w: дървен, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: цвете
+  stress: 1
+  syllables: [цве, те]
+  hyphenation: [цве-те]
+  pos: noun
+  grade_min: 1
+  emoji: 🌼
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: цветя, s: 2}
+    diminutive: {w: цветенце, s: 1}
+  family: [цветенце, цветен, цвете]
+  root: цвет
+  source: agent draft 2026-12
+  verified: false
+- word: роза
+  stress: 1
+  syllables: [ро, за]
+  hyphenation: [ро-за]
+  pos: noun
+  grade_min: 1
+  emoji: 🌹
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: рози, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лале
+  stress: 1
+  syllables: [ла, ле]
+  hyphenation: [ла-ле]
+  pos: noun
+  grade_min: 1
+  emoji: 🌷
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: лалета, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лист
+  stress: 1
+  syllables: [лист]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🍃
+  doubt: [diminutive]
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: листа, s: 2}
+    diminutive: {w: листенце, s: 2}
+    article_short: {w: листа, s: 1}
+  check_forms:
+  - form: лист
+    stress: 1
+    at: 3
+    letter: т
+    kind: final
+    check: {w: листа, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: зима
+  stress: 1
+  syllables: [зи, ма]
+  hyphenation: [зи-ма]
+  pos: noun
+  grade_min: 1
+  emoji: ⛄
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: зими, s: 1}
+  family: [зимен]
+  root: зим
+  gloss: Най-студеният сезон.
+  source: agent draft 2026-12
+  verified: false
+- word: пролет
+  stress: 1
+  syllables: [про, лет]
+  hyphenation: [про-лет]
+  pos: noun
+  grade_min: 1
+  emoji: 🌱
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: пролети, s: 1}
+  family: [пролетен]
+  root: пролет
+  gloss: Сезонът след зимата.
+  source: agent draft 2026-12
+  verified: false
+- word: лято
+  stress: 1
+  syllables: [ля, то]
+  hyphenation: [ля-то]
+  pos: noun
+  grade_min: 1
+  emoji: 🌞
+  noun:
+    gender: n
+    kind: common
+    topic: nature
+    plural: {w: лета, s: 2}
+  family: [летен]
+  root: лят
+  gloss: Най-топлият сезон.
+  source: agent draft 2026-12
+  verified: false
+- word: есен
+  stress: 1
+  syllables: [е, сен]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🍂
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: есени, s: 1}
+  family: [есенен]
+  root: есен
+  gloss: Сезонът след лятото.
+  source: agent draft 2026-12
+  verified: false
+- word: нощ
+  stress: 1
+  syllables: [нощ]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🌃
+  noun:
+    gender: f
+    kind: common
+    topic: nature
+    plural: {w: нощи, s: 1}
+  gloss: Времето, когато е тъмно и спим.
+  source: agent draft 2026-12
+  verified: false
+- word: ден
+  stress: 1
+  syllables: [ден]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: дни, s: 1}
+    article_short: {w: деня, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: месец
+  stress: 1
+  syllables: [ме, сец]
+  hyphenation: [ме-сец]
+  pos: noun
+  grade_min: 2
+  emoji: 🗓️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: месеци, s: 1}
+    article_short: {w: месеца, s: 1}
+  gloss: Една от дванадесетте части на годината.
+  source: agent draft 2026-12
+  verified: false
+- word: бряг
+  stress: 1
+  syllables: [бряг]
+  hyphenation: []
+  pos: noun
+  grade_min: 2
+  emoji: 🏖️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: брегове, s: 3}
+    article_short: {w: брега, s: 1}
+  check_forms:
+  - form: бряг
+    stress: 1
+    at: 3
+    letter: г
+    kind: final
+    heard: к
+    check: {w: брегове, s: 3}
+  gloss: Земята до морето или до реката.
+  source: agent draft 2026-12
+  verified: false
+- word: мост
+  stress: 1
+  syllables: [мост]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🌉
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: мостове, s: 3}
+    diminutive: {w: мостче, s: 1}
+    article_short: {w: моста, s: 1}
+  check_forms:
+  - form: мостове
+    stress: 3
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: мост, s: 1}
+  - form: мост
+    stress: 1
+    at: 3
+    letter: т
+    kind: final
+    check: {w: мостове, s: 3}
+  gloss: Път над река.
+  source: agent draft 2026-12
+  verified: false
+- word: път
+  stress: 1
+  syllables: [път]
+  hyphenation: []
+  pos: noun
+  grade_min: 2
+  emoji: 🛣️
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: пътища, s: 2}
+    article_short: {w: пътя, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: водопад
+  stress: 3
+  syllables: [во, до, пад]
+  hyphenation: [во-допад, водо-пад]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: nature
+    plural: {w: водопади, s: 3}
+    article_short: {w: водопада, s: 3}
+  family: [вода, водичка, воден]
+  root: вод
+  check_forms:
+  - form: водопад
+    stress: 3
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: води, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: град
+  stress: 1
+  syllables: [град]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🏙️
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: градове, s: 3}
+    diminutive: {w: градче, s: 1}
+    article_short: {w: града, s: 1}
+  check_forms:
+  - form: градове
+    stress: 3
+    at: 2
+    letter: а
+    kind: vowel
+    heard: ъ
+    check: {w: град, s: 1}
+  - form: град
+    stress: 1
+    at: 3
+    letter: д
+    kind: final
+    heard: т
+    check: {w: градове, s: 3}
+  - form: градче
+    stress: 1
+    at: 3
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: градове, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: сграда
+  stress: 1
+  syllables: [сгра, да]
+  hyphenation: [сгра-да]
+  pos: noun
+  grade_min: 3
+  emoji: 🏢
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: сгради, s: 1}
+  check_forms:
+  - {form: сграда, stress: 1, at: 0, letter: с, kind: before_voiced, heard: з, rule: s_prefix}
+  source: agent draft 2026-12
+  verified: false
+- word: самолет
+  stress: 3
+  syllables: [са, мо, лет]
+  hyphenation: [са-молет, само-лет]
+  pos: noun
+  grade_min: 1
+  emoji: ✈️
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: самолети, s: 3}
+    article_short: {w: самолета, s: 3}
+  check_forms:
+  - form: самолет
+    stress: 3
+    at: 6
+    letter: т
+    kind: final
+    check: {w: самолети, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: влак
+  stress: 1
+  syllables: [влак]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🚂
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: влакове, s: 1}
+    article_short: {w: влака, s: 1}
+  check_forms:
+  - form: влак
+    stress: 1
+    at: 3
+    letter: к
+    kind: final
+    check: {w: влакове, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: кораб
+  stress: 1
+  syllables: [ко, раб]
+  hyphenation: [ко-раб]
+  pos: noun
+  grade_min: 2
+  emoji: 🚢
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: кораби, s: 2}
+    article_short: {w: кораба, s: 1}
+  check_forms:
+  - form: кораби
+    stress: 2
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: кораб, s: 1}
+  - form: кораб
+    stress: 1
+    at: 4
+    letter: б
+    kind: final
+    heard: п
+    check: {w: кораби, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: автобус
+  stress: 3
+  syllables: [а, вто, бус]
+  hyphenation: [ав-тобус, авто-бус]
+  pos: noun
+  grade_min: 1
+  emoji: 🚌
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: автобуси, s: 3}
+    article_short: {w: автобуса, s: 3}
+  source: agent draft 2026-12
+  verified: false
+- word: велосипед
+  stress: 4
+  syllables: [ве, ло, си, пед]
+  hyphenation: [ве-лосипед, вело-сипед, велоси-пед]
+  pos: noun
+  grade_min: 1
+  emoji: 🚲
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: велосипеди, s: 4}
+    article_short: {w: велосипеда, s: 4}
+  check_forms:
+  - form: велосипед
+    stress: 4
+    at: 8
+    letter: д
+    kind: final
+    heard: т
+    check: {w: велосипеди, s: 4}
+  source: agent draft 2026-12
+  verified: false
+- word: кола
+  stress: 2
+  syllables: [ко, ла]
+  hyphenation: [ко-ла]
+  pos: noun
+  grade_min: 1
+  emoji: 🚗
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: коли, s: 2}
+    diminutive: {w: количка, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: лодка
+  stress: 1
+  syllables: [ло, дка]
+  hyphenation: [ло-дка, лод-ка]
+  pos: noun
+  grade_min: 1
+  emoji: 🛶
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: лодки, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: ракета
+  stress: 2
+  syllables: [ра, ке, та]
+  hyphenation: [ра-кета, раке-та]
+  pos: noun
+  grade_min: 1
+  emoji: 🚀
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: ракети, s: 2}
+  gloss: Машина, която лети към космоса.
+  source: agent draft 2026-12
+  verified: false
+- word: шейна
+  stress: 2
+  syllables: [шей, на]
+  hyphenation: [шей-на]
+  pos: noun
+  grade_min: 1
+  emoji: 🛷
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: шейни, s: 2}
+  gloss: С нея се пързаляме по снега.
+  source: agent draft 2026-12
+  verified: false
+- word: замък
+  stress: 1
+  syllables: [за, мък]
+  hyphenation: [за-мък]
+  pos: noun
+  grade_min: 2
+  emoji: 🏰
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: замъци, s: 1}
+    article_short: {w: замъка, s: 1}
+  gloss: Голяма стара сграда с кули, в която са живели царе.
+  source: agent draft 2026-12
+  verified: false
+- word: кралица
+  stress: 2
+  syllables: [кра, ли, ца]
+  hyphenation: [кра-лица, крали-ца]
+  pos: noun
+  grade_min: 2
+  emoji: 👸
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: кралици, s: 2}
+  check_forms:
+  - form: кралица
+    stress: 2
+    at: 2
+    letter: а
+    kind: vowel
+    heard: ъ
+    check: {w: крал, s: 1}
+  gloss: Жена, която управлява кралство.
+  source: agent draft 2026-12
+  verified: false
+- word: робот
+  stress: 1
+  syllables: [ро, бот]
+  hyphenation: [ро-бот]
+  pos: noun
+  grade_min: 1
+  emoji: 🤖
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: роботи, s: 1}
+    article_short: {w: робота, s: 1}
+  check_forms:
+  - form: робот
+    stress: 1
+    at: 4
+    letter: т
+    kind: final
+    check: {w: роботи, s: 1}
+  gloss: Машина, която върши работа сама.
+  source: agent draft 2026-12
+  verified: false
+- word: лекар
+  stress: 1
+  syllables: [ле, кар]
+  hyphenation: [ле-кар]
+  pos: noun
+  grade_min: 1
+  emoji: 🧑‍⚕️
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: лекари, s: 1}
+    article_short: {w: лекаря, s: 1}
+  synonyms: [доктор]
+  gloss: Човек, който лекува болните.
+  source: agent draft 2026-12
+  verified: false
+- word: доктор
+  stress: 1
+  syllables: [до, ктор]
+  hyphenation: [до-ктор, док-тор]
+  pos: noun
+  grade_min: 3
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: доктори, s: 1}
+    article_short: {w: доктора, s: 1}
+  synonyms: [лекар]
+  source: agent draft 2026-12
+  verified: false
+- word: готвач
+  stress: 2
+  syllables: [го, твач]
+  hyphenation: [го-твач, гот-вач]
+  pos: noun
+  grade_min: 2
+  emoji: 🧑‍🍳
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: готвачи, s: 2}
+    article_short: {w: готвача, s: 2}
+  family: [готвя, сготвя]
+  root: готв
+  gloss: Човек, който приготвя храна.
+  source: agent draft 2026-12
+  verified: false
+- word: шофьор
+  stress: 2
+  syllables: [шо, фьор]
+  hyphenation: [шо-фьор]
+  pos: noun
+  grade_min: 1
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: шофьори, s: 2}
+    article_short: {w: шофьора, s: 2}
+  gloss: Човек, който кара кола или автобус.
+  source: agent draft 2026-12
+  verified: false
+- word: фризьор
+  stress: 2
+  syllables: [фри, зьор]
+  hyphenation: [фри-зьор]
+  pos: noun
+  grade_min: 2
+  emoji: 💇
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: фризьори, s: 2}
+    article_short: {w: фризьора, s: 2}
+  gloss: Човек, който подстригва косата.
+  source: agent draft 2026-12
+  verified: false
+- word: актьор
+  stress: 2
+  syllables: [а, ктьор]
+  hyphenation: [ак-тьор]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: актьори, s: 2}
+    article_short: {w: актьора, s: 2}
+  gloss: Човек, който играе в театъра или в киното.
+  source: agent draft 2026-12
+  verified: false
+- word: театър
+  stress: 2
+  syllables: [те, а, тър]
+  hyphenation: [те-атър, теа-тър]
+  pos: noun
+  grade_min: 2
+  emoji: 🎭
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: театри, s: 2}
+    article_short: {w: театъра, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: метър
+  stress: 1
+  syllables: [ме, тър]
+  hyphenation: [ме-тър]
+  pos: noun
+  grade_min: 2
+  emoji: 📏
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: метри, s: 1}
+    article_short: {w: метъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: литър
+  stress: 1
+  syllables: [ли, тър]
+  hyphenation: [ли-тър]
+  pos: noun
+  grade_min: 2
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: литри, s: 1}
+    article_short: {w: литъра, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: ъгъл
+  stress: 1
+  syllables: [ъ, гъл]
+  hyphenation: []
+  pos: noun
+  grade_min: 2
+  emoji: 📐
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: ъгли, s: 1}
+    article_short: {w: ъгъла, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: рибар
+  stress: 2
+  syllables: [ри, бар]
+  hyphenation: [ри-бар]
+  pos: noun
+  grade_min: 2
+  emoji: 🎣
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: рибари, s: 2}
+    article_short: {w: рибаря, s: 2}
+  family: [риба, рибка]
+  root: риб
+  check_forms:
+  - form: рибар
+    stress: 2
+    at: 1
+    letter: и
+    kind: vowel
+    heard: е
+    check: {w: риба, s: 1}
+  gloss: Човек, който лови риба.
+  source: agent draft 2026-12
+  verified: false
+- word: певец
+  stress: 2
+  syllables: [пе, вец]
+  hyphenation: [пе-вец]
+  pos: noun
+  grade_min: 2
+  emoji: 🎤
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: певци, s: 2}
+    article_short: {w: певеца, s: 3}
+  family: [пея, песен, изпея]
+  root: пе
+  check_forms:
+  - form: певец
+    stress: 2
+    at: 1
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: пея, s: 1}
+  gloss: Човек, който пее.
+  source: agent draft 2026-12
+  verified: false
+- word: писател
+  stress: 2
+  syllables: [пи, са, тел]
+  hyphenation: [пи-сател, писа-тел]
+  pos: noun
+  grade_min: 3
+  emoji: ✍️
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: писатели, s: 2}
+    article_short: {w: писателя, s: 2}
+  family: [пиша, писмо, препиша, напиша, подпиша]
+  root: пис
+  check_forms:
+  - form: писател
+    stress: 2
+    at: 1
+    letter: и
+    kind: vowel
+    heard: е
+    check: {w: пиша, s: 1}
+  gloss: Човек, който пише книги.
+  source: agent draft 2026-12
+  verified: false
+- word: дървар
+  stress: 2
+  syllables: [дър, вар]
+  hyphenation: [дъ-рвар, дър-вар]
+  pos: noun
+  grade_min: 3
+  emoji: 🪓
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: дървари, s: 2}
+    article_short: {w: дърваря, s: 2}
+  family: [дърво, дървенце, дървен]
+  root: дърв
+  check_forms:
+  - form: дървар
+    stress: 2
+    at: 1
+    letter: ъ
+    kind: vowel
+    heard: а
+    check: {w: дървен, s: 1}
+  gloss: Човек, който сече дърва.
+  source: agent draft 2026-12
+  verified: false
+- word: войник
+  stress: 2
+  syllables: [вой, ник]
+  hyphenation: [вой-ник]
+  pos: noun
+  grade_min: 1
+  emoji: 💂
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: войници, s: 2}
+    article_short: {w: войника, s: 3}
+  gloss: Човек, който пази страната.
+  source: agent draft 2026-12
+  verified: false
+- word: отбор
+  stress: 2
+  syllables: [о, тбор]
+  hyphenation: [от-бор]
+  pos: noun
+  grade_min: 3
+  emoji: 🏆
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: отбори, s: 2}
+    article_short: {w: отбора, s: 2}
+  check_forms:
+  - {form: отбор, stress: 2, at: 1, letter: т, kind: before_voiced, heard: д, rule: ot_prefix}
+  gloss: Група хора, които играят заедно.
+  source: agent draft 2026-12
+  verified: false
+- word: сватба
+  stress: 1
+  syllables: [сва, тба]
+  hyphenation: [сва-тба, сват-ба]
+  pos: noun
+  grade_min: 3
+  emoji: 💒
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: сватби, s: 1}
+  check_forms:
+  - {form: сватба, stress: 1, at: 3, letter: т, kind: before_voiced, heard: д, rule: t_before_voiced}
+  gloss: Празник, когато двама души се женят.
+  source: agent draft 2026-12
+  verified: false
+- word: юмрук
+  stress: 2
+  syllables: [юм, рук]
+  hyphenation: [юм-рук]
+  pos: noun
+  grade_min: 1
+  emoji: ✊
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: юмруци, s: 2}
+    article_short: {w: юмрука, s: 3}
+  gloss: Свита ръка.
+  source: agent draft 2026-12
+  verified: false
+- word: джунгла
+  stress: 1
+  syllables: [джун, гла]
+  hyphenation: [джу-нгла, джун-гла, джунг-ла]
+  pos: noun
+  grade_min: 1
+  emoji: 🌴
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: джунгли, s: 1}
+  gloss: Гъста гора в топлите страни.
+  source: agent draft 2026-12
+  verified: false
+- word: ръка
+  stress: 2
+  syllables: [ръ, ка]
+  hyphenation: [ръ-ка]
+  pos: noun
+  grade_min: 1
+  emoji: ✋
+  noun:
+    gender: f
+    kind: common
+    topic: town
+    plural: {w: ръце, s: 2}
+    diminutive: {w: ръчичка, s: 2}
+  check_forms:
+  - form: ръка
+    stress: 2
+    at: 1
+    letter: ъ
+    kind: vowel
+    heard: а
+    check: {w: ръчен, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: крак
+  stress: 1
+  syllables: [крак]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🦶
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: крака, s: 2}
+    diminutive: {w: краче, s: 1}
+    article_short: {w: крака, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: око
+  stress: 2
+  syllables: [о, ко]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 👁️
+  doubt: [diminutive]
+  noun:
+    gender: n
+    kind: common
+    topic: town
+    plural: {w: очи, s: 2}
+    diminutive: {w: очице, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: ухо
+  stress: 2
+  syllables: [у, хо]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 👂
+  noun:
+    gender: n
+    kind: common
+    topic: town
+    plural: {w: уши, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: сърце
+  stress: 2
+  syllables: [сър, це]
+  hyphenation: [съ-рце, сър-це]
+  pos: noun
+  grade_min: 1
+  emoji: ❤️
+  noun:
+    gender: n
+    kind: common
+    topic: town
+    plural: {w: сърца, s: 2}
+    diminutive: {w: сърчице, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: зъб
+  stress: 1
+  syllables: [зъб]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 🦷
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: зъби, s: 1}
+    diminutive: {w: зъбче, s: 1}
+    article_short: {w: зъба, s: 1}
+  family: [зъбче, беззъб, зъб]
+  root: зъб
+  check_forms:
+  - form: зъб
+    stress: 1
+    at: 2
+    letter: б
+    kind: final
+    heard: п
+    check: {w: зъби, s: 1}
+  - form: зъбче
+    stress: 1
+    at: 2
+    letter: б
+    kind: before_voiceless
+    heard: п
+    check: {w: зъби, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: нос
+  stress: 1
+  syllables: [нос]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  emoji: 👃
+  doubt: [plural]
+  noun:
+    gender: m
+    kind: common
+    topic: town
+    plural: {w: носове, s: 3}
+    diminutive: {w: носле, s: 1}
+    article_short: {w: носа, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: смелост
+  stress: 1
+  syllables: [сме, лост]
+  hyphenation: [сме-лост]
+  pos: noun
+  grade_min: 3
+  noun: {gender: f, kind: common, topic: town}
+  family: [смел]
+  root: смел
+  synonyms: [храброст]
+  source: agent draft 2026-12
+  verified: false
+- word: храброст
+  stress: 1
+  syllables: [хра, брост]
+  hyphenation: [хра-брост, храб-рост]
+  pos: noun
+  grade_min: 3
+  noun: {gender: f, kind: common, topic: town}
+  family: [храбър]
+  root: храб
+  synonyms: [смелост]
+  source: agent draft 2026-12
+  verified: false
+- word: Мария
+  stress: 2
+  syllables: [Ма, ри, я]
+  hyphenation: [Ма-рия]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Иван
+  stress: 2
+  syllables: [И, ван]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Петър
+  stress: 1
+  syllables: [Пе, тър]
+  hyphenation: [Пе-тър]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Елена
+  stress: 2
+  syllables: [Е, ле, на]
+  hyphenation: [Еле-на]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Георги
+  stress: 2
+  syllables: [Ге, ор, ги]
+  hyphenation: [Ге-орги, Гео-рги, Геор-ги]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Йордан
+  stress: 2
+  syllables: [Йор, дан]
+  hyphenation: [Йо-рдан, Йор-дан]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Нина
+  stress: 1
+  syllables: [Ни, на]
+  hyphenation: [Ни-на]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Алекс
+  stress: 2
+  syllables: [А, лекс]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Юлия
+  stress: 1
+  syllables: [Ю, ли, я]
+  hyphenation: []
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: Десислава
+  stress: 2
+  syllables: [Де, си, сла, ва]
+  hyphenation: [Де-сислава, Деси-слава, Десис-лава, Десисла-ва]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: person}
+  source: agent draft 2026-12
+  verified: false
+- word: София
+  stress: 1
+  syllables: [Со, фи, я]
+  hyphenation: [Со-фия]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: Пловдив
+  stress: 1
+  syllables: [Пло, вдив]
+  hyphenation: [Пло-вдив, Плов-див]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: Варна
+  stress: 1
+  syllables: [Вар, на]
+  hyphenation: [Ва-рна, Вар-на]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: Бургас
+  stress: 2
+  syllables: [Бур, гас]
+  hyphenation: [Бу-ргас, Бур-гас]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: Русе
+  stress: 1
+  syllables: [Ру, се]
+  hyphenation: [Ру-се]
+  pos: noun
+  grade_min: 1
+  noun: {gender: n, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: България
+  stress: 2
+  syllables: [Бъл, га, ри, я]
+  hyphenation: [Бъ-лгария, Бъл-гария, Бълга-рия]
+  pos: noun
+  grade_min: 1
+  emoji: 🇧🇬
+  noun: {gender: f, kind: proper, proper_kind: place}
+  source: agent draft 2026-12
+  verified: false
+- word: Дунав
+  stress: 1
+  syllables: [Ду, нав]
+  hyphenation: [Ду-нав]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: river}
+  source: agent draft 2026-12
+  verified: false
+- word: Марица
+  stress: 2
+  syllables: [Ма, ри, ца]
+  hyphenation: [Ма-рица, Мари-ца]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: river}
+  source: agent draft 2026-12
+  verified: false
+- word: Искър
+  stress: 1
+  syllables: [И, скър]
+  hyphenation: [Ис-кър]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: river}
+  source: agent draft 2026-12
+  verified: false
+- word: Рила
+  stress: 1
+  syllables: [Ри, ла]
+  hyphenation: [Ри-ла]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: mountain}
+  source: agent draft 2026-12
+  verified: false
+- word: Пирин
+  stress: 1
+  syllables: [Пи, рин]
+  hyphenation: [Пи-рин]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: mountain}
+  source: agent draft 2026-12
+  verified: false
+- word: Витоша
+  stress: 1
+  syllables: [Ви, то, ша]
+  hyphenation: [Ви-тоша, Вито-ша]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: mountain}
+  source: agent draft 2026-12
+  verified: false
+- word: Шаро
+  stress: 1
+  syllables: [Ша, ро]
+  hyphenation: [Ша-ро]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: animal}
+  source: agent draft 2026-12
+  verified: false
+- word: Мърла
+  stress: 2
+  syllables: [Мър, ла]
+  hyphenation: [Мъ-рла, Мър-ла]
+  pos: noun
+  grade_min: 1
+  noun: {gender: f, kind: proper, proper_kind: animal}
+  source: agent draft 2026-12
+  verified: false
+- word: Пухач
+  stress: 2
+  syllables: [Пу, хач]
+  hyphenation: [Пу-хач]
+  pos: noun
+  grade_min: 1
+  noun: {gender: m, kind: proper, proper_kind: animal}
+  source: agent draft 2026-12
+  verified: false
+- word: чета
+  stress: 2
+  syllables: [че, та]
+  hyphenation: [че-та]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: чета, s: 2}
+    - {w: четеш, s: 2}
+    - {w: чете, s: 2}
+    - {w: четем, s: 2}
+    - {w: четете, s: 2}
+    - {w: четат, s: 2}
+  family: [прочета]
+  root: чет
+  source: agent draft 2026-12
+  verified: false
+- word: пиша
+  stress: 1
+  syllables: [пи, ша]
+  hyphenation: [пи-ша]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: пиша, s: 1}
+    - {w: пишеш, s: 1}
+    - {w: пише, s: 1}
+    - {w: пишем, s: 1}
+    - {w: пишете, s: 1}
+    - {w: пишат, s: 1}
+  family: [писмо, писател, препиша, напиша, подпиша]
+  root: пиш
+  source: agent draft 2026-12
+  verified: false
+- word: пея
+  stress: 1
+  syllables: [пе, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🎶
+  verb:
+    present:
+    - {w: пея, s: 1}
+    - {w: пееш, s: 1}
+    - {w: пее, s: 1}
+    - {w: пеем, s: 1}
+    - {w: пеете, s: 1}
+    - {w: пеят, s: 1}
+  family: [песен, певец, изпея]
+  root: пе
+  source: agent draft 2026-12
+  verified: false
+- word: играя
+  stress: 2
+  syllables: [и, гра, я]
+  hyphenation: [иг-рая]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: играя, s: 2}
+    - {w: играеш, s: 2}
+    - {w: играе, s: 2}
+    - {w: играем, s: 2}
+    - {w: играете, s: 2}
+    - {w: играят, s: 2}
+  family: [игра, играчка]
+  root: игр
+  source: agent draft 2026-12
+  verified: false
+- word: плувам
+  stress: 1
+  syllables: [плу, вам]
+  hyphenation: [плу-вам]
+  pos: verb
+  grade_min: 1
+  emoji: 🏊
+  verb:
+    present:
+    - {w: плувам, s: 1}
+    - {w: плуваш, s: 1}
+    - {w: плува, s: 1}
+    - {w: плуваме, s: 1}
+    - {w: плувате, s: 1}
+    - {w: плуват, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: рисувам
+  stress: 2
+  syllables: [ри, су, вам]
+  hyphenation: [ри-сувам, рису-вам]
+  pos: verb
+  grade_min: 1
+  emoji: 🎨
+  verb:
+    present:
+    - {w: рисувам, s: 2}
+    - {w: рисуваш, s: 2}
+    - {w: рисува, s: 2}
+    - {w: рисуваме, s: 2}
+    - {w: рисувате, s: 2}
+    - {w: рисуват, s: 2}
+  family: [рисунка, нарисувам]
+  root: рис
+  source: agent draft 2026-12
+  verified: false
+- word: тичам
+  stress: 1
+  syllables: [ти, чам]
+  hyphenation: [ти-чам]
+  pos: verb
+  grade_min: 1
+  emoji: 🏃
+  verb:
+    present:
+    - {w: тичам, s: 1}
+    - {w: тичаш, s: 1}
+    - {w: тича, s: 1}
+    - {w: тичаме, s: 1}
+    - {w: тичате, s: 1}
+    - {w: тичат, s: 1}
+  synonyms: [бягам]
+  source: agent draft 2026-12
+  verified: false
+- word: бягам
+  stress: 1
+  syllables: [бя, гам]
+  hyphenation: [бя-гам]
+  pos: verb
+  grade_min: 2
+  verb:
+    present:
+    - {w: бягам, s: 1}
+    - {w: бягаш, s: 1}
+    - {w: бяга, s: 1}
+    - {w: бягаме, s: 1}
+    - {w: бягате, s: 1}
+    - {w: бягат, s: 1}
+  synonyms: [тичам]
+  source: agent draft 2026-12
+  verified: false
+- word: скачам
+  stress: 1
+  syllables: [ска, чам]
+  hyphenation: [ска-чам]
+  pos: verb
+  grade_min: 1
+  emoji: 🦘
+  verb:
+    present:
+    - {w: скачам, s: 1}
+    - {w: скачаш, s: 1}
+    - {w: скача, s: 1}
+    - {w: скачаме, s: 1}
+    - {w: скачате, s: 1}
+    - {w: скачат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: спя
+  stress: 1
+  syllables: [спя]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 😴
+  verb:
+    present:
+    - {w: спя, s: 1}
+    - {w: спиш, s: 1}
+    - {w: спи, s: 1}
+    - {w: спим, s: 1}
+    - {w: спите, s: 1}
+    - {w: спят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: летя
+  stress: 2
+  syllables: [ле, тя]
+  hyphenation: [ле-тя]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: летя, s: 2}
+    - {w: летиш, s: 2}
+    - {w: лети, s: 2}
+    - {w: летим, s: 2}
+    - {w: летите, s: 2}
+    - {w: летят, s: 2}
+  family: [долетя, отлетя, прелетя]
+  root: лет
+  source: agent draft 2026-12
+  verified: false
+- word: мисля
+  stress: 1
+  syllables: [ми, сля]
+  hyphenation: [ми-сля, мис-ля]
+  pos: verb
+  grade_min: 1
+  emoji: 🤔
+  verb:
+    present:
+    - {w: мисля, s: 1}
+    - {w: мислиш, s: 1}
+    - {w: мисли, s: 1}
+    - {w: мислим, s: 1}
+    - {w: мислите, s: 1}
+    - {w: мислят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: говоря
+  stress: 3
+  syllables: [го, во, ря]
+  hyphenation: [го-воря, гово-ря]
+  pos: verb
+  grade_min: 1
+  emoji: 🗣️
+  verb:
+    present:
+    - {w: говоря, s: 3}
+    - {w: говориш, s: 3}
+    - {w: говори, s: 3}
+    - {w: говорим, s: 3}
+    - {w: говорите, s: 3}
+    - {w: говорят, s: 3}
+  family: [отговор, разговор]
+  root: говор
+  synonyms: [приказвам]
+  check_forms:
+  - form: говоря
+    stress: 3
+    at: 1
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: говор, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: приказвам
+  stress: 1
+  syllables: [при, ка, звам]
+  hyphenation: [при-казвам, прика-звам, приказ-вам]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: приказвам, s: 1}
+    - {w: приказваш, s: 1}
+    - {w: приказва, s: 1}
+    - {w: приказваме, s: 1}
+    - {w: приказвате, s: 1}
+    - {w: приказват, s: 1}
+  family: [разказ, приказка]
+  root: каз
+  synonyms: [говоря]
+  prefix: при
+  source: agent draft 2026-12
+  verified: false
+- word: вървя
+  stress: 2
+  syllables: [вър, вя]
+  hyphenation: [въ-рвя, вър-вя]
+  pos: verb
+  grade_min: 1
+  emoji: 🚶
+  verb:
+    present:
+    - {w: вървя, s: 2}
+    - {w: вървиш, s: 2}
+    - {w: върви, s: 2}
+    - {w: вървим, s: 2}
+    - {w: вървите, s: 2}
+    - {w: вървят, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: седя
+  stress: 2
+  syllables: [се, дя]
+  hyphenation: [се-дя]
+  pos: verb
+  grade_min: 1
+  emoji: 🧘
+  verb:
+    present:
+    - {w: седя, s: 2}
+    - {w: седиш, s: 2}
+    - {w: седи, s: 2}
+    - {w: седим, s: 2}
+    - {w: седите, s: 2}
+    - {w: седят, s: 2}
+  check_forms:
+  - form: седя
+    stress: 2
+    at: 1
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: седна, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: стоя
+  stress: 2
+  syllables: [сто, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🧍
+  verb:
+    present:
+    - {w: стоя, s: 2}
+    - {w: стоиш, s: 2}
+    - {w: стои, s: 2}
+    - {w: стоим, s: 2}
+    - {w: стоите, s: 2}
+    - {w: стоят, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: уча
+  stress: 1
+  syllables: [у, ча]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: уча, s: 1}
+    - {w: учиш, s: 1}
+    - {w: учи, s: 1}
+    - {w: учим, s: 1}
+    - {w: учите, s: 1}
+    - {w: учат, s: 1}
+  family: [ученик, учител, училище, учебник]
+  root: уч
+  source: agent draft 2026-12
+  verified: false
+- word: нося
+  stress: 1
+  syllables: [но, ся]
+  hyphenation: [но-ся]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: нося, s: 1}
+    - {w: носиш, s: 1}
+    - {w: носи, s: 1}
+    - {w: носим, s: 1}
+    - {w: носите, s: 1}
+    - {w: носят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: ходя
+  stress: 1
+  syllables: [хо, дя]
+  hyphenation: [хо-дя]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: ходя, s: 1}
+    - {w: ходиш, s: 1}
+    - {w: ходи, s: 1}
+    - {w: ходим, s: 1}
+    - {w: ходите, s: 1}
+    - {w: ходят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: готвя
+  stress: 1
+  syllables: [го, твя]
+  hyphenation: [го-твя, гот-вя]
+  pos: verb
+  grade_min: 2
+  emoji: 🍳
+  verb:
+    present:
+    - {w: готвя, s: 1}
+    - {w: готвиш, s: 1}
+    - {w: готви, s: 1}
+    - {w: готвим, s: 1}
+    - {w: готвите, s: 1}
+    - {w: готвят, s: 1}
+  family: [сготвя, готвач]
+  root: готв
+  source: agent draft 2026-12
+  verified: false
+- word: гледам
+  stress: 1
+  syllables: [гле, дам]
+  hyphenation: [гле-дам]
+  pos: verb
+  grade_min: 1
+  emoji: 👀
+  verb:
+    present:
+    - {w: гледам, s: 1}
+    - {w: гледаш, s: 1}
+    - {w: гледа, s: 1}
+    - {w: гледаме, s: 1}
+    - {w: гледате, s: 1}
+    - {w: гледат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: слушам
+  stress: 1
+  syllables: [слу, шам]
+  hyphenation: [слу-шам]
+  pos: verb
+  grade_min: 1
+  emoji: 🎧
+  verb:
+    present:
+    - {w: слушам, s: 1}
+    - {w: слушаш, s: 1}
+    - {w: слуша, s: 1}
+    - {w: слушаме, s: 1}
+    - {w: слушате, s: 1}
+    - {w: слушат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: питам
+  stress: 1
+  syllables: [пи, там]
+  hyphenation: [пи-там]
+  pos: verb
+  grade_min: 1
+  emoji: ❓
+  verb:
+    present:
+    - {w: питам, s: 1}
+    - {w: питаш, s: 1}
+    - {w: пита, s: 1}
+    - {w: питаме, s: 1}
+    - {w: питате, s: 1}
+    - {w: питат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: обичам
+  stress: 2
+  syllables: [о, би, чам]
+  hyphenation: [оби-чам]
+  pos: verb
+  grade_min: 1
+  emoji: 🥰
+  verb:
+    present:
+    - {w: обичам, s: 2}
+    - {w: обичаш, s: 2}
+    - {w: обича, s: 2}
+    - {w: обичаме, s: 2}
+    - {w: обичате, s: 2}
+    - {w: обичат, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: имам
+  stress: 1
+  syllables: [и, мам]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: имам, s: 1}
+    - {w: имаш, s: 1}
+    - {w: има, s: 1}
+    - {w: имаме, s: 1}
+    - {w: имате, s: 1}
+    - {w: имат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: давам
+  stress: 1
+  syllables: [да, вам]
+  hyphenation: [да-вам]
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: давам, s: 1}
+    - {w: даваш, s: 1}
+    - {w: дава, s: 1}
+    - {w: даваме, s: 1}
+    - {w: давате, s: 1}
+    - {w: дават, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пия
+  stress: 1
+  syllables: [пи, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🥤
+  verb:
+    present:
+    - {w: пия, s: 1}
+    - {w: пиеш, s: 1}
+    - {w: пие, s: 1}
+    - {w: пием, s: 1}
+    - {w: пиете, s: 1}
+    - {w: пият, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мия
+  stress: 1
+  syllables: [ми, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🧽
+  verb:
+    present:
+    - {w: мия, s: 1}
+    - {w: миеш, s: 1}
+    - {w: мие, s: 1}
+    - {w: мием, s: 1}
+    - {w: миете, s: 1}
+    - {w: мият, s: 1}
+  family: [измия]
+  root: ми
+  source: agent draft 2026-12
+  verified: false
+- word: ям
+  stress: 1
+  syllables: [ям]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: ям, s: 1}
+    - {w: ядеш, s: 2}
+    - {w: яде, s: 2}
+    - {w: ядем, s: 2}
+    - {w: ядете, s: 2}
+    - {w: ядат, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: живея
+  stress: 2
+  syllables: [жи, ве, я]
+  hyphenation: [жи-вея]
+  pos: verb
+  grade_min: 2
+  verb:
+    present:
+    - {w: живея, s: 2}
+    - {w: живееш, s: 2}
+    - {w: живее, s: 2}
+    - {w: живеем, s: 2}
+    - {w: живеете, s: 2}
+    - {w: живеят, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: растя
+  stress: 2
+  syllables: [ра, стя]
+  hyphenation: [ра-стя, рас-тя]
+  pos: verb
+  grade_min: 2
+  verb:
+    present:
+    - {w: растя, s: 2}
+    - {w: растеш, s: 2}
+    - {w: расте, s: 2}
+    - {w: растем, s: 2}
+    - {w: растете, s: 2}
+    - {w: растят, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: плета
+  stress: 2
+  syllables: [пле, та]
+  hyphenation: [пле-та]
+  pos: verb
+  grade_min: 2
+  emoji: 🧶
+  verb:
+    present:
+    - {w: плета, s: 2}
+    - {w: плетеш, s: 2}
+    - {w: плете, s: 2}
+    - {w: плетем, s: 2}
+    - {w: плетете, s: 2}
+    - {w: плетат, s: 2}
+  check_forms:
+  - form: плета
+    stress: 2
+    at: 2
+    letter: е
+    kind: vowel
+    heard: и
+    check: {w: плетка, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: мога
+  stress: 1
+  syllables: [мо, га]
+  hyphenation: [мо-га]
+  pos: verb
+  grade_min: 2
+  emoji: 💪
+  verb:
+    present:
+    - {w: мога, s: 1}
+    - {w: можеш, s: 1}
+    - {w: може, s: 1}
+    - {w: можем, s: 1}
+    - {w: можете, s: 1}
+    - {w: могат, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пека
+  stress: 2
+  syllables: [пе, ка]
+  hyphenation: [пе-ка]
+  pos: verb
+  grade_min: 2
+  emoji: 🥧
+  verb:
+    present:
+    - {w: пека, s: 2}
+    - {w: печеш, s: 2}
+    - {w: пече, s: 2}
+    - {w: печем, s: 2}
+    - {w: печете, s: 2}
+    - {w: пекат, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: зная
+  stress: 1
+  syllables: [зна, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  verb:
+    present:
+    - {w: зная, s: 1}
+    - {w: знаеш, s: 1}
+    - {w: знае, s: 1}
+    - {w: знаем, s: 1}
+    - {w: знаете, s: 1}
+    - {w: знаят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: правя
+  stress: 1
+  syllables: [пра, вя]
+  hyphenation: [пра-вя]
+  pos: verb
+  grade_min: 1
+  emoji: 🔨
+  verb:
+    present:
+    - {w: правя, s: 1}
+    - {w: правиш, s: 1}
+    - {w: прави, s: 1}
+    - {w: правим, s: 1}
+    - {w: правите, s: 1}
+    - {w: правят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лая
+  stress: 1
+  syllables: [ла, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🐕
+  verb:
+    present:
+    - {w: лая, s: 1}
+    - {w: лаеш, s: 1}
+    - {w: лае, s: 1}
+    - {w: лаем, s: 1}
+    - {w: лаете, s: 1}
+    - {w: лаят, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: броя
+  stress: 2
+  syllables: [бро, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 1
+  emoji: 🔢
+  verb:
+    present:
+    - {w: броя, s: 2}
+    - {w: броиш, s: 2}
+    - {w: брои, s: 2}
+    - {w: броим, s: 2}
+    - {w: броите, s: 2}
+    - {w: броят, s: 2}
+  check_forms:
+  - form: броя
+    stress: 2
+    at: 2
+    letter: о
+    kind: vowel
+    heard: у
+    check: {w: брой, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: строя
+  stress: 2
+  syllables: [стро, я]
+  hyphenation: []
+  pos: verb
+  grade_min: 2
+  emoji: 🏗️
+  verb:
+    present:
+    - {w: строя, s: 2}
+    - {w: строиш, s: 2}
+    - {w: строи, s: 2}
+    - {w: строим, s: 2}
+    - {w: строите, s: 2}
+    - {w: строят, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: препиша
+  stress: 2
+  syllables: [пре, пи, ша]
+  hyphenation: [пре-пиша, препи-ша]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: препиша, s: 2}
+    - {w: препишеш, s: 2}
+    - {w: препише, s: 2}
+    - {w: препишем, s: 2}
+    - {w: препишете, s: 2}
+    - {w: препишат, s: 2}
+  family: [пиша, писмо, писател, напиша, подпиша]
+  root: пиш
+  prefix: пре
+  source: agent draft 2026-12
+  verified: false
+- word: напиша
+  stress: 2
+  syllables: [на, пи, ша]
+  hyphenation: [на-пиша, напи-ша]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: напиша, s: 2}
+    - {w: напишеш, s: 2}
+    - {w: напише, s: 2}
+    - {w: напишем, s: 2}
+    - {w: напишете, s: 2}
+    - {w: напишат, s: 2}
+  family: [пиша, писмо, писател, препиша, подпиша]
+  root: пиш
+  prefix: на
+  source: agent draft 2026-12
+  verified: false
+- word: подпиша
+  stress: 2
+  syllables: [по, дпи, ша]
+  hyphenation: [по-дпиша, под-пиша, подпи-ша]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: подпиша, s: 2}
+    - {w: подпишеш, s: 2}
+    - {w: подпише, s: 2}
+    - {w: подпишем, s: 2}
+    - {w: подпишете, s: 2}
+    - {w: подпишат, s: 2}
+  family: [пиша, писмо, писател, препиша, напиша]
+  root: пиш
+  prefix: под
+  source: agent draft 2026-12
+  verified: false
+- word: прочета
+  stress: 3
+  syllables: [про, че, та]
+  hyphenation: [про-чета, проче-та]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: прочета, s: 3}
+    - {w: прочетеш, s: 3}
+    - {w: прочете, s: 3}
+    - {w: прочетем, s: 3}
+    - {w: прочетете, s: 3}
+    - {w: прочетат, s: 3}
+  family: [чета]
+  root: чет
+  prefix: про
+  source: agent draft 2026-12
+  verified: false
+- word: изпея
+  stress: 2
+  syllables: [и, зпе, я]
+  hyphenation: [из-пея]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: изпея, s: 2}
+    - {w: изпееш, s: 2}
+    - {w: изпее, s: 2}
+    - {w: изпеем, s: 2}
+    - {w: изпеете, s: 2}
+    - {w: изпеят, s: 2}
+  family: [пея, песен, певец]
+  root: пе
+  prefix: из
+  source: agent draft 2026-12
+  verified: false
+- word: измия
+  stress: 2
+  syllables: [и, зми, я]
+  hyphenation: [из-мия]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: измия, s: 2}
+    - {w: измиеш, s: 2}
+    - {w: измие, s: 2}
+    - {w: измием, s: 2}
+    - {w: измиете, s: 2}
+    - {w: измият, s: 2}
+  family: [мия]
+  root: ми
+  prefix: из
+  source: agent draft 2026-12
+  verified: false
+- word: сготвя
+  stress: 1
+  syllables: [сго, твя]
+  hyphenation: [сго-твя, сгот-вя]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: сготвя, s: 1}
+    - {w: сготвиш, s: 1}
+    - {w: сготви, s: 1}
+    - {w: сготвим, s: 1}
+    - {w: сготвите, s: 1}
+    - {w: сготвят, s: 1}
+  family: [готвя, готвач]
+  root: готв
+  prefix: с
+  source: agent draft 2026-12
+  verified: false
+- word: нарисувам
+  stress: 2
+  syllables: [на, ри, су, вам]
+  hyphenation: [на-рисувам, нари-сувам, нарису-вам]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: нарисувам, s: 2}
+    - {w: нарисуваш, s: 2}
+    - {w: нарисува, s: 2}
+    - {w: нарисуваме, s: 2}
+    - {w: нарисувате, s: 2}
+    - {w: нарисуват, s: 2}
+  family: [рисувам, рисунка]
+  root: рис
+  prefix: на
+  source: agent draft 2026-12
+  verified: false
+- word: донеса
+  stress: 2
+  syllables: [до, не, са]
+  hyphenation: [до-неса, доне-са]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: донеса, s: 2}
+    - {w: донесеш, s: 2}
+    - {w: донесе, s: 2}
+    - {w: донесем, s: 2}
+    - {w: донесете, s: 2}
+    - {w: донесат, s: 2}
+  prefix: до
+  root: нес
+  source: agent draft 2026-12
+  verified: false
+- word: изпратя
+  stress: 2
+  syllables: [и, зпра, тя]
+  hyphenation: [из-пратя, изп-ратя, изпра-тя]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: изпратя, s: 2}
+    - {w: изпратиш, s: 2}
+    - {w: изпрати, s: 2}
+    - {w: изпратим, s: 2}
+    - {w: изпратите, s: 2}
+    - {w: изпратят, s: 2}
+  prefix: из
+  root: прат
+  source: agent draft 2026-12
+  verified: false
+- word: долетя
+  stress: 3
+  syllables: [до, ле, тя]
+  hyphenation: [до-летя, доле-тя]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: долетя, s: 3}
+    - {w: долетиш, s: 3}
+    - {w: долети, s: 3}
+    - {w: долетим, s: 3}
+    - {w: долетите, s: 3}
+    - {w: долетят, s: 3}
+  family: [летя, отлетя, прелетя]
+  root: лет
+  prefix: до
+  source: agent draft 2026-12
+  verified: false
+- word: отлетя
+  stress: 3
+  syllables: [о, тле, тя]
+  hyphenation: [от-летя, отле-тя]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: отлетя, s: 3}
+    - {w: отлетиш, s: 3}
+    - {w: отлети, s: 3}
+    - {w: отлетим, s: 3}
+    - {w: отлетите, s: 3}
+    - {w: отлетят, s: 3}
+  family: [летя, долетя, прелетя]
+  root: лет
+  prefix: от
+  source: agent draft 2026-12
+  verified: false
+- word: прелетя
+  stress: 3
+  syllables: [пре, ле, тя]
+  hyphenation: [пре-летя, преле-тя]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: прелетя, s: 3}
+    - {w: прелетиш, s: 3}
+    - {w: прелети, s: 3}
+    - {w: прелетим, s: 3}
+    - {w: прелетите, s: 3}
+    - {w: прелетят, s: 3}
+  family: [летя, долетя, отлетя]
+  root: лет
+  prefix: пре
+  source: agent draft 2026-12
+  verified: false
+- word: поддържам
+  stress: 2
+  syllables: [по, ддър, жам]
+  hyphenation: [по-ддържам, под-държам, поддъ-ржам, поддър-жам]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: поддържам, s: 2}
+    - {w: поддържаш, s: 2}
+    - {w: поддържа, s: 2}
+    - {w: поддържаме, s: 2}
+    - {w: поддържате, s: 2}
+    - {w: поддържат, s: 2}
+  prefix: под
+  root: държ
+  source: agent draft 2026-12
+  verified: false
+- word: раззеленя
+  stress: 4
+  syllables: [ра, ззе, ле, ня]
+  hyphenation: [ра-ззеленя, раз-зеленя, раззе-леня, раззеле-ня]
+  pos: verb
+  grade_min: 3
+  verb:
+    present:
+    - {w: раззеленя, s: 4}
+    - {w: раззелениш, s: 4}
+    - {w: раззелени, s: 4}
+    - {w: раззеленим, s: 4}
+    - {w: раззелените, s: 4}
+    - {w: раззеленят, s: 4}
+  family: [зелен]
+  root: зелен
+  prefix: раз
+  source: agent draft 2026-12
+  verified: false
+- word: червен
+  stress: 2
+  syllables: [чер, вен]
+  hyphenation: [че-рвен, чер-вен]
+  pos: adjective
+  grade_min: 1
+  emoji: 🟥
+  adjective:
+    f: {w: червена, s: 2}
+    n: {w: червено, s: 2}
+    pl: {w: червени, s: 2}
+    degrees: true
+    comparative: по-червен
+    superlative: най-червен
+  source: agent draft 2026-12
+  verified: false
+- word: зелен
+  stress: 2
+  syllables: [зе, лен]
+  hyphenation: [зе-лен]
+  pos: adjective
+  grade_min: 1
+  emoji: 🟩
+  adjective:
+    f: {w: зелена, s: 2}
+    n: {w: зелено, s: 2}
+    pl: {w: зелени, s: 2}
+    degrees: true
+    comparative: по-зелен
+    superlative: най-зелен
+  family: [раззеленя]
+  root: зелен
+  source: agent draft 2026-12
+  verified: false
+- word: син
+  stress: 1
+  syllables: [син]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  emoji: 🟦
+  adjective:
+    f: {w: синя, s: 1}
+    n: {w: синьо, s: 1}
+    pl: {w: сини, s: 1}
+    degrees: true
+    comparative: по-син
+    superlative: най-син
+  source: agent draft 2026-12
+  verified: false
+- word: жълт
+  stress: 1
+  syllables: [жълт]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  emoji: 🟨
+  adjective:
+    f: {w: жълта, s: 1}
+    n: {w: жълто, s: 1}
+    pl: {w: жълти, s: 1}
+    degrees: true
+    comparative: по-жълт
+    superlative: най-жълт
+  source: agent draft 2026-12
+  verified: false
+- word: бял
+  stress: 1
+  syllables: [бял]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  emoji: ⬜
+  adjective:
+    f: {w: бяла, s: 1}
+    n: {w: бяло, s: 1}
+    pl: {w: бели, s: 1}
+    degrees: true
+    comparative: по-бял
+    superlative: най-бял
+  source: agent draft 2026-12
+  verified: false
+- word: черен
+  stress: 1
+  syllables: [че, рен]
+  hyphenation: [че-рен]
+  pos: adjective
+  grade_min: 1
+  emoji: ⬛
+  adjective:
+    f: {w: черна, s: 1}
+    n: {w: черно, s: 1}
+    pl: {w: черни, s: 1}
+    degrees: true
+    comparative: по-черен
+    superlative: най-черен
+  source: agent draft 2026-12
+  verified: false
+- word: добър
+  stress: 2
+  syllables: [до, бър]
+  hyphenation: [до-бър]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: добра, s: 2}
+    n: {w: добро, s: 2}
+    pl: {w: добри, s: 2}
+    degrees: true
+    comparative: по-добър
+    superlative: най-добър
+  source: agent draft 2026-12
+  verified: false
+- word: малък
+  stress: 1
+  syllables: [ма, лък]
+  hyphenation: [ма-лък]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: малка, s: 1}
+    n: {w: малко, s: 1}
+    pl: {w: малки, s: 1}
+    degrees: true
+    comparative: по-малък
+    superlative: най-малък
+  synonyms: [мъничък]
+  source: agent draft 2026-12
+  verified: false
+- word: голям
+  stress: 2
+  syllables: [го, лям]
+  hyphenation: [го-лям]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: голяма, s: 2}
+    n: {w: голямо, s: 2}
+    pl: {w: големи, s: 2}
+    degrees: true
+    comparative: по-голям
+    superlative: най-голям
+  synonyms: [огромен]
+  source: agent draft 2026-12
+  verified: false
+- word: висок
+  stress: 2
+  syllables: [ви, сок]
+  hyphenation: [ви-сок]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: висока, s: 2}
+    n: {w: високо, s: 2}
+    pl: {w: високи, s: 2}
+    degrees: true
+    comparative: по-висок
+    superlative: най-висок
+  source: agent draft 2026-12
+  verified: false
+- word: нисък
+  stress: 1
+  syllables: [ни, сък]
+  hyphenation: [ни-сък]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: ниска, s: 1}
+    n: {w: ниско, s: 1}
+    pl: {w: ниски, s: 1}
+    degrees: true
+    comparative: по-нисък
+    superlative: най-нисък
+  source: agent draft 2026-12
+  verified: false
+- word: сладък
+  stress: 1
+  syllables: [сла, дък]
+  hyphenation: [сла-дък]
+  pos: adjective
+  grade_min: 1
+  emoji: 🍭
+  adjective:
+    f: {w: сладка, s: 1}
+    n: {w: сладко, s: 1}
+    pl: {w: сладки, s: 1}
+    degrees: true
+    comparative: по-сладък
+    superlative: най-сладък
+  family: [сладкиш]
+  root: слад
+  check_forms:
+  - form: сладка
+    stress: 1
+    at: 3
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: сладък, s: 1}
+  - form: сладко
+    stress: 1
+    at: 3
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: сладък, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: кратък
+  stress: 1
+  syllables: [кра, тък]
+  hyphenation: [кра-тък]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: кратка, s: 1}
+    n: {w: кратко, s: 1}
+    pl: {w: кратки, s: 1}
+    degrees: true
+    comparative: по-кратък
+    superlative: най-кратък
+  source: agent draft 2026-12
+  verified: false
+- word: топъл
+  stress: 1
+  syllables: [то, пъл]
+  hyphenation: [то-пъл]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: топла, s: 1}
+    n: {w: топло, s: 1}
+    pl: {w: топли, s: 1}
+    degrees: true
+    comparative: по-топъл
+    superlative: най-топъл
+  source: agent draft 2026-12
+  verified: false
+- word: мокър
+  stress: 1
+  syllables: [мо, кър]
+  hyphenation: [мо-кър]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: мокра, s: 1}
+    n: {w: мокро, s: 1}
+    pl: {w: мокри, s: 1}
+    degrees: true
+    comparative: по-мокър
+    superlative: най-мокър
+  source: agent draft 2026-12
+  verified: false
+- word: бодър
+  stress: 1
+  syllables: [бо, дър]
+  hyphenation: [бо-дър]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: бодра, s: 1}
+    n: {w: бодро, s: 1}
+    pl: {w: бодри, s: 1}
+    degrees: true
+    comparative: по-бодър
+    superlative: най-бодър
+  source: agent draft 2026-12
+  verified: false
+- word: хитър
+  stress: 1
+  syllables: [хи, тър]
+  hyphenation: [хи-тър]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: хитра, s: 1}
+    n: {w: хитро, s: 1}
+    pl: {w: хитри, s: 1}
+    degrees: true
+    comparative: по-хитър
+    superlative: най-хитър
+  source: agent draft 2026-12
+  verified: false
+- word: остър
+  stress: 1
+  syllables: [о, стър]
+  hyphenation: [ос-тър]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: остра, s: 1}
+    n: {w: остро, s: 1}
+    pl: {w: остри, s: 1}
+    degrees: true
+    comparative: по-остър
+    superlative: най-остър
+  source: agent draft 2026-12
+  verified: false
+- word: храбър
+  stress: 1
+  syllables: [хра, бър]
+  hyphenation: [хра-бър]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: храбра, s: 1}
+    n: {w: храбро, s: 1}
+    pl: {w: храбри, s: 1}
+    degrees: true
+    comparative: по-храбър
+    superlative: най-храбър
+  family: [храброст]
+  root: храб
+  synonyms: [смел]
+  source: agent draft 2026-12
+  verified: false
+- word: смел
+  stress: 1
+  syllables: [смел]
+  hyphenation: []
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: смела, s: 1}
+    n: {w: смело, s: 1}
+    pl: {w: смели, s: 1}
+    degrees: true
+    comparative: по-смел
+    superlative: най-смел
+  family: [смелост]
+  root: смел
+  synonyms: [храбър]
+  source: agent draft 2026-12
+  verified: false
+- word: бърз
+  stress: 1
+  syllables: [бърз]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  emoji: 🐆
+  adjective:
+    f: {w: бърза, s: 1}
+    n: {w: бързо, s: 1}
+    pl: {w: бързи, s: 1}
+    degrees: true
+    comparative: по-бърз
+    superlative: най-бърз
+  synonyms: [пъргав]
+  check_forms:
+  - form: бърз
+    stress: 1
+    at: 3
+    letter: з
+    kind: final
+    heard: с
+    check: {w: бърза, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: пъргав
+  stress: 1
+  syllables: [пър, гав]
+  hyphenation: [пъ-ргав, пър-гав]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: пъргава, s: 1}
+    n: {w: пъргаво, s: 1}
+    pl: {w: пъргави, s: 1}
+    degrees: true
+    comparative: по-пъргав
+    superlative: най-пъргав
+  synonyms: [бърз]
+  check_forms:
+  - form: пъргав
+    stress: 1
+    at: 5
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: пъргава, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: бавен
+  stress: 1
+  syllables: [ба, вен]
+  hyphenation: [ба-вен]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: бавна, s: 1}
+    n: {w: бавно, s: 1}
+    pl: {w: бавни, s: 1}
+    degrees: true
+    comparative: по-бавен
+    superlative: най-бавен
+  source: agent draft 2026-12
+  verified: false
+- word: студен
+  stress: 2
+  syllables: [сту, ден]
+  hyphenation: [сту-ден]
+  pos: adjective
+  grade_min: 1
+  emoji: 🥶
+  adjective:
+    f: {w: студена, s: 2}
+    n: {w: студено, s: 2}
+    pl: {w: студени, s: 2}
+    degrees: true
+    comparative: по-студен
+    superlative: най-студен
+  synonyms: [хладен]
+  source: agent draft 2026-12
+  verified: false
+- word: хладен
+  stress: 1
+  syllables: [хла, ден]
+  hyphenation: [хла-ден]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: хладна, s: 1}
+    n: {w: хладно, s: 1}
+    pl: {w: хладни, s: 1}
+    degrees: true
+    comparative: по-хладен
+    superlative: най-хладен
+  synonyms: [студен]
+  source: agent draft 2026-12
+  verified: false
+- word: горещ
+  stress: 2
+  syllables: [го, рещ]
+  hyphenation: [го-рещ]
+  pos: adjective
+  grade_min: 1
+  emoji: 🥵
+  adjective:
+    f: {w: гореща, s: 2}
+    n: {w: горещо, s: 2}
+    pl: {w: горещи, s: 2}
+    degrees: true
+    comparative: по-горещ
+    superlative: най-горещ
+  source: agent draft 2026-12
+  verified: false
+- word: нов
+  stress: 1
+  syllables: [нов]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: нова, s: 1}
+    n: {w: ново, s: 1}
+    pl: {w: нови, s: 1}
+    degrees: true
+    comparative: по-нов
+    superlative: най-нов
+  check_forms:
+  - form: нов
+    stress: 1
+    at: 2
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: нова, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: стар
+  stress: 1
+  syllables: [стар]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: стара, s: 1}
+    n: {w: старо, s: 1}
+    pl: {w: стари, s: 1}
+    degrees: true
+    comparative: по-стар
+    superlative: най-стар
+  source: agent draft 2026-12
+  verified: false
+- word: весел
+  stress: 1
+  syllables: [ве, сел]
+  hyphenation: [ве-сел]
+  pos: adjective
+  grade_min: 1
+  emoji: 😄
+  adjective:
+    f: {w: весела, s: 1}
+    n: {w: весело, s: 1}
+    pl: {w: весели, s: 1}
+    degrees: true
+    comparative: по-весел
+    superlative: най-весел
+  synonyms: [радостен]
+  source: agent draft 2026-12
+  verified: false
+- word: радостен
+  stress: 1
+  syllables: [ра, до, стен]
+  hyphenation: [ра-достен, радо-стен, радос-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: радостна, s: 1}
+    n: {w: радостно, s: 1}
+    pl: {w: радостни, s: 1}
+    degrees: true
+    comparative: по-радостен
+    superlative: най-радостен
+  synonyms: [весел]
+  check_forms:
+  - form: радостна
+    stress: 1
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: радост, s: 1}
+  - form: радостни
+    stress: 1
+    at: 5
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: радост, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: тъжен
+  stress: 1
+  syllables: [тъ, жен]
+  hyphenation: [тъ-жен]
+  pos: adjective
+  grade_min: 1
+  emoji: 😢
+  adjective:
+    f: {w: тъжна, s: 1}
+    n: {w: тъжно, s: 1}
+    pl: {w: тъжни, s: 1}
+    degrees: true
+    comparative: по-тъжен
+    superlative: най-тъжен
+  synonyms: [печален]
+  source: agent draft 2026-12
+  verified: false
+- word: печален
+  stress: 2
+  syllables: [пе, ча, лен]
+  hyphenation: [пе-чален, печа-лен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: печална, s: 2}
+    n: {w: печално, s: 2}
+    pl: {w: печални, s: 2}
+    degrees: true
+    comparative: по-печален
+    superlative: най-печален
+  synonyms: [тъжен]
+  source: agent draft 2026-12
+  verified: false
+- word: умен
+  stress: 1
+  syllables: [у, мен]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: умна, s: 1}
+    n: {w: умно, s: 1}
+    pl: {w: умни, s: 1}
+    degrees: true
+    comparative: по-умен
+    superlative: най-умен
+  source: agent draft 2026-12
+  verified: false
+- word: красив
+  stress: 2
+  syllables: [кра, сив]
+  hyphenation: [кра-сив]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: красива, s: 2}
+    n: {w: красиво, s: 2}
+    pl: {w: красиви, s: 2}
+    degrees: true
+    comparative: по-красив
+    superlative: най-красив
+  synonyms: [хубав]
+  check_forms:
+  - form: красив
+    stress: 2
+    at: 5
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: красива, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: хубав
+  stress: 1
+  syllables: [ху, бав]
+  hyphenation: [ху-бав]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: хубава, s: 1}
+    n: {w: хубаво, s: 1}
+    pl: {w: хубави, s: 1}
+    degrees: true
+    comparative: по-хубав
+    superlative: най-хубав
+  synonyms: [красив]
+  check_forms:
+  - form: хубав
+    stress: 1
+    at: 4
+    letter: в
+    kind: final
+    heard: ф
+    check: {w: хубава, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: чист
+  stress: 1
+  syllables: [чист]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: чиста, s: 1}
+    n: {w: чисто, s: 1}
+    pl: {w: чисти, s: 1}
+    degrees: true
+    comparative: по-чист
+    superlative: най-чист
+  source: agent draft 2026-12
+  verified: false
+- word: силен
+  stress: 1
+  syllables: [си, лен]
+  hyphenation: [си-лен]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: силна, s: 1}
+    n: {w: силно, s: 1}
+    pl: {w: силни, s: 1}
+    degrees: true
+    comparative: по-силен
+    superlative: най-силен
+  source: agent draft 2026-12
+  verified: false
+- word: слаб
+  stress: 1
+  syllables: [слаб]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: слаба, s: 1}
+    n: {w: слабо, s: 1}
+    pl: {w: слаби, s: 1}
+    degrees: true
+    comparative: по-слаб
+    superlative: най-слаб
+  check_forms:
+  - form: слаб
+    stress: 1
+    at: 3
+    letter: б
+    kind: final
+    heard: п
+    check: {w: слаба, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: дълъг
+  stress: 1
+  syllables: [дъ, лъг]
+  hyphenation: [дъ-лъг]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: дълга, s: 1}
+    n: {w: дълго, s: 1}
+    pl: {w: дълги, s: 1}
+    degrees: true
+    comparative: по-дълъг
+    superlative: най-дълъг
+  check_forms:
+  - form: дълъг
+    stress: 1
+    at: 4
+    letter: г
+    kind: final
+    heard: к
+    check: {w: дълга, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: широк
+  stress: 2
+  syllables: [ши, рок]
+  hyphenation: [ши-рок]
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: широка, s: 2}
+    n: {w: широко, s: 2}
+    pl: {w: широки, s: 2}
+    degrees: true
+    comparative: по-широк
+    superlative: най-широк
+  source: agent draft 2026-12
+  verified: false
+- word: гладък
+  stress: 1
+  syllables: [гла, дък]
+  hyphenation: [гла-дък]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: гладка, s: 1}
+    n: {w: гладко, s: 1}
+    pl: {w: гладки, s: 1}
+    degrees: true
+    comparative: по-гладък
+    superlative: най-гладък
+  check_forms:
+  - form: гладка
+    stress: 1
+    at: 3
+    letter: д
+    kind: before_voiceless
+    heard: т
+    check: {w: гладък, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: тих
+  stress: 1
+  syllables: [тих]
+  hyphenation: []
+  pos: adjective
+  grade_min: 1
+  adjective:
+    f: {w: тиха, s: 1}
+    n: {w: тихо, s: 1}
+    pl: {w: тихи, s: 1}
+    degrees: true
+    comparative: по-тих
+    superlative: най-тих
+  source: agent draft 2026-12
+  verified: false
+- word: вкусен
+  stress: 1
+  syllables: [вку, сен]
+  hyphenation: [вку-сен]
+  pos: adjective
+  grade_min: 1
+  emoji: 😋
+  adjective:
+    f: {w: вкусна, s: 1}
+    n: {w: вкусно, s: 1}
+    pl: {w: вкусни, s: 1}
+    degrees: true
+    comparative: по-вкусен
+    superlative: най-вкусен
+  source: agent draft 2026-12
+  verified: false
+- word: огромен
+  stress: 2
+  syllables: [о, гро, мен]
+  hyphenation: [ог-ромен, огро-мен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: огромна, s: 2}
+    n: {w: огромно, s: 2}
+    pl: {w: огромни, s: 2}
+    degrees: true
+    comparative: по-огромен
+    superlative: най-огромен
+  synonyms: [голям]
+  source: agent draft 2026-12
+  verified: false
+- word: мъничък
+  stress: 1
+  syllables: [мъ, ни, чък]
+  hyphenation: [мъ-ничък, мъни-чък]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: мъничка, s: 1}
+    n: {w: мъничко, s: 1}
+    pl: {w: мънички, s: 1}
+    degrees: true
+    comparative: по-мъничък
+    superlative: най-мъничък
+  synonyms: [малък]
+  source: agent draft 2026-12
+  verified: false
+- word: честен
+  stress: 1
+  syllables: [че, стен]
+  hyphenation: [че-стен, чес-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: честна, s: 1}
+    n: {w: честно, s: 1}
+    pl: {w: честни, s: 1}
+    degrees: true
+    comparative: по-честен
+    superlative: най-честен
+  check_forms:
+  - form: честна
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: чест, s: 1}
+  - form: честно
+    stress: 1
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: чест, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: щастлив
+  stress: 2
+  syllables: [ща, стлив]
+  hyphenation: [ща-стлив, щас-тлив, щаст-лив]
+  pos: adjective
+  grade_min: 3
+  emoji: 😊
+  adjective:
+    f: {w: щастлива, s: 2}
+    n: {w: щастливо, s: 2}
+    pl: {w: щастливи, s: 2}
+    degrees: true
+    comparative: по-щастлив
+    superlative: най-щастлив
+  check_forms:
+  - form: щастлив
+    stress: 2
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: щастие, s: 1}
+  - form: щастлива
+    stress: 2
+    at: 3
+    letter: т
+    kind: cluster
+    heard: ''
+    check: {w: щастие, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: тежък
+  stress: 1
+  syllables: [те, жък]
+  hyphenation: [те-жък]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: тежка, s: 1}
+    n: {w: тежко, s: 1}
+    pl: {w: тежки, s: 1}
+    degrees: true
+    comparative: по-тежък
+    superlative: най-тежък
+  check_forms:
+  - form: тежка
+    stress: 1
+    at: 2
+    letter: ж
+    kind: before_voiceless
+    heard: ш
+    check: {w: тежък, s: 1}
+  source: agent draft 2026-12
+  verified: false
+- word: лек
+  stress: 1
+  syllables: [лек]
+  hyphenation: []
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: лека, s: 1}
+    n: {w: леко, s: 1}
+    pl: {w: леки, s: 1}
+    degrees: true
+    comparative: по-лек
+    superlative: най-лек
+  source: agent draft 2026-12
+  verified: false
+- word: мек
+  stress: 1
+  syllables: [мек]
+  hyphenation: []
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: мека, s: 1}
+    n: {w: меко, s: 1}
+    pl: {w: меки, s: 1}
+    degrees: true
+    comparative: по-мек
+    superlative: най-мек
+  source: agent draft 2026-12
+  verified: false
+- word: светъл
+  stress: 1
+  syllables: [све, тъл]
+  hyphenation: [све-тъл]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: светла, s: 1}
+    n: {w: светло, s: 1}
+    pl: {w: светли, s: 1}
+    degrees: true
+    comparative: по-светъл
+    superlative: най-светъл
+  source: agent draft 2026-12
+  verified: false
+- word: тъмен
+  stress: 1
+  syllables: [тъ, мен]
+  hyphenation: [тъ-мен]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: тъмна, s: 1}
+    n: {w: тъмно, s: 1}
+    pl: {w: тъмни, s: 1}
+    degrees: true
+    comparative: по-тъмен
+    superlative: най-тъмен
+  source: agent draft 2026-12
+  verified: false
+- word: странен
+  stress: 1
+  syllables: [стра, нен]
+  hyphenation: [стра-нен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: странна, s: 1}
+    n: {w: странно, s: 1}
+    pl: {w: странни, s: 1}
+    degrees: true
+    comparative: по-странен
+    superlative: най-странен
+  source: agent draft 2026-12
+  verified: false
+- word: есенен
+  stress: 1
+  syllables: [е, се, нен]
+  hyphenation: [есе-нен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: есенна, s: 1}
+    n: {w: есенно, s: 1}
+    pl: {w: есенни, s: 1}
+    degrees: false
+  family: [есен]
+  root: есен
+  source: agent draft 2026-12
+  verified: false
+- word: каменен
+  stress: 1
+  syllables: [ка, ме, нен]
+  hyphenation: [ка-менен, каме-нен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: каменна, s: 1}
+    n: {w: каменно, s: 1}
+    pl: {w: каменни, s: 1}
+    degrees: false
+  family: [камък, камъче]
+  root: кам
+  source: agent draft 2026-12
+  verified: false
+- word: зимен
+  stress: 1
+  syllables: [зи, мен]
+  hyphenation: [зи-мен]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: зимна, s: 1}
+    n: {w: зимно, s: 1}
+    pl: {w: зимни, s: 1}
+    degrees: false
+  family: [зима]
+  root: зим
+  source: agent draft 2026-12
+  verified: false
+- word: летен
+  stress: 1
+  syllables: [ле, тен]
+  hyphenation: [ле-тен]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: лятна, s: 1}
+    n: {w: лятно, s: 1}
+    pl: {w: летни, s: 1}
+    degrees: false
+  family: [лято]
+  root: лет
+  source: agent draft 2026-12
+  verified: false
+- word: пролетен
+  stress: 1
+  syllables: [про, ле, тен]
+  hyphenation: [про-летен, проле-тен]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: пролетна, s: 1}
+    n: {w: пролетно, s: 1}
+    pl: {w: пролетни, s: 1}
+    degrees: false
+  family: [пролет]
+  root: пролет
+  source: agent draft 2026-12
+  verified: false
+- word: дървен
+  stress: 1
+  syllables: [дър, вен]
+  hyphenation: [дъ-рвен, дър-вен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: дървена, s: 1}
+    n: {w: дървено, s: 1}
+    pl: {w: дървени, s: 1}
+    degrees: false
+  family: [дърво, дървенце, дървар]
+  root: дърв
+  source: agent draft 2026-12
+  verified: false
+- word: огнен
+  stress: 1
+  syllables: [о, гнен]
+  hyphenation: [ог-нен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: огнена, s: 1}
+    n: {w: огнено, s: 1}
+    pl: {w: огнени, s: 1}
+    degrees: false
+  family: [огън]
+  root: огн
+  source: agent draft 2026-12
+  verified: false
+- word: воден
+  stress: 1
+  syllables: [во, ден]
+  hyphenation: [во-ден]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: водна, s: 1}
+    n: {w: водно, s: 1}
+    pl: {w: водни, s: 1}
+    degrees: false
+  family: [вода, водичка, водопад]
+  root: вод
+  source: agent draft 2026-12
+  verified: false
+- word: горски
+  stress: 1
+  syllables: [гор, ски]
+  hyphenation: [го-рски, гор-ски, горс-ки]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: горска, s: 1}
+    n: {w: горско, s: 1}
+    pl: {w: горски, s: 1}
+    degrees: false
+  family: [гора, горичка]
+  root: гор
+  source: agent draft 2026-12
+  verified: false
+- word: снежен
+  stress: 1
+  syllables: [сне, жен]
+  hyphenation: [сне-жен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: снежна, s: 1}
+    n: {w: снежно, s: 1}
+    pl: {w: снежни, s: 1}
+    degrees: false
+  family: [сняг, снежинка]
+  root: снеж
+  source: agent draft 2026-12
+  verified: false
+- word: звезден
+  stress: 1
+  syllables: [зве, зден]
+  hyphenation: [зве-зден, звез-ден]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: звездна, s: 1}
+    n: {w: звездно, s: 1}
+    pl: {w: звездни, s: 1}
+    degrees: false
+  family: [звезда, звездичка]
+  root: звезд
+  check_forms:
+  - form: звездна
+    stress: 1
+    at: 4
+    letter: д
+    kind: cluster
+    heard: ''
+    check: {w: звезда, s: 2}
+  - form: звездно
+    stress: 1
+    at: 4
+    letter: д
+    kind: cluster
+    heard: ''
+    check: {w: звезда, s: 2}
+  source: agent draft 2026-12
+  verified: false
+- word: златен
+  stress: 1
+  syllables: [зла, тен]
+  hyphenation: [зла-тен]
+  pos: adjective
+  grade_min: 2
+  adjective:
+    f: {w: златна, s: 1}
+    n: {w: златно, s: 1}
+    pl: {w: златни, s: 1}
+    degrees: false
+  source: agent draft 2026-12
+  verified: false
+- word: железен
+  stress: 2
+  syllables: [же, ле, зен]
+  hyphenation: [же-лезен, желе-зен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: желязна, s: 2}
+    n: {w: желязно, s: 2}
+    pl: {w: железни, s: 2}
+    degrees: false
+  source: agent draft 2026-12
+  verified: false
+- word: меден
+  stress: 1
+  syllables: [ме, ден]
+  hyphenation: [ме-ден]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: медена, s: 1}
+    n: {w: медено, s: 1}
+    pl: {w: медени, s: 1}
+    degrees: false
+  family: [мед]
+  root: мед
+  source: agent draft 2026-12
+  verified: false
+- word: млечен
+  stress: 1
+  syllables: [мле, чен]
+  hyphenation: [мле-чен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: млечна, s: 1}
+    n: {w: млечно, s: 1}
+    pl: {w: млечни, s: 1}
+    degrees: false
+  family: [мляко]
+  root: млеч
+  source: agent draft 2026-12
+  verified: false
+- word: леден
+  stress: 1
+  syllables: [ле, ден]
+  hyphenation: [ле-ден]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: ледена, s: 1}
+    n: {w: ледено, s: 1}
+    pl: {w: ледени, s: 1}
+    degrees: false
+  family: [лед]
+  root: лед
+  source: agent draft 2026-12
+  verified: false
+- word: слънчев
+  stress: 1
+  syllables: [слън, чев]
+  hyphenation: [слъ-нчев, слън-чев]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: слънчева, s: 1}
+    n: {w: слънчево, s: 1}
+    pl: {w: слънчеви, s: 1}
+    degrees: false
+  family: [слънце, слънчице]
+  root: слънч
+  source: agent draft 2026-12
+  verified: false
+- word: цветен
+  stress: 1
+  syllables: [цве, тен]
+  hyphenation: [цве-тен]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: цветна, s: 1}
+    n: {w: цветно, s: 1}
+    pl: {w: цветни, s: 1}
+    degrees: false
+  family: [цвете, цветенце]
+  root: цвет
+  source: agent draft 2026-12
+  verified: false
+- word: беззъб
+  stress: 2
+  syllables: [бе, ззъб]
+  hyphenation: [бе-ззъб, без-зъб]
+  pos: adjective
+  grade_min: 3
+  adjective:
+    f: {w: беззъба, s: 2}
+    n: {w: беззъбо, s: 2}
+    pl: {w: беззъби, s: 2}
+    degrees: false
+  family: [зъб, зъбче]
+  root: зъб
+  prefix: без
+  check_forms:
+  - form: беззъб
+    stress: 2
+    at: 5
+    letter: б
+    kind: final
+    heard: п
+    check: {w: беззъба, s: 2}
+  source: agent draft 2026-12
+  verified: false

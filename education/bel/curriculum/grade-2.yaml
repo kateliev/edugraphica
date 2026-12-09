@@ -1,0 +1,391 @@
+# Учебна програма по БЕЛ за II клас (МОН, 2023) — езиковата част.
+# Same rules as grade-1.yaml. Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 2
+source: sources/up_ii_bel.pdf
+url: https://www.mon.bg/nfs/2023/11/up_ii_bel.pdf
+
+skills:
+  - id: g2.phon.stress_syllable
+    title_bg: "Намира ударената сричка"
+    quote: "Разграничава ударена от неударена сричка и знака за ударение."
+    page: 5
+    terms: [ударена и неударена сричка, ударение]
+    requires: [g1.syll.split]
+    order: 1
+    lexicon_needs: [syllables, stress]
+
+  - id: g2.phon.stressed_words
+    title_bg: "Думи с ударение и думи без ударение"
+    quote: "Разграничава думите с ударение от думите без ударение."
+    page: 5
+    also:
+      - {quote: "Разграничава думите с ударение от думите без ударение и ги изписва правилно.", page: 3}
+    terms: [ударение]
+    requires: [g2.phon.stress_syllable]
+    order: 2
+    lexicon_needs: [sentences, clitics]
+
+  - id: g2.spell.separate_words
+    title_bg: "Пише отделно малките думички"
+    quote: "Изписва отделно предлози, съюзи, кратки форми на местоименията, отрицателна частица, възвратната частица се."
+    page: 5
+    terms: [дума]
+    requires: [g2.phon.stressed_words]
+    order: 3
+    lexicon_needs: [sentences, clitics]
+
+  - id: g2.phon.narrow_wide
+    title_bg: "Тесни и широки гласни"
+    quote: "Открива в корелативни двойки тесните и широките гласни звукове (а-ъ; е-и, о-у)."
+    page: 5
+    also:
+      - {quote: "Разграничава гласни и съгласни звукове и техни признаци.", page: 3}
+    terms: [тесни и широки гласни]
+    requires: [g1.phon.vowel_consonant]
+    order: 4
+    lexicon_needs: [letters]
+
+  - id: g2.spell.unstressed_vowels
+    title_bg: "Проверява неударени гласни"
+    quote: "Познава начини за правописна проверка на гласни в неударени срички."
+    page: 5
+    also:
+      - {quote: "Прави проверка за правописа на гласни в неударена сричка, на звучни съгласни пред беззвучни и в края на думата.", page: 3}
+    terms: [ударена и неударена сричка, тесни и широки гласни]
+    requires: [g2.phon.stress_syllable, g2.phon.narrow_wide, g1.spell.check_by_other_words]
+    order: 5
+    lexicon_needs: [stress, check_forms]
+
+  - id: g2.syll.hyphenation_long
+    title_bg: "Пренася дълги думи"
+    quote: "Пренася правилно многосрични думи."
+    page: 5
+    terms: [сричка]
+    requires: [g1.syll.hyphenation]
+    order: 6
+    lexicon_needs: [hyphenation]
+
+  - id: g2.spell.special_letters
+    title_bg: "Думи с щ, ю, я, йо, ьо, дз, дж"
+    quote: "Открива правописни особености на думи с: щ, ю, я, йо, ьо, дз, дж."
+    page: 5
+    terms: [буква, звук]
+    requires: [g1.spell.yo_yo, g1.spell.ya_yu_sht, g1.spell.dzh_dz]
+    order: 7
+    lexicon_needs: [letters]
+
+  - id: g2.phon.voiced_voiceless
+    title_bg: "Звучни и беззвучни съгласни"
+    quote: "Сравнява основните корелативни двойки съгласни звукове по признака звучност-беззвучност (б-п; в-ф; г-к; д-т; з-с; ж-ш, дж-ч; дз-ц)."
+    page: 5
+    terms: [звучни и беззвучни съгласни]
+    requires: [g1.phon.vowel_consonant]
+    order: 8
+    lexicon_needs: [letters]
+
+  - id: g2.spell.voiced_word_end
+    title_bg: "Звучна съгласна в края на думата"
+    quote: "Познава начини за правописна проверка на звучни съгласни в края на думата и пред беззвучни."
+    page: 5
+    also:
+      - {quote: "Прави проверка за правописа на гласни в неударена сричка, на звучни съгласни пред беззвучни и в края на думата.", page: 3}
+    terms: [звучни и беззвучни съгласни]
+    requires: [g2.phon.voiced_voiceless, g1.spell.check_by_other_words]
+    order: 9
+    lexicon_needs: [check_forms]
+
+  - id: g2.spell.voiced_before_voiceless
+    title_bg: "Звучна съгласна пред беззвучна"
+    quote: "Открива звуковата промяна на звучни съгласни пред беззвучните."
+    page: 5
+    also:
+      - {quote: "Познава начини за правописна проверка на звучни съгласни в края на думата и пред беззвучни.", page: 5}
+    terms: [звучни и беззвучни съгласни]
+    requires: [g2.spell.voiced_word_end]
+    order: 10
+    lexicon_needs: [check_forms]
+
+  - id: g2.pos.verb
+    title_bg: "Познава глагола"
+    quote: "Познава глагола като част на речта."
+    page: 6
+    terms: [част на речта, глагол]
+    requires: [g1.word.meaning]
+    order: 11
+    lexicon_needs: [pos]
+
+  - id: g2.verb.number
+    title_bg: "Число на глагола"
+    quote: "Разпознава числото на глагола."
+    page: 6
+    terms: [глагол, число]
+    requires: [g2.pos.verb]
+    order: 12
+    lexicon_needs: [verb_forms]
+
+  - id: g2.verb.forms
+    title_bg: "Аз чета, ние четем, те четат"
+    quote: "Изговаря и пише правилно глаголи в първо лице, единствено и множествено число и в трето лице в множествено число в сегашно време."
+    page: 6
+    terms: [глагол, число]
+    requires: [g2.verb.number]
+    order: 13
+    lexicon_needs: [verb_forms]
+
+  - id: g2.pos.noun
+    title_bg: "Познава съществителното име"
+    quote: "Познава съществителното име като част на речта."
+    page: 6
+    terms: [част на речта, съществително име]
+    requires: [g1.word.meaning]
+    order: 14
+    lexicon_needs: [pos]
+
+  - id: g2.noun.proper_common
+    title_bg: "Собствени и нарицателни имена"
+    quote: "Разграничава съществителни собствени и съществителни нарицателни имена."
+    page: 6
+    terms: [съществително собствено име, съществително нарицателно име]
+    requires: [g2.pos.noun, g1.spell.capital_names]
+    order: 15
+    lexicon_needs: [proper_nouns]
+
+  - id: g2.noun.gender
+    title_bg: "Род на съществителното име"
+    quote: "Определя вида, рода и числото на съществителното име."
+    page: 6
+    also:
+      - {quote: "Определя вида, рода и числото на съществителното име.", page: 3}
+    terms: [съществително име, род]
+    requires: [g2.pos.noun]
+    order: 16
+    lexicon_needs: [noun_gender]
+
+  - id: g2.noun.number
+    title_bg: "Число на съществителното име"
+    quote: "Определя вида, рода и числото на съществителното име."
+    page: 6
+    terms: [съществително име, число]
+    requires: [g2.pos.noun]
+    order: 17
+    lexicon_needs: [noun_plural]
+
+  - id: g2.noun.plural_vowel_drop
+    title_bg: "Метър — метри"
+    quote: "Изговаря правилно съществителни имена в единствено число, при които в множествено число изпада гласен -ъ, - а."
+    page: 6
+    terms: [съществително име, число]
+    requires: [g2.noun.number]
+    order: 18
+    lexicon_needs: [noun_plural]
+
+  - id: g2.noun.diminutive
+    title_bg: "Умалителни имена"
+    quote: "Разпознава умалителни съществителни имена."
+    page: 6
+    terms: [умалително съществително име]
+    requires: [g2.pos.noun]
+    order: 19
+    lexicon_needs: [diminutive]
+
+  - id: g2.pos.adjective
+    title_bg: "Познава прилагателното име"
+    quote: "Разпознава прилагателното име като част на речта."
+    page: 6
+    terms: [част на речта, прилагателно име]
+    requires: [g2.pos.noun]
+    order: 20
+    lexicon_needs: [pos]
+
+  - id: g2.adj.gender_number
+    title_bg: "Род и число на прилагателното"
+    quote: "Разпознава рода и числото на прилагателното име."
+    page: 6
+    terms: [прилагателно име, род, число]
+    requires: [g2.pos.adjective, g2.noun.gender, g2.noun.number]
+    order: 21
+    lexicon_needs: [adj_forms]
+
+  - id: g2.adj.agreement
+    title_bg: "Прилагателно и съществително заедно"
+    quote: "Съгласува прилагателното и съществителното име по род и число."
+    page: 6
+    also:
+      - {quote: "Съгласува прилагателното и съществителното име по род и число.", page: 3}
+    terms: [прилагателно име, съществително име, род, число]
+    requires: [g2.adj.gender_number]
+    order: 22
+    lexicon_needs: [adj_forms, noun_gender]
+
+  - id: g2.adj.vowel_drop
+    title_bg: "Добър — добра"
+    quote: "Изговаря правилно прилагателни имена в мъжки род, при които в женски и среден род и в множествено число изпада гласен звук -ъ."
+    page: 6
+    also:
+      - {quote: "Пише правилно формите на прилагателните имена за мъжки, женски и среден род; за единствено и множествено число.", page: 6}
+    terms: [прилагателно име, род, число]
+    requires: [g2.adj.gender_number]
+    order: 23
+    lexicon_needs: [adj_forms]
+
+  - id: g2.pos.three_parts
+    title_bg: "Глагол, съществително или прилагателно?"
+    quote: "Разпознава глагола, съществителното име и прилагателното име като части на речта."
+    page: 3
+    also:
+      - {quote: "Употребява уместно глаголи, прилагателни и съществителни имена.", page: 6}
+    terms: [част на речта, глагол, съществително име, прилагателно име]
+    requires: [g2.pos.verb, g2.pos.noun, g2.pos.adjective]
+    order: 24
+    lexicon_needs: [pos]
+
+  - id: g2.dict.alphabetical
+    title_bg: "Азбучен ред"
+    quote: "Използва азбучен ред при работа с речник."
+    page: 6
+    also:
+      - {quote: "Използва азбучен ред за търсене на дума в речник.", page: 3}
+    terms: [азбучен ред, правописен речник]
+    requires: [g1.letter.alphabet_order]
+    order: 25
+    lexicon_needs: []
+
+  - id: g2.dict.meaning
+    title_bg: "Какво значи думата"
+    quote: "Обяснява лексикалното значение на думи от активния речник."
+    page: 6
+    also:
+      - {quote: "Знае за речниковото значение на думата.", page: 3}
+    terms: [дума]
+    requires: [g1.word.meaning]
+    order: 26
+    lexicon_needs: [gloss]
+
+  - id: g2.dict.speech_vs_spelling
+    title_bg: "Казваме едно, пишем друго"
+    quote: "Открива в речник думи с несъответствие между изговор и правопис."
+    page: 6
+    also:
+      - {quote: "Търси думи с правописни особености в правописен речник.", page: 6}
+    terms: [правописен речник]
+    requires: [g2.spell.unstressed_vowels, g2.spell.voiced_word_end]
+    order: 27
+    lexicon_needs: [check_forms]
+
+  - id: g2.sent.phrase_vs_sentence
+    title_bg: "Словосъчетание или изречение"
+    quote: "Разграничава изречение от словосъчетание."
+    page: 7
+    also:
+      - {quote: "Разграничава словосъчетание от изречение.", page: 3}
+    terms: [словосъчетание, изречение]
+    requires: [g1.word.word_vs_sentence]
+    order: 28
+    lexicon_needs: [sentences, adj_forms]
+
+  - id: g2.sent.boundaries
+    title_bg: "Отделя изреченията в текста"
+    quote: "Отделя изреченията в текста, като означава началото и края им."
+    page: 7
+    terms: [изречение, текст]
+    requires: [g1.sent.boundaries]
+    order: 29
+    lexicon_needs: [sentences]
+
+  - id: g2.sent.decl_interrog
+    title_bg: "Съобщително или въпросително"
+    quote: "Разпознава съобщително и въпросително изречение."
+    page: 7
+    also:
+      - {quote: "Разпознава различни по цел на изказване изречения (съобщителни и въпросителни).", page: 3}
+    terms: [съобщително изречение, въпросително изречение]
+    requires: [g1.sent.purpose]
+    order: 30
+    lexicon_needs: [sentences]
+
+  - id: g2.sent.question_forms
+    title_bg: "Как питаме: ли, нали"
+    quote: "Знае различни начини за образуване на въпросително изречение (с възходяща интонация, с въпросителна частица ли, с нали)."
+    page: 7
+    also:
+      - {quote: "Преобразува съобщително във въпросително изречение и обратно.", page: 7}
+    terms: [съобщително изречение, въпросително изречение]
+    requires: [g2.sent.decl_interrog]
+    order: 31
+    lexicon_needs: [sentences]
+
+  - id: g2.punct.decl_interrog
+    title_bg: "Точка или въпросителен знак"
+    quote: "Оформя пунктуационно правилно съобщително и въпросително изречение."
+    page: 3
+    terms: [съобщително изречение, въпросително изречение]
+    requires: [g2.sent.decl_interrog, g1.punct.end_marks]
+    order: 32
+    lexicon_needs: [sentences]
+
+terms:
+  - term: ударение
+    official: false
+    definition_bg: "По-силното казване на една сричка в думата. Знакът за ударение е чертичка над гласната: вóда — не, водá."
+    example: "во-дá"
+  - term: ударена и неударена сричка
+    definition_bg: "Ударената сричка казваме по-силно. Другите срички в думата са неударени."
+    example: "ма-сá: „са“ е ударена, „ма“ е неударена"
+  - term: тесни и широки гласни
+    definition_bg: "Гласните вървят по двойки: а–ъ, о–у, е–и. Първата е широка (устата е по-отворена), втората е тясна."
+    example: "а–ъ, о–у, е–и"
+  - term: звучни и беззвучни съгласни
+    definition_bg: "Звучните съгласни ги казваме с глас, беззвучните — само с въздух. Вървят по двойки: б–п, в–ф, г–к, д–т, ж–ш, з–с, дж–ч, дз–ц."
+    example: "б–п, д–т, з–с"
+  - term: част на речта
+    definition_bg: "Група думи, които си приличат по това какво назовават: действия, предмети, признаци."
+    example: "глагол, съществително име, прилагателно име"
+  - term: глагол
+    definition_bg: "Дума за действие. Пита се: какво прави?"
+    example: "тича, пее, чете"
+  - term: съществително име
+    definition_bg: "Дума за предмет, човек, животно или нещо друго. Пита се: кой? какво?"
+    example: "котка, маса, дъжд"
+  - term: съществително собствено име
+    definition_bg: "Името на един определен човек, животно, град, река. Пишем го с главна буква."
+    example: "Мария, София, Дунав"
+  - term: съществително нарицателно име
+    definition_bg: "Общото име на много еднакви неща. Пишем го с малка буква."
+    example: "момиче, град, река"
+  - term: умалително съществително име
+    definition_bg: "Дума за нещо малко или мило."
+    example: "котка → котенце, стол → столче"
+  - term: прилагателно име
+    definition_bg: "Дума за признак: какъв е предметът? Пита се: какъв? каква? какво? какви?"
+    example: "червен, голяма, топло"
+  - term: азбучен ред
+    definition_bg: "Думите се подреждат по първата буква, както е в азбуката. Ако първите букви са еднакви, гледаме втората."
+    example: "ябълка след круша, круша след баба"
+  - term: правописен речник
+    definition_bg: "Книга, в която думите са подредени по азбучен ред и пише как се пишат правилно."
+    example: "В правописния речник намираме „сладко“, а не „слатко“."
+  - term: словосъчетание
+    definition_bg: "Две или повече думи заедно, които още не казват нещо цяло."
+    example: "зелена трева"
+  - term: съобщително изречение
+    definition_bg: "Изречение, което казва нещо. В края му има точка."
+    example: "Навън вали."
+  - term: въпросително изречение
+    definition_bg: "Изречение, което пита. В края му има въпросителен знак."
+    example: "Навън вали ли?"
+  - term: род
+    official: false
+    definition_bg: "Мъжки (той), женски (тя) или среден (то) род."
+    example: "той — стол, тя — маса, то — дърво"
+  - term: число
+    official: false
+    definition_bg: "Единствено число — едно нещо; множествено число — много неща."
+    example: "котка — котки"
+
+excluded:
+  - {quote: "Ориентира се за системните отношения в езика: звук-дума-изречение-текст.", page: 5, reason: "покрито от g1.text.units"}
+  - {quote: "Употребява различни словоредни варианти на изречението.", page: 7, reason: "игра „подреди думите“ — по-късна фаза"}
+  - {quote: "Употребява уместно съобщителни и въпросителни изречения.", page: 7, reason: "употреба в общуване — комуникативноречево"}
+  - {quote: "Познава учебни речници.", page: 6, reason: "знание за книги, не езиково умение за игра"}
+  - {quote: "Създава текст на поздравителна картичка.", page: 3, reason: "създаване на текст — извън обхвата"}
+  - {quote: "Разграничава пряко от непряко общуване.", page: 7, reason: "комуникативноречево; може да влезе в „Видове общуване“"}

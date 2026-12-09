@@ -1,0 +1,240 @@
+# Sentences for the sentence games. The owner verifies.
+- id: s001
+  text: Мария чете книга.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Мария, pronoun: тя}
+  verified: false
+- id: s002
+  text: Котката спи на дивана.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Котката, pronoun: тя}
+  verified: false
+- id: s003
+  text: Кучето лае в двора.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Кучето, pronoun: то}
+  verified: false
+- id: s004
+  text: Иван и Петър играят с топка.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Иван и Петър, pronoun: те}
+  verified: false
+- id: s005
+  text: Баба пече сладка торта.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Баба, pronoun: тя}
+  verified: false
+- id: s006
+  text: Дядо седи на пейката.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Дядо, pronoun: той}
+  verified: false
+- {id: s007, text: Слънцето грее над гората., type: decl, verified: false}
+- {id: s008, text: Вали сняг., type: decl, verified: false}
+- id: s009
+  text: Децата рисуват голямо цвете.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Децата, pronoun: те}
+  verified: false
+- id: s010
+  text: Учителката пише на дъската.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Учителката, pronoun: тя}
+  verified: false
+- {id: s011, text: Птиците летят на юг., type: decl, verified: false}
+- id: s012
+  text: Рибата плува във водата.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Рибата, pronoun: тя}
+  verified: false
+- id: s013
+  text: Мама готви вкусна супа.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Мама, pronoun: тя}
+  verified: false
+- id: s014
+  text: Татко кара колата.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Татко, pronoun: той}
+  verified: false
+- {id: s015, text: Есента е дошла., type: decl, verified: false}
+- id: s016
+  text: Конят тича бързо.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Конят, pronoun: той}
+  verified: false
+- {id: s017, text: Зайчето яде морков., type: decl, verified: false}
+- id: s018
+  text: Елена има нова чанта.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Елена, pronoun: тя}
+  verified: false
+- {id: s019, text: През зимата е студено., type: decl, verified: false}
+- id: s020
+  text: Ние с брат ми строим замък от пясък.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Ние с брат ми, pronoun: ние}
+  verified: false
+- {id: s021, text: Пчелата събира мед., type: decl, verified: false}
+- id: s022
+  text: Георги живее в Пловдив.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Георги, pronoun: той}
+  verified: false
+- {id: s023, text: Река Дунав е голяма., type: decl, verified: false}
+- id: s024
+  text: Нина пее весела песен.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Нина, pronoun: тя}
+  verified: false
+- {id: s025, text: Влакът тръгва в осем часа., type: decl, verified: false}
+- {id: s026, text: Костенурката върви бавно., type: decl, verified: false}
+- id: s027
+  text: Котето пие мляко.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Котето, pronoun: то}
+  verified: false
+- {id: s028, text: Щъркелите се връщат през пролетта., type: decl, verified: false}
+- id: s029
+  text: Юлия и Деси отиват на училище.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Юлия и Деси, pronoun: те}
+  verified: false
+- {id: s030, text: Шаро пази къщата., type: decl, verified: false}
+- id: s031
+  text: Ученикът отговаря на въпроса.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Ученикът, pronoun: той}
+  verified: false
+- {id: s032, text: Звездите светят през нощта., type: decl, verified: false}
+- {id: s033, text: Варна е край морето., type: decl, verified: false}
+- id: s034
+  text: Йордан обича ябълки.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Йордан, pronoun: той}
+  verified: false
+- id: s035
+  text: Бебето спи в легълцето.
+  type: decl
+  pronoun_swaps:
+  - {phrase: Бебето, pronoun: то}
+  verified: false
+- {id: s036, text: 'Къде е моят молив?', type: interrog, verified: false}
+- {id: s037, text: 'Ще дойдеш ли с мен в парка?', type: interrog, verified: false}
+- {id: s038, text: 'Колко е часът?', type: interrog, verified: false}
+- {id: s039, text: 'Кой рисува тази рисунка?', type: interrog, verified: false}
+- {id: s040, text: 'Защо плачеш?', type: interrog, verified: false}
+- {id: s041, text: 'Обичаш ли сладолед?', type: interrog, verified: false}
+- {id: s042, text: 'Какво ще ядем за обяд?', type: interrog, verified: false}
+- {id: s043, text: 'Кога ще вали сняг?', type: interrog, verified: false}
+- {id: s044, text: 'Мария вкъщи ли е?', type: interrog, verified: false}
+- {id: s045, text: 'Иван е твой приятел, нали?', type: interrog, verified: false}
+- {id: s046, text: 'Чия е тази чанта?', type: interrog, verified: false}
+- {id: s047, text: 'Как се казва кучето ти?', type: interrog, verified: false}
+- {id: s048, text: 'Виждаш ли дъгата?', type: interrog, verified: false}
+- {id: s049, text: 'Кой ще ми помогне?', type: interrog, verified: false}
+- {id: s050, text: 'Ходил ли си в София?', type: interrog, verified: false}
+- {id: s051, text: 'Какъв цвят е морето?', type: interrog, verified: false}
+- {id: s052, text: 'Колко ябълки има в кошницата?', type: interrog, verified: false}
+- {id: s053, text: 'Защо небето е синьо?', type: interrog, verified: false}
+- {id: s054, text: 'Ще играем ли футбол?', type: interrog, verified: false}
+- {id: s055, text: 'Къде живее щъркелът?', type: interrog, verified: false}
+- {id: s056, text: Колко е красиво!, type: excl, verified: false}
+- {id: s057, text: 'Ура, ваканция!', type: excl, verified: false}
+- {id: s058, text: Какъв голям сняг!, type: excl, verified: false}
+- {id: s059, text: Колко се радвам да те видя!, type: excl, verified: false}
+- {id: s060, text: 'Ох, колко ме боли!', type: excl, verified: false}
+- {id: s061, text: Каква вкусна торта!, type: excl, verified: false}
+- {id: s062, text: 'Леле, колко е високо!', type: excl, verified: false}
+- {id: s063, text: Браво на теб!, type: excl, verified: false}
+- {id: s064, text: Какво хубаво цвете!, type: excl, verified: false}
+- {id: s065, text: Колко е студено днес!, type: excl, verified: false}
+- {id: s066, text: 'Ах, каква прекрасна изненада!', type: excl, verified: false}
+- {id: s067, text: Колко бързо тича!, type: excl, verified: false}
+- {id: s068, text: Какъв смешен клоун!, type: excl, verified: false}
+- {id: s069, text: 'Леле, каква огромна ракета!', type: excl, verified: false}
+- {id: s070, text: Затвори вратата., type: imper, imper_kind: заповед, verified: false}
+- {id: s071, text: Седни на мястото си., type: imper, imper_kind: заповед, verified: false}
+- {id: s072, text: Слушай внимателно., type: imper, imper_kind: заповед, verified: false}
+- {id: s073, text: Стани веднага!, type: imper, imper_kind: заповед, verified: false}
+- {id: s074, text: Донеси ми книгата., type: imper, imper_kind: заповед, verified: false}
+- {id: s075, text: Прочети текста на глас., type: imper, imper_kind: заповед, verified: false}
+- {id: s076, text: 'Моля те, подай ми молива.', type: imper, imper_kind: молба, verified: false}
+- {id: s077, text: 'Помогни ми, моля те.', type: imper, imper_kind: молба, verified: false}
+- {id: s078, text: 'Моля, отвори прозореца.', type: imper, imper_kind: молба, verified: false}
+- {id: s079, text: 'Мамо, прочети ми приказка, моля те.', type: imper, imper_kind: молба, verified: false}
+- {id: s080, text: 'Дай ми, моля, една ябълка.', type: imper, imper_kind: молба, verified: false}
+- {id: s081, text: Облечи си топлото яке., type: imper, imper_kind: съвет, verified: false}
+- {id: s082, text: Мий си ръцете преди ядене., type: imper, imper_kind: съвет, verified: false}
+- {id: s083, text: Яж повече плодове., type: imper, imper_kind: съвет, verified: false}
+- {id: s084, text: Чети всяка вечер по малко., type: imper, imper_kind: съвет, verified: false}
+- {id: s085, text: 'Пий вода, когато е горещо.', type: imper, imper_kind: съвет, verified: false}
+- {id: s086, text: Не тичай по стълбите!, type: imper, imper_kind: забрана, verified: false}
+- {id: s087, text: Не пипай огъня!, type: imper, imper_kind: забрана, verified: false}
+- {id: s088, text: Не късай цветята!, type: imper, imper_kind: забрана, verified: false}
+- {id: s089, text: Не пресичай на червено!, type: imper, imper_kind: забрана, verified: false}
+- {id: s090, text: Не говори с пълна уста!, type: imper, imper_kind: забрана, verified: false}
+- {id: s091, text: Не хвърляй боклук на земята!, type: imper, imper_kind: забрана, verified: false}
+- {id: f001, text: Мама има златен пръстен., type: meaning, meaning: literal, highlight: златен, lemma: златен, verified: false}
+- {id: f002, text: Баба има златно сърце., type: meaning, meaning: figurative, highlight: златно, lemma: златен, verified: false}
+- {id: f003, text: Дядо има златни ръце., type: meaning, meaning: figurative, highlight: златни, lemma: златен, verified: false}
+- {id: f004, text: Портата е желязна., type: meaning, meaning: literal, highlight: желязна, lemma: железен, verified: false}
+- {id: f005, text: Треньорът има железни нерви., type: meaning, meaning: figurative, highlight: железни, lemma: железен, verified: false}
+- {id: f006, text: Пред къщата има каменна стена., type: meaning, meaning: literal, highlight: каменна, lemma: каменен, verified: false}
+- {id: f007, text: Злият цар имал каменно сърце., type: meaning, meaning: figurative, highlight: каменно, lemma: каменен,
+  verified: false}
+- {id: f008, text: Ножът е много остър., type: meaning, meaning: literal, highlight: остър, lemma: остър, verified: false}
+- {id: f009, text: Сова има остро зрение., type: meaning, meaning: figurative, highlight: остро, lemma: остър, verified: false}
+- {id: f010, text: Сестра ми има остър ум., type: meaning, meaning: figurative, highlight: остър, lemma: остър, verified: false}
+- {id: f011, text: Чантата е тежка., type: meaning, meaning: literal, highlight: тежка, lemma: тежък, verified: false}
+- {id: f012, text: Днес беше тежък ден., type: meaning, meaning: figurative, highlight: тежък, lemma: тежък, verified: false}
+- {id: f013, text: Перото е леко., type: meaning, meaning: literal, highlight: леко, lemma: лек, verified: false}
+- {id: f014, text: Мама ми пожела лека нощ., type: meaning, meaning: figurative, highlight: лека, lemma: лек, verified: false}
+- {id: f015, text: Възглавницата е мека., type: meaning, meaning: literal, highlight: мека, lemma: мек, verified: false}
+- {id: f016, text: Тя има меко сърце., type: meaning, meaning: figurative, highlight: меко, lemma: мек, verified: false}
+- {id: f017, text: Медът е сладък., type: meaning, meaning: literal, highlight: сладък, lemma: сладък, verified: false}
+- {id: f018, text: Бебето спи сладък сън., type: meaning, meaning: figurative, highlight: сладък, lemma: сладък, verified: false}
+- {id: f019, text: Чаят е топъл., type: meaning, meaning: literal, highlight: топъл, lemma: топъл, verified: false}
+- {id: f020, text: Учителката ни посрещна с топла усмивка., type: meaning, meaning: figurative, highlight: топла, lemma: топъл,
+  verified: false}
+- {id: f021, text: Водата в реката е студена., type: meaning, meaning: literal, highlight: студена, lemma: студен, verified: false}
+- {id: f022, text: Той ме погледна със студен поглед., type: meaning, meaning: figurative, highlight: студен, lemma: студен,
+  verified: false}
+- {id: f023, text: Стаята е светла., type: meaning, meaning: literal, highlight: светла, lemma: светъл, verified: false}
+- {id: f024, text: Иван е светла глава., type: meaning, meaning: figurative, highlight: светла, lemma: светъл, verified: false}
+- {id: f025, text: Нощта е тъмна., type: meaning, meaning: literal, highlight: тъмна, lemma: тъмен, verified: false}
+- {id: f026, text: Столът има четири крака., type: meaning, meaning: figurative, highlight: крака, lemma: крак, verified: false}
+- {id: f027, text: Кучето си нарани крака., type: meaning, meaning: literal, highlight: крака, lemma: крак, verified: false}
+- {id: f028, text: Времето лети., type: meaning, meaning: figurative, highlight: лети, lemma: летя, verified: false}
+- {id: f029, text: Птицата лети над гората., type: meaning, meaning: literal, highlight: лети, lemma: летя, verified: false}
+- {id: f030, text: Лисицата живее в гората., type: meaning, meaning: literal, highlight: гората, lemma: гора, verified: false}
+- {id: f031, text: Брат ми е голяма лисица., type: meaning, meaning: figurative, highlight: лисица, lemma: лисица, verified: false}
+- {id: f032, text: Лисицата има рижа опашка., type: meaning, meaning: literal, highlight: Лисицата, lemma: лисица, verified: false}
+- {id: f033, text: Площадът е сърцето на града., type: meaning, meaning: figurative, highlight: сърцето, lemma: сърце, verified: false}
+- {id: f034, text: Конят тича в полето., type: meaning, meaning: literal, highlight: тича, lemma: тичам, verified: false}
+- {id: f035, text: Реката тича надолу към морето., type: meaning, meaning: figurative, highlight: тича, lemma: тичам, verified: false}
+- {id: f036, text: Часовникът върви точно., type: meaning, meaning: figurative, highlight: върви, lemma: вървя, verified: false}
+- {id: f037, text: Детето върви към училище., type: meaning, meaning: literal, highlight: върви, lemma: вървя, verified: false}
+- {id: f038, text: Детето има сини очи., type: meaning, meaning: literal, highlight: сини, lemma: син, verified: false}
+- {id: f039, text: Тревата е зелена., type: meaning, meaning: literal, highlight: зелена, lemma: зелен, verified: false}
+- {id: f040, text: Той е още зелен в тази работа., type: meaning, meaning: figurative, highlight: зелен, lemma: зелен, verified: false}

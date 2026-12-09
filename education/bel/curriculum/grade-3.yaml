@@ -1,0 +1,319 @@
+# Учебна програма по БЕЛ за III клас (МОН, 2023) — езиковата част.
+# Same rules as grade-1.yaml. Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 3
+source: sources/up_iii_bel.pdf
+url: https://www.mon.bg/nfs/2023/11/up_iii_bel.pdf
+
+skills:
+  - id: g3.spell.unstressed_vowels
+    title_bg: "Неударени гласни: казваме, пишем, проверяваме"
+    quote: "Прилага начини за проверка на правописа на гласни в неударени срички и на съгласни звукове в средата на думата."
+    page: 5
+    also:
+      - {quote: "Прави разлика между изговор и правопис на неударена гласна.", page: 5}
+      - {quote: "Пише правилно буквите на гласните звукове със и без ударение и в крайна сричка на думата.", page: 5}
+    terms: [ударена и неударена сричка]
+    requires: [g2.spell.unstressed_vowels]
+    order: 1
+    lexicon_needs: [stress, check_forms]
+
+  - id: g3.spell.consonants_middle
+    title_bg: "Съгласни в средата на думата"
+    quote: "Прилага начини за проверка на правописа на гласни в неударени срички и на съгласни звукове в средата на думата."
+    page: 5
+    also:
+      - {quote: "Прилага начини за проверка на правописа на гласни в неударени срички и съгласни звукове в средата на думата.", page: 3}
+      - {quote: "Открива несъответствия между изговор и правопис на гласни и съгласни звукове.", page: 5}
+    terms: [звучни и беззвучни съгласни]
+    requires: [g2.spell.voiced_before_voiceless]
+    order: 2
+    lexicon_needs: [check_forms]
+
+  - id: g3.spell.s_t_before_voiced
+    title_bg: "с и т пред звучни съгласни"
+    quote: "Пише правилно беззвучните съгласни с и т пред звучни съгласни в началото и в средата на думата."
+    page: 5
+    terms: [звучни и беззвучни съгласни]
+    requires: [g2.phon.voiced_voiceless]
+    order: 3
+    lexicon_needs: [check_forms]
+
+  - id: g3.spell.consonant_cluster
+    title_bg: "Група съгласни"
+    quote: "Пише правилно думи, които съдържат група съгласни."
+    page: 5
+    terms: [група съгласни]
+    requires: [g3.spell.consonants_middle]
+    order: 4
+    lexicon_needs: [check_forms]
+
+  - id: g3.morph.root
+    title_bg: "Коренът на думата"
+    quote: "Разграничава корена като най-важна значеща част на думата."
+    page: 5
+    terms: [корен]
+    requires: [g2.dict.meaning]
+    order: 5
+    lexicon_needs: [morphemes]
+
+  - id: g3.morph.prefix_root
+    title_bg: "Представка и корен"
+    quote: "Разграничава видове морфеми (представка и корен)."
+    page: 3
+    also:
+      - {quote: "Разграничава представката като словообразуваща част на думата.", page: 5}
+    terms: [представка, корен]
+    requires: [g3.morph.root]
+    order: 6
+    lexicon_needs: [morphemes]
+
+  - id: g3.spell.prefix
+    title_bg: "Думи с представки"
+    quote: "Пише правилно думи с представки."
+    page: 5
+    terms: [представка]
+    requires: [g3.morph.prefix_root]
+    order: 7
+    lexicon_needs: [morphemes]
+
+  - id: g3.morph.related_words
+    title_bg: "Сродни думи"
+    quote: "Разпознава сродни думи по общия им корен."
+    page: 5
+    also:
+      - {quote: "Разпознава сродни думи.", page: 3}
+    terms: [сродни думи, корен]
+    requires: [g3.morph.root]
+    order: 8
+    lexicon_needs: [family]
+
+  - id: g3.spell.check_by_related
+    title_bg: "Проверка чрез сродна дума"
+    quote: "Прави правописна проверка чрез сродни думи."
+    page: 5
+    also:
+      - {quote: "Открива правописни особености на сродни думи.", page: 5}
+    terms: [сродни думи]
+    requires: [g3.morph.related_words, g2.spell.unstressed_vowels]
+    order: 9
+    lexicon_needs: [family, check_forms]
+
+  - id: g3.pos.aux_sam
+    title_bg: "Спомагателният глагол съм"
+    quote: "Разпознава думата съм като спомагателен глагол."
+    page: 6
+    also:
+      - {quote: "Разпознава частите на речта (спомагателен глагол съм, лични местоимения).", page: 3}
+    terms: [спомагателен глагол съм]
+    requires: [g2.pos.verb]
+    order: 10
+    lexicon_needs: [sam_forms]
+
+  - id: g3.verb.person
+    title_bg: "Лице и число на глагола"
+    quote: "Определя лице и число на глагола."
+    page: 6
+    terms: [глагол, лице, число]
+    requires: [g2.verb.forms]
+    order: 11
+    lexicon_needs: [verb_forms]
+
+  - id: g3.pos.pronoun
+    title_bg: "Личното местоимение"
+    quote: "Разпознава личното местоимение като част на речта, която замества имена на лица и предмети."
+    page: 6
+    terms: [лично местоимение, част на речта]
+    requires: [g2.pos.noun]
+    order: 12
+    lexicon_needs: [pronouns]
+
+  - id: g3.pron.person_number
+    title_bg: "Лице и число на местоимението"
+    quote: "Определя лице и число на личните местоимения и лице на глагола."
+    page: 3
+    also:
+      - {quote: "Образува форми на лични местоимения.", page: 6}
+    terms: [лично местоимение, лице, число]
+    requires: [g3.pos.pronoun]
+    order: 13
+    lexicon_needs: [pronouns]
+
+  - id: g3.pron.spelling
+    title_bg: "Пишем аз и той"
+    quote: "Знае правописните особености на личните местоимения аз, той."
+    page: 6
+    terms: [лично местоимение]
+    requires: [g3.pos.pronoun]
+    order: 14
+    lexicon_needs: [pronouns]
+
+  - id: g3.pron.usage
+    title_bg: "Замени с местоимение"
+    quote: "Употребява правилно лични местоимения и формите на личните местоимения за определяне на лицето на глаголите."
+    page: 6
+    also:
+      - {quote: "Употребява правилно личните местоимения.", page: 3}
+    terms: [лично местоимение, лице]
+    requires: [g3.pron.person_number, g3.verb.person, g2.noun.gender]
+    order: 15
+    lexicon_needs: [pronouns, noun_gender, sentences]
+
+  - id: g3.pron.polite
+    title_bg: "Учтивото Вие"
+    quote: "Използва учтивата форма на личното местоимение за 2 л., мн. ч. в съответствие с комуникативната ситуация."
+    page: 6
+    terms: [лично местоимение]
+    requires: [g3.pron.person_number]
+    order: 16
+    lexicon_needs: [sentences]
+
+  - id: g3.adj.degrees
+    title_bg: "По- и най-"
+    quote: "Познава значението на частиците за образуване на сравнителна и превъзходна степен на прилагателни имена."
+    page: 6
+    terms: [степенувано прилагателно име]
+    requires: [g2.pos.adjective]
+    order: 17
+    lexicon_needs: [adj_forms]
+
+  - id: g3.adj.degree_spelling
+    title_bg: "Пишем по- и най- с тире"
+    quote: "Пише правилно степенувани прилагателни имена и прилагателни имена, които са с двойно (-нн-) в ж.р., в ср. р. и в мн.ч."
+    page: 6
+    terms: [степенувано прилагателно име]
+    requires: [g3.adj.degrees]
+    order: 18
+    lexicon_needs: [adj_forms]
+
+  - id: g3.adj.double_n
+    title_bg: "Есенна, каменно: двойно н"
+    quote: "Пише правилно степенувани прилагателни имена и прилагателни имена, които са с двойно (-нн-) в ж.р., в ср. р. и в мн.ч."
+    page: 6
+    terms: [прилагателно име, род, число]
+    requires: [g2.adj.gender_number]
+    order: 19
+    lexicon_needs: [adj_forms]
+
+  - id: g3.lex.literal_figurative
+    title_bg: "Пряко и преносно значение"
+    quote: "Определя прякото и преносното значение на думата."
+    page: 6
+    also:
+      - {quote: "Определя пряко и преносно значение на думата.", page: 3}
+      - {quote: "Употребява думи в пряко и преносно значение.", page: 6}
+    terms: [пряко значение, преносно значение]
+    requires: [g2.dict.meaning]
+    order: 20
+    lexicon_needs: [figurative]
+
+  - id: g3.lex.synonyms
+    title_bg: "Синоними"
+    quote: "Разпознава синонимите като близки по значение думи."
+    page: 6
+    also:
+      - {quote: "Разпознава думи с близко значение (синоними).", page: 3}
+      - {quote: "Използва синоними за избягване на дразнещи повторения.", page: 6}
+    terms: [синоними]
+    requires: [g2.dict.meaning]
+    order: 21
+    lexicon_needs: [synonyms]
+
+  - id: g3.lex.synonyms_vs_related
+    title_bg: "Синоними или сродни думи?"
+    quote: "Разграничава синоними от сродни думи."
+    page: 6
+    terms: [синоними, сродни думи]
+    requires: [g3.lex.synonyms, g3.morph.related_words]
+    order: 22
+    lexicon_needs: [synonyms, family]
+
+  - id: g3.sent.exclamatory
+    title_bg: "Възклицателно изречение"
+    quote: "Определя изречението, с което се изразяват чувства, като възклицателно."
+    page: 7
+    terms: [възклицателно изречение]
+    requires: [g2.sent.decl_interrog]
+    order: 23
+    lexicon_needs: [sentences]
+
+  - id: g3.sent.imperative
+    title_bg: "Подбудително изречение"
+    quote: "Разпознава подбудителните изречения за заповед, молба, съвет, забрана."
+    page: 7
+    terms: [подбудително изречение]
+    requires: [g2.sent.decl_interrog]
+    order: 24
+    lexicon_needs: [sentences]
+
+  - id: g3.sent.four_types
+    title_bg: "Четирите вида изречения"
+    quote: "Разграничава подбудително от възклицателно изречение."
+    page: 7
+    also:
+      - {quote: "Познава видовете изречения по цел на изказване – възклицателно и подбудително.", page: 3}
+      - {quote: "Преобразува подбудителни и възклицателни изречения.", page: 7}
+    terms: [съобщително изречение, въпросително изречение, възклицателно изречение, подбудително изречение]
+    requires: [g3.sent.exclamatory, g3.sent.imperative]
+    order: 25
+    lexicon_needs: [sentences]
+
+  - id: g3.punct.excl_imper
+    title_bg: "Удивителен знак"
+    quote: "Оформя пунктуационно правилно края на подбудителни и възклицателни изречения."
+    page: 7
+    terms: [удивителен знак, възклицателно изречение, подбудително изречение]
+    requires: [g3.sent.four_types, g2.punct.decl_interrog]
+    order: 26
+    lexicon_needs: [sentences]
+
+terms:
+  - term: група съгласни
+    definition_bg: "Няколко съгласни една до друга. Понякога една от тях не се чува, но се пише."
+    example: "радостно, вестник: т не се чува, но се пише"
+  - term: корен
+    definition_bg: "Най-важната част на думата. Носи общото значение на сродните думи."
+    example: "гор-а, гор-ски, гор-ичка"
+  - term: представка
+    definition_bg: "Част пред корена, която прави нова дума."
+    example: "пре-пиша, из-пратя, на-пиша"
+  - term: сродни думи
+    definition_bg: "Думи с общ корен и близко значение."
+    example: "сняг, снежен, снежинка"
+  - term: спомагателен глагол съм
+    definition_bg: "Глаголът „съм“ и формите му: съм, си, е, сме, сте, са."
+    example: "Аз съм ученик. Те са в парка."
+  - term: лице
+    official: false
+    definition_bg: "Кой върши действието: 1 лице — аз, ние; 2 лице — ти, вие; 3 лице — той, тя, то, те."
+    example: "аз пиша (1 л.), ти пишеш (2 л.), той пише (3 л.)"
+  - term: лично местоимение
+    definition_bg: "Дума, която стои на мястото на име на човек, животно или предмет."
+    example: "аз, ти, той, тя, то, ние, вие, те"
+  - term: степенувано прилагателно име
+    definition_bg: "Прилагателно, което сравнява: по- значи повече, най- значи най-много. Пише се с тире."
+    example: "висок, по-висок, най-висок"
+  - term: пряко значение
+    definition_bg: "Първото, основното значение на думата."
+    example: "златен пръстен (от злато)"
+  - term: преносно значение
+    definition_bg: "Значение, което думата получава, когато я пренасяме към нещо друго, което прилича."
+    example: "златно сърце (много добро)"
+  - term: синоними
+    definition_bg: "Различни думи с близко значение."
+    example: "смел — храбър; бърз — пъргав"
+  - term: възклицателно изречение
+    definition_bg: "Изречение, което изразява чувство: радост, учудване, страх. В края има удивителен знак."
+    example: "Колко е красиво!"
+  - term: подбудително изречение
+    definition_bg: "Изречение, с което караме някого да направи нещо: заповед, молба, съвет, забрана."
+    example: "Затвори вратата, моля."
+  - term: удивителен знак
+    definition_bg: "Знакът „!“. Слагаме го в края на възклицателно изречение и често на подбудително."
+    example: "Ура! Внимавай!"
+
+excluded:
+  - {quote: "Подбира думи в съответствие с конкретен езиков контекст и комуникативна ситуация.", page: 6, reason: "твърде общо; частично в синоними"}
+  - {quote: "Употребява видове изречения в съответствие с комуникативната ситуация.", page: 7, reason: "употреба в общуване — комуникативноречево"}
+  - {quote: "Определя темата на текста.", page: 7, reason: "текст — извън обхвата"}
+  - {quote: "Прави подробен писмен преразказ на кратък художествен повествователен текст.", page: 7, reason: "създаване на текст — извън обхвата"}
+  - {quote: "Съставя лично писмо.", page: 7, reason: "създаване на текст — извън обхвата"}

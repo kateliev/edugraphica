@@ -1,0 +1,282 @@
+# Учебна програма по БЕЛ за I клас (МОН, 2023) — езиковата част.
+# Every skill has an exact quote and the page in the PDF (printed page = PDF page).
+# `also` holds more quotes for the same skill. `order` follows the content table (Учебно съдържание).
+# Drafted by the agent; the owner approves. See REVIEW.md.
+grade: 1
+source: sources/up_i_bel.pdf
+url: https://www.mon.bg/nfs/2023/11/up_i_bel.pdf
+
+skills:
+  - id: g1.phon.sound_letter
+    title_bg: "Различава звук и буква"
+    quote: "Разграничава звук и буква в състава на думата."
+    page: 4
+    also:
+      - {quote: "Разграничава звук от буква.", page: 6}
+      - {quote: "Означава с букви звуковия състав и строеж на думите, без да пропуска букви.", page: 6}
+    terms: [звук, буква]
+    requires: []
+    order: 1
+    lexicon_needs: [letters]
+
+  - id: g1.phon.vowel_consonant
+    title_bg: "Различава гласни и съгласни звукове"
+    quote: "Разпознава гласни и съгласни звукове."
+    page: 4
+    also:
+      - {quote: "Разграничава гласни от съгласни звукове.", page: 6}
+    terms: [гласен и съгласен звук]
+    requires: [g1.phon.sound_letter]
+    order: 2
+    lexicon_needs: [letters]
+
+  - id: g1.phon.y_vs_i
+    title_bg: "Различава й от и"
+    quote: "Разграничава съгласния звук й от гласния звук и."
+    page: 6
+    terms: [гласен и съгласен звук]
+    requires: [g1.phon.vowel_consonant]
+    order: 3
+    lexicon_needs: [letters]
+
+  - id: g1.letter.upper_lower
+    title_bg: "Познава главни и малки букви"
+    quote: "Разпознава малка и главна буква (печатни и ръкописни)"
+    page: 6
+    terms: [главна и малка буква]
+    requires: []
+    order: 4
+    lexicon_needs: [letters]
+
+  - id: g1.letter.print_hand
+    title_bg: "Познава печатни и ръкописни букви"
+    quote: "Разпознава печатните и ръкописните букви от българската азбука."
+    page: 4
+    also:
+      - {quote: "Познава печатните и ръкописните букви от българската азбука.", page: 6}
+    terms: [печатна и ръкописна буква]
+    requires: [g1.letter.upper_lower]
+    order: 5
+    lexicon_needs: [letters, handwriting_font]
+    blocked: "Нужен е ръкописен шрифт с български форми — избира собственикът."
+
+  - id: g1.letter.alphabet_order
+    title_bg: "Знае реда на буквите в азбуката"
+    quote: "Познава реда на буквите в българската азбука."
+    page: 6
+    terms: [азбука]
+    requires: [g1.phon.sound_letter]
+    order: 6
+    lexicon_needs: [letters]
+
+  - id: g1.syll.split
+    title_bg: "Разделя думата на срички"
+    quote: "Разграничава сричките в думата."
+    page: 4
+    also:
+      - {quote: "Разграничава сричките в думата.", page: 6}
+    terms: [сричка]
+    requires: [g1.phon.vowel_consonant]
+    order: 7
+    lexicon_needs: [syllables]
+
+  - id: g1.spell.y_short
+    title_bg: "Пише правилно й"
+    quote: "Пише правилно в думи й, йо, ьо, щ, я, ю, дж, дз."
+    page: 6
+    terms: [буква]
+    requires: [g1.phon.y_vs_i]
+    order: 8
+    lexicon_needs: [letters]
+
+  - id: g1.spell.yo_yo
+    title_bg: "Пише правилно йо и ьо"
+    quote: "Пише правилно в думи й, йо, ьо, щ, я, ю, дж, дз."
+    page: 6
+    terms: [буква, гласен и съгласен звук]
+    requires: [g1.spell.y_short]
+    order: 9
+    lexicon_needs: [letters]
+
+  - id: g1.spell.ya_yu_sht
+    title_bg: "Пише правилно я, ю и щ"
+    quote: "Пише правилно в думи й, йо, ьо, щ, я, ю, дж, дз."
+    page: 6
+    terms: [буква, звук]
+    requires: [g1.phon.sound_letter]
+    order: 10
+    lexicon_needs: [letters]
+
+  - id: g1.spell.dzh_dz
+    title_bg: "Пише правилно дж и дз"
+    quote: "Пише правилно в думи й, йо, ьо, щ, я, ю, дж, дз."
+    page: 6
+    terms: [буква, звук]
+    requires: [g1.phon.sound_letter]
+    order: 11
+    lexicon_needs: [letters]
+
+  - id: g1.word.word_vs_sentence
+    title_bg: "Различава дума от изречение"
+    quote: "Различава дума от изречение."
+    page: 7
+    also:
+      - {quote: "Разграничава езиковите единици дума, изречение.", page: 4}
+      - {quote: "Свързва правилно думите в изречението.", page: 7}
+    terms: [дума, изречение]
+    requires: []
+    order: 12
+    lexicon_needs: [sentences]
+
+  - id: g1.word.meaning
+    title_bg: "Разбира какво значи думата"
+    quote: "Разбира лексикалното значение на думата."
+    page: 7
+    terms: [дума]
+    requires: []
+    order: 13
+    lexicon_needs: [emoji, gloss]
+
+  - id: g1.spell.capital_names
+    title_bg: "Пише имената с главна буква"
+    quote: "Използва главна буква при писане на собствените имена."
+    page: 7
+    terms: [главна и малка буква]
+    requires: [g1.letter.upper_lower]
+    order: 14
+    lexicon_needs: [proper_nouns, sentences]
+
+  - id: g1.spell.check_by_other_words
+    title_bg: "Проверява как се пише дума с друга дума"
+    quote: "Проверява правописа на думи чрез други думи."
+    page: 7
+    terms: [дума]
+    requires: [g1.phon.sound_letter]
+    order: 15
+    lexicon_needs: [check_forms]
+
+  - id: g1.sent.boundaries
+    title_bg: "Намира къде свършва изречението"
+    quote: "Определя границите на изречението в текста."
+    page: 4
+    also:
+      - {quote: "Определя границите на изречението в текста.", page: 7}
+      - {quote: "Оформя графически правилно началото и края на изречението.", page: 7}
+      - {quote: "Разбира смисловата цялост на изречението.", page: 7}
+    terms: [изречение, текст]
+    requires: [g1.word.word_vs_sentence]
+    order: 16
+    lexicon_needs: [sentences]
+
+  - id: g1.punct.end_marks
+    title_bg: "Слага знак в края на изречението"
+    quote: "Разпознава препинателните знаци за край на изречение – точка, въпросителен и удивителен."
+    page: 7
+    terms: [изречение, точка, въпросителен знак]
+    requires: [g1.sent.boundaries]
+    order: 17
+    lexicon_needs: [sentences]
+
+  - id: g1.sent.purpose
+    title_bg: "Изречения, които казват или питат"
+    quote: "Съставя различни по цел на изказване изречения в зависимост от комуникативната ситуация."
+    page: 4
+    terms: [изречение]
+    requires: [g1.punct.end_marks]
+    order: 18
+    lexicon_needs: [sentences]
+
+  - id: g1.spell.v_vav_s_sas
+    title_bg: "Избира в или във, с или със"
+    quote: "Пише правилно в и във, с и със в зависимост от началния звук на последващата дума."
+    page: 7
+    terms: [звук, дума]
+    requires: [g1.phon.sound_letter]
+    order: 19
+    lexicon_needs: [first_sound]
+
+  - id: g1.syll.hyphenation
+    title_bg: "Пренася думи на нов ред"
+    quote: "Пренася правилно части от думи."
+    page: 4
+    also:
+      - {quote: "Пренася правилно части от думи.", page: 7}
+    terms: [сричка]
+    requires: [g1.syll.split]
+    order: 20
+    lexicon_needs: [hyphenation]
+
+  - id: g1.text.units
+    title_bg: "Звук, дума, изречение, текст"
+    quote: "Разграничава в потока на речта основните езикови и речеви единици (звук, дума, изречение, текст)."
+    page: 7
+    terms: [звук, дума, изречение, текст]
+    requires: [g1.sent.boundaries]
+    order: 21
+    lexicon_needs: [sentences]
+
+  - id: g1.text.communication
+    title_bg: "Видове общуване"
+    quote: "Назовава различни видове общуване – езиково и неезиково, устно и писмено, електронно и неелектронно."
+    page: 8
+    also:
+      - {quote: "Разпознава средства за неезикова комуникация – жест, мимика, поза на тялото.", page: 8}
+      - {quote: "Разграничава начини и средства за общуване.", page: 5}
+    terms: [общуване]
+    requires: []
+    order: 22
+    lexicon_needs: [situations]
+
+terms:
+  - term: звук
+    definition_bg: "Това, което чуваме, когато казваме думата. Думата „сок“ има три звука: с, о, к."
+    example: "с-о-к"
+  - term: буква
+    definition_bg: "Знакът, с който пишем звука. Виждаме буквите, а чуваме звуковете."
+    example: "„я“ е една буква, а в „ябълка“ чуваме два звука: й и а."
+  - term: гласен и съгласен звук
+    definition_bg: "Гласните звукове се пеят свободно: а, ъ, о, у, е, и. Другите звукове са съгласни."
+    example: "м-а-м-а: м е съгласен, а е гласен."
+  - term: главна и малка буква
+    definition_bg: "Главната буква е голямата буква. С нея започва изречението и всяко име."
+    example: "Мария, мама"
+  - term: печатна и ръкописна буква
+    definition_bg: "Печатните букви четем в книгите. Ръкописните пишем на ръка в тетрадката."
+    example: "Печатно „а“ в книгата и същото „а“, написано на ръка."
+  - term: сричка
+    definition_bg: "Част от думата, която казваме с едно отваряне на устата. Във всяка сричка има един гласен звук."
+    example: "ма-ма, ко-тен-це"
+  - term: азбука
+    definition_bg: "Всички 30 букви, подредени в точен ред: а, б, в, г, д…"
+    example: "а, б, в, г, д, е, ж, з…"
+  - term: дума
+    definition_bg: "Звукове, които заедно значат нещо."
+    example: "котка, тичам, червен"
+  - term: изречение
+    definition_bg: "Думи, които заедно казват нещо цяло. Започва с главна буква и завършва със знак."
+    example: "Котката спи."
+  - term: текст
+    definition_bg: "Няколко изречения, които разказват за едно и също нещо."
+    example: "Вали сняг. Децата правят снежен човек."
+  - term: общуване
+    definition_bg: "Когато хората си казват или показват нещо един на друг."
+    example: "разговор, писмо, махане с ръка"
+
+  - term: точка
+    official: false
+    definition_bg: "Знакът „.“ в края на изречение, което казва нещо."
+    example: "Слънцето грее."
+  - term: въпросителен знак
+    official: false
+    definition_bg: "Знакът „?“ в края на изречение, което пита."
+    example: "Къде си?"
+
+# Expected results and content lines that this game does not train, with the reason.
+excluded:
+  - {quote: "Изписва графически правилно елементите на ръкописните букви и връзките между тях.", page: 4, reason: "писане на ръка — нужен е молив и хартия"}
+  - {quote: "Владее техники за четене и писане на думи, изречения и кратки текстове.", page: 4, reason: "техника на четене — устно, с учител"}
+  - {quote: "Изговаря правилно звуковете в думите.", page: 6, reason: "изговор — без аудио в тази фаза"}
+  - {quote: "Усвоява механизъм на четене с разбиране.", page: 7, reason: "четене с разбиране — литература / по-късно"}
+  - {quote: "Прилага правилата за речева учтивост (поздрав, благодарност, молба).", page: 7, reason: "комуникативноречеви умения"}
+  - {quote: "Съчинява кратък писмен текст (от три-четири изречения) по серия картини.", page: 8, reason: "създаване на текст — извън обхвата"}
+  - {quote: "Различава писмен от устен текст.", page: 7, reason: "може в Видове общуване; засега не"}

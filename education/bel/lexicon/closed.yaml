@@ -1,0 +1,30 @@
+# Small closed sets, entered by hand (not generated). verified: false until the owner checks.
+verified: false
+
+pronouns:   # лични местоимения, именителен падеж
+  - {word: аз,  person: 1, number: sg}
+  - {word: ти,  person: 2, number: sg}
+  - {word: той, person: 3, number: sg, gender: m}
+  - {word: тя,  person: 3, number: sg, gender: f}
+  - {word: то,  person: 3, number: sg, gender: n}
+  - {word: ние, person: 1, number: pl}
+  - {word: вие, person: 2, number: pl}
+  - {word: те,  person: 3, number: pl}
+
+sam:        # спомагателен глагол съм, сегашно време; same order as the pronouns
+  аз: съм
+  ти: си
+  той: е
+  тя: е
+  то: е
+  ние: сме
+  вие: сте
+  те: са
+
+polite: Вие   # учтивата форма: 2 л., мн. ч., с главна буква в писмо и обръщение
+
+clitics:    # думи без ударение (II клас)
+  prepositions: [в, във, на, с, със, за, от, до, по, под, над, при, без, през, към]
+  conjunctions: [и, а, но, или]
+  short_pronouns: [ме, те, го, я, ни, ви, ги, ми, ти, му, ѝ, им, си]
+  particles: [не, се, ли]
