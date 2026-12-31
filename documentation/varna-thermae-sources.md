@@ -156,3 +156,18 @@ of how they were drained.
 Change made to fit the plan: the wall between the basilica hall and the frigidarium is solid in the middle
 (fountain no. 10 stands there); the model's earlier central arch was an invention and is gone. The two
 passages near its ends stay.
+
+## Bathing customs and techniques (used in the part texts and the story, checked 2026-12-31)
+
+| Statement in the texts | Source |
+|---|---|
+| Hot rooms should look south-west or south; people bathed mainly "from midday to evening"; three bronze boilers over one furnace, each refilling the next; floor tiles of 1½ feet, pillars of eight-inch bricks two feet high under two-foot tiles; the labrum under a window | Vitruvius 5.10, Morgan's translation ([Wikisource](https://en.wikisource.org/wiki/Ten_Books_on_Architecture/Book_V)). General rules: not a description of Odessos |
+| Noise of a bath: men with lead weights, a man jumping into the pool, a hair-plucker, sellers of cakes and sausages | Seneca, *Letters to Lucilius* 56 ([Wikisource](https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_56)). A bath in Italy in the 1st c., not Odessos |
+| Oil and strigil; theft of clothes, *capsarii*; entrance fee of one *quadrans*, sometimes paid by a rich citizen | [Wikipedia: Thermae](https://en.wikipedia.org/wiki/Thermae), [Ancient Roman bathing](https://en.wikipedia.org/wiki/Ancient_Roman_bathing). *Capsarii* also on the museum page. The fee at Odessos is not known |
+| Order of the rooms: usually changing room, warm, hot, cold. It was **not fixed**; the articles disagree where the oiling took place | the same |
+| Women: separate rooms in some baths (Pompeii), mixed bathing in others; how it was at Odessos is **not known** | the same |
+| Wooden sandals against the hot floor | [English Heritage](https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/), [Live Science on the Vindolanda clog](https://livescience.com/archaeology/romans/roman-bath-clog-the-worlds-oldest-shower-shoes-were-found-at-a-fort-along-hadrians-wall) |
+| Sponge on a stick: wiping, or a toilet brush: **disputed** | [Wikipedia: Xylospongium](https://en.wikipedia.org/wiki/Xylospongium) |
+
+"Fourth-largest in Europe" is repeated by the BTS and Wikipedia without a primary source; the site says "often called".
+The museum's page also counts brothels among the outer rooms; the site leaves this out (no evidence is given).

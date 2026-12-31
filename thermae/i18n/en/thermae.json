@@ -1,6 +1,6 @@
 {
   "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
-  "_status": "draft",
+  "_status": "complete",
   "_sources": "documentation/varna-thermae-sources.md",
   "pageTitle": "Roman Thermae of Odessos",
   "title": "Thermae",
@@ -9,8 +9,43 @@
     "chip": "Overview",
     "badge": "About AD 200",
     "heading": "Roman Thermae of Odessos",
-    "text": "Prototype model, work in progress.",
-    "hint": ""
+    "text": "Thermae were the great public baths of a Roman town. People came here to wash, to exercise, to meet friends and to hear the news. These ones were built around AD 200 in Odessos, today’s Varna. They are the largest ancient building found in Bulgaria so far. The ruins stand up to 22 metres high in places, but the roofs are gone. The plan of this model follows the archaeologists’ drawings; the vaults and everything high up are a reconstruction. That is why it looks like a drawing.",
+    "spec": [
+      [
+        "Built",
+        "End of the 2nd – start of the 3rd c."
+      ],
+      [
+        "In use",
+        "About 100 years"
+      ],
+      [
+        "Area",
+        "Over 7,000 m²"
+      ],
+      [
+        "Length, east–west",
+        "≈ 101 m"
+      ],
+      [
+        "Width, north–south",
+        "≈ 69 m"
+      ],
+      [
+        "Height of the caldarium",
+        "≈ 21 m above the ground"
+      ],
+      [
+        "Heating",
+        "6 furnaces under the floor"
+      ]
+    ],
+    "fact": "In books these are often called the fourth-largest Roman baths known in Europe, after two in Rome (Caracalla and Diocletian) and the Imperial Baths in Trier, Germany.",
+    "hint": "Click any part of the building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors to take off the vaults and go down to the furnaces. Section cuts the building in half. The small round buttons switch between the drawing and the painted model.",
+    "link": {
+      "label": "An afternoon at the baths →",
+      "href": "thermae/story/"
+    }
   },
   "groups": {
     "town": "Around the baths",
@@ -22,7 +57,7 @@
   "controls": {
     "floors": "Floors",
     "section": "Section",
-    "sectionTitle": "Cut the building in half along its axis",
+    "sectionTitle": "Take away the half in front of you",
     "people": "People",
     "peopleTitle": "Show people for scale (1.70 m tall)",
     "underground": "Underground"
@@ -33,46 +68,236 @@
   },
   "parts": {
     "portico": {
-      "name": "Portico"
+      "name": "Portico",
+      "text": "A covered walk along the street, with a row of columns. It gave shade in summer and kept people dry in the rain while they waited or looked at the shops. Archaeologists found the square stone bases of the columns north of the building.",
+      "spec": [
+        [
+          "Column bases",
+          "0.60 × 0.60 m"
+        ],
+        [
+          "Column thickness",
+          "0.48 m"
+        ],
+        [
+          "Between columns",
+          "3.2 m"
+        ]
+      ],
+      "note": "The height of the columns and the roof are a reconstruction."
     },
     "shops": {
-      "name": "Shops"
+      "name": "Shops",
+      "text": "Small rooms on three sides of the building open to the street, not to the baths. The museum describes them as inns, places to rest, and shops selling things for bathing. For the city they filled the outer walls with life.",
+      "spec": [
+        [
+          "On the north side",
+          "12 rooms"
+        ]
+      ],
+      "fact": "The philosopher Seneca once lived above a bath and complained about the noise. Among the shouts he heard were those of the cake seller and the sausage seller.",
+      "note": "The doors, and the exact rooms on the east and west sides, are partly a guess."
     },
     "vestibules": {
-      "name": "Vestibules"
+      "name": "Vestibules",
+      "text": "The two entrance halls, one at each end of the north side. Three stone steps lead down into each hall. From here a visitor could go to the big hall or straight to the changing room. Everything in the building comes in pairs like this, so two routes could run side by side.",
+      "spec": [
+        [
+          "Entrances",
+          "2, from the north street"
+        ],
+        [
+          "Steps down",
+          "3"
+        ]
+      ]
     },
     "basilica": {
-      "name": "Basilica hall"
+      "name": "Basilica hall",
+      "text": "The largest room in the building: a long hall where people walked, talked and exercised before the bath. Its Latin name is basilica thermarum. The ends of the hall are rounded and had fountains. Windows high above the shop roofs let in the light.",
+      "spec": [
+        [
+          "Length",
+          "≈ 58 m"
+        ],
+        [
+          "Width",
+          "≈ 13 m"
+        ]
+      ],
+      "fact": "A Roman “basilica” was not a church. It was any large hall for the public. The first Christians borrowed the shape for their churches, and the name went with it.",
+      "note": "The vault and the windows are a reconstruction."
     },
     "apodyteria": {
-      "name": "Apodyteria"
+      "name": "Apodyteria",
+      "text": "The changing rooms, one in the east half and one in the west. Visitors left their clothes here, watched by a slave or by a bath attendant called a capsarius. In the middle stood a round marble basin. From here an open passage led to the cold and the warm room.",
+      "spec": [
+        [
+          "Size of each",
+          "≈ 16 × 22 m"
+        ],
+        [
+          "Latin",
+          "apodyterium"
+        ]
+      ],
+      "fact": "Clothes were stolen in Roman baths all the time. People who could afford it brought a slave to guard theirs.",
+      "note": "The roof is not certain. The archaeologist K. Vacheva drew domes about 29 m high here; the drawing at the museum shows vaults like these. The model follows the museum drawing."
     },
     "frigidarium": {
-      "name": "Frigidarium"
+      "name": "Frigidarium",
+      "text": "The cold room, on the central line of the building. It is not heated and has a cold pool at each end. After the hot rooms a dip here cooled the body down. Six fountains stood along its walls.",
+      "spec": [
+        [
+          "Size",
+          "≈ 33 × 10 m"
+        ],
+        [
+          "Pools",
+          "2"
+        ],
+        [
+          "Latin",
+          "frigidus = cold"
+        ]
+      ],
+      "note": "The three crossed vaults are a reconstruction. The lion-head fountains follow finds from other Roman towns."
     },
     "tepidarium": {
-      "name": "Tepidarium"
+      "name": "Tepidarium",
+      "text": "The warm room between the cold and the hot one. Here the body got used to the change, so nobody went from cold straight into great heat. The floor was heated from below, and two pools stood at the ends.",
+      "spec": [
+        [
+          "Size",
+          "≈ 33 × 10 m"
+        ],
+        [
+          "Pools",
+          "2"
+        ],
+        [
+          "Latin",
+          "tepidus = lukewarm"
+        ]
+      ],
+      "note": "The vault is a reconstruction."
     },
     "caldarium": {
-      "name": "Caldarium"
+      "name": "Caldarium",
+      "text": "The hot room, in the centre of the south side. It had the hottest water: a half-round pool in the apse, and a pool on each side. The furnaces were right next to it, just outside the wall. The windows look south, so the low afternoon sun helped to warm the room.",
+      "spec": [
+        [
+          "Size",
+          "≈ 15 × 15 m, plus the apse"
+        ],
+        [
+          "Pools",
+          "3"
+        ],
+        [
+          "Latin",
+          "calidus = hot"
+        ]
+      ],
+      "fact": "The Roman architect Vitruvius advised builders to turn the hot rooms to the south-west or south, because people bathed mostly from midday to evening."
     },
     "heatedRooms": {
-      "name": "Heated rooms"
+      "name": "Heated rooms",
+      "text": "Six more heated rooms stand in a row, three on each side of the hot room. Some were probably for sweating in very hot, dry air. In others people may have cooled down slowly, or rubbed oil on their skin and scraped it off. The two corner rooms have large round apses with six windows each.",
+      "spec": [
+        [
+          "Rooms",
+          "6 (3 + 3)"
+        ],
+        [
+          "Windows in each apse",
+          "6"
+        ]
+      ],
+      "fact": "Romans did not wash with soap. They rubbed olive oil on the skin and scraped it off, together with the dirt, using a curved metal tool: a strigil.",
+      "note": "We do not know for certain which room was used for what."
     },
     "pools": {
-      "name": "Pools and fountains"
+      "name": "Pools and fountains",
+      "text": "Water was everywhere: seven pools, two large basins in the changing rooms and fountains along the walls. An archaeologist’s plan marks 34 numbered water points, and the model puts each one where it is drawn. The pools were lined with polished grey-white marble.",
+      "spec": [
+        [
+          "Water points on the plan",
+          "34"
+        ],
+        [
+          "Pools in this model",
+          "7"
+        ]
+      ],
+      "fact": "The water came from outside the city. An inscription in Greek and Latin says that an aqueduct was built for Odessos under the emperor Antoninus Pius, probably in AD 157, before the baths themselves.",
+      "note": "The places of the wall fountains are known, but not their form. Here they look like fountains from other Roman baths. The depth of the pools is a guess."
     },
     "praefurnium": {
-      "name": "Praefurnium and south terrace"
+      "name": "Praefurnium and south terrace",
+      "text": "The engine room of the baths. A corridor about 100 metres long runs under the terrace on the south side. Workers fed six furnaces with fuel here, day after day, out of sight of the visitors. The hot air went from the furnaces straight under the floors. The roof of the corridor was also a terrace in front of the windows.",
+      "spec": [
+        [
+          "Length",
+          "≈ 101 m"
+        ],
+        [
+          "Furnaces",
+          "6"
+        ],
+        [
+          "Boiler rooms",
+          "2"
+        ],
+        [
+          "Chimneys",
+          "4"
+        ]
+      ],
+      "note": "The exact places of the furnaces are a guess. The boilers and the chimneys are not in the model yet."
     },
     "hypocaust": {
-      "name": "Hypocaust"
+      "name": "Hypocaust",
+      "text": "The floor heating. The floor of the warm rooms stands on hundreds of small brick pillars. Hot air from the furnaces flowed between them, warmed the floor from below and then went up through hollow spaces in the walls. The floor could get very hot, so bathers wore wooden sandals.",
+      "spec": [
+        [
+          "Under",
+          "The warm and hot rooms"
+        ],
+        [
+          "Pillars in this model",
+          "0.38 m wide, every 0.9 m"
+        ]
+      ],
+      "fact": "The word comes from Greek and means “fire from below”.",
+      "note": "The size and the number of the pillars are typical Roman values, not measured here."
     },
     "latrines": {
-      "name": "Latrines"
+      "name": "Latrines",
+      "text": "The public toilets. They had their own entrance from the side street, so people could use them without going into the baths. Everyone sat side by side on long benches with holes; there were no walls between the seats.",
+      "spec": [
+        [
+          "Place",
+          "South-west corner"
+        ]
+      ],
+      "fact": "In Roman toilets archaeologists and writers mention a sponge on a stick. Some researchers think people wiped themselves with it. Others think it was only a brush for cleaning the toilet.",
+      "note": "The museum places the latrine in the south-west corner. The benches, and the second latrine in the east, are a guess."
     },
     "walls": {
-      "name": "Walls"
+      "name": "Walls",
+      "text": "The walls are built in bands: a few rows of stone, then a few rows of brick, all in strong mortar. The Romans called this opus mixtum, “mixed work”. The brick bands go through the wall and tie it together. Inside, the walls were covered with thin sheets of marble.",
+      "spec": [
+        [
+          "Technique",
+          "opus mixtum (stone and brick)"
+        ],
+        [
+          "Highest ruin",
+          "≈ 22 m"
+        ]
+      ],
+      "fact": "The highest piece of wall still standing is called the “Roman Tower”. It was never a tower. The first researchers even took these ruins for a fortress, until excavations in 1959–1971 uncovered the baths."
     }
   },
   "levels": {
