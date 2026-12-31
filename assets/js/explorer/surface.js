@@ -51,7 +51,7 @@ float egFadeAt(float freq) { return 1.0 - smoothstep(0.25, 0.8, length(fwidth(vE
 // shares one shader (per three.js variant): fewer shaders to compile when the page opens.
 // The same hook also paints cut faces (userData.cap, see addCutCap).
 function install(mat) {
-  const o = mat.userData.noise, cap = mat.userData.cap, V = (a, b, c, d) => ({ value: new THREE.Vector4(a, b, c, d) });
+  const o = mat.userData.noise, cap = mat.userData.cap, pat = mat.userData.pattern, V = (a, b, c, d) => ({ value: new THREE.Vector4(a, b, c, d) });
   const u = o ? { egA: V(o.mottle, o.color, o.rough, o.peelRough), egB: V(o.wave, o.waveFreq, o.dent, o.dentFreq), egC: V(o.streak, o.streakFreq, o.peel, o.peelFreq) } : {};
   if (cap) u.egCap = { value: new THREE.Color(cap) };
   mat.onBeforeCompile = shader => {
@@ -67,7 +67,7 @@ function install(mat) {
         vEgPos = transformed; vEgNrm = objectNormal;
         vEgN0 = normalMatrix[0]; vEgN1 = normalMatrix[1]; vEgN2 = normalMatrix[2];   // mesh space → view space for the tilts`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', `#include <common>\n${NOISE_GLSL}`)
+      .replace('#include <common>', `#include <common>\n${NOISE_GLSL}\n${pat ? pat.glsl : ''}`)
       .replace('#include <color_fragment>', `#include <color_fragment>
         float egMottle = egNoiseD(vEgPos * egA.x).x * 0.65 + egNoiseD(vEgPos * egA.x * 2.6 + 7.3).x * 0.35;
         float egPeelFade = egFadeAt(egC.w);
@@ -77,7 +77,8 @@ function install(mat) {
           float s = egNoiseD(vEgPos * vec3(sf, sf * 0.06, sf) + 2.0).x * 0.6 + egNoiseD(vEgPos * vec3(sf * 2.3, sf * 0.12, sf * 2.3) + 9.0).x * 0.4;
           egStreak = smoothstep(0.5, 0.85, s) * smoothstep(0.35, 0.85, 1.0 - abs(normalize(vEgNrm).y)) * egFadeAt(sf * 2.3) * egC.x;
         }
-        diffuseColor.rgb *= (1.0 + egStrength * egA.y * (egMottle - 0.5) * 2.0) * (1.0 - egStrength * egStreak);`)
+        diffuseColor.rgb *= (1.0 + egStrength * egA.y * (egMottle - 0.5) * 2.0) * (1.0 - egStrength * egStreak);
+        ${pat ? 'egPattern(diffuseColor.rgb, vEgPos, normalize(vEgNrm));' : ''}`)
       .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
         roughnessFactor = clamp(roughnessFactor + egStrength * (egA.z * (egMottle - 0.5) * 2.0 + egA.w * (1.0 - egPeelFade) + egStreak * 1.5), 0.04, 1.0);`)
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
@@ -90,7 +91,7 @@ function install(mat) {
           normal = normalize(normal - (egG - dot(egG, normal) * normal));
         }`);
   };
-  const key = (o ? 'eg-noise5' : 'eg') + (cap ? '-cap' : '');
+  const key = (o ? 'eg-noise5' : 'eg') + (cap ? '-cap' : '') + (o && pat ? `-${pat.key}` : '');
   mat.customProgramCacheKey = () => key;
   mat.needsUpdate = true;
   return mat;
@@ -98,6 +99,14 @@ function install(mat) {
 
 export function addSurfaceNoise(mat, opts = {}) {
   mat.userData.noise = { ...DEFAULTS, ...opts };
+  return install(mat);
+}
+// A model's own drawn pattern (brick bands, roof tiles) on top of the surface noise. pattern = { key, glsl }:
+// key names the shader (one per pattern), glsl defines
+//   void egPattern(inout vec3 col, vec3 p, vec3 n)   — p: position, n: normal, both in the mesh's own space (metres);
+// egNoiseD(p) and egFadeAt(frequency) are there to use. Call after addSurfaceNoise.
+export function addSurfacePattern(mat, pattern) {
+  mat.userData.pattern = pattern;
   return install(mat);
 }
 // Cut faces of thin shells (vaults): where a clipping plane opens a shell, its inside (the back faces) is

@@ -17,7 +17,7 @@
 import * as THREE from 'three';
 import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V3, UP, rnd, gridGeo } from '../../assets/js/explorer/geometry.js';
-import { addSurfaceNoise, addCutCap } from '../../assets/js/explorer/surface.js';
+import { addSurfaceNoise, addSurfacePattern, addCutCap } from '../../assets/js/explorer/surface.js';
 import { DRAWING } from '../../assets/js/explorer/drawn.js';
 
 const ZC = 34;   // plan z of the world origin
@@ -35,6 +35,48 @@ const H = {
   cal: 10,       // caldarium (crown 17.5, about 21 m above the south ground)
   sr: 4.8,       // the south rooms and their apses (cornice ≈ 4.6)
 };
+
+// Masonry drawn on the surfaces (surface.js addSurfacePattern). Each pattern fades out where it would be finer than
+// a few pixels, so from afar the walls stay plain and close up they show how they are built.
+// egLine: 1 on a joint line of width w (metres) every `step`, softened to the pixel.
+const LINES = `
+float egLine(float v, float step, float w) { float d = abs(fract(v / step + .5) - .5) * step, a = fwidth(v); return (1.0 - smoothstep(w * .5, w * .5 + a, d)) * (1.0 - smoothstep(.12, .4, a / step)); }`;
+// Walls: opus mixtum, bands of stone with bands of brick between them (the heights of the bands are a guess), outside
+// only: inside the rooms the walls were faced with marble (BTS, museum). Inside = a point just off the face lies in a
+// room: boxes of |x| from…to, z from…to (plan), up to y. The caldarium's and the corner rooms' apses count as inside too.
+const MIXTUM = `${LINES}
+bool egIn(vec3 q, float x0, float x1, float z0, float z1, float y) { return q.x > x0 && q.x < x1 && q.z > z0 && q.z < z1 && q.y < y; }
+void egPattern(inout vec3 col, vec3 p, vec3 n) {
+  if (abs(n.y) > .5) return;
+  vec3 q = p + n * .4; q.x = abs(q.x); q.z += ${ZC.toFixed(1)};
+  if (egIn(q, 0., 30., 6.4, 19.8, 15.5) || egIn(q, 30., 39.5, .8, 19.8, 11.8) || egIn(q, 16.4, 37.7, 21.2, 43.4, 20.) || egIn(q, 0., 16.6, 21.2, 31.6, 21.)
+    || egIn(q, 0., 16.6, 33., 43.4, 17.) || egIn(q, 0., 10.7, 44.8, 60.3, 16.5) || egIn(q, 11.8, 40.2, 44.8, 60.3, 9.)
+    || length(q.xz - vec2(0., 60.)) < 6.6 || length(q.xz - vec2(35.25, 60.)) < 4.9) return;
+  float v = p.y + .35, u = abs(n.x) > abs(n.z) ? p.z : p.x, f = mod(v, 1.8);
+  float a = fwidth(v), brick = smoothstep(1.2 - a, 1.2 + a, f) * (1.0 - smoothstep(1.8 - a, 1.8, f)) * (1.0 - smoothstep(.5, 1.4, a / .6));
+  float row = floor(v / .3);
+  float joint = max(egLine(v, .3, .03), egLine(u + mod(row, 2.0) * .27 + egHash(vec3(row, 3., 1.)) * .3, .55, .03) * .7) * (1.0 - brick);   // rows of squared stones
+  joint = max(joint, egLine(v, .1, .02) * brick);                                                                                            // thin bricks
+  col = mix(col, vec3(.62, .30, .19), brick * .5);
+  col *= 1.0 - .28 * joint;
+}`;
+// The base of the south terrace: dressed blocks in courses of 0.5 m and 1 m (opus quadratum, Vacheva 1985).
+const ASHLAR = `${LINES}
+void egPattern(inout vec3 col, vec3 p, vec3 n) {
+  if (abs(n.y) > .5 || p.y > -.1) return;
+  float v = p.y + 3.7, f = mod(v, 1.5), course = floor(v / 1.5) * 2.0 + step(.5, f), u = abs(n.x) > abs(n.z) ? p.z : p.x;
+  float joint = max(max(egLine(v, 1.5, .035), egLine(v - .5, 1.5, .035)), egLine(u + mod(course, 2.0) * .8 + egHash(vec3(course, 1., 7.)) * .5, 1.6, .035));
+  col *= 1.0 - .32 * joint;
+}`;
+// Roofs: rows of cover tiles running down the slope, and the overlaps of the flat tiles across it.
+const TILES = `${LINES}
+void egPattern(inout vec3 col, vec3 p, vec3 n) {
+  if (n.y < .5) return;
+  bool ew = abs(n.x) > abs(n.z);
+  float u = ew ? p.z : p.x, s = ew ? p.x : p.z;
+  float rib = egLine(u, .75, .2);
+  col *= 1.0 + .14 * rib - .34 * max(egLine(u - .13, .75, .05), egLine(u + .13, .75, .05)) - .22 * egLine(s, .9, .05) * (1.0 - rib);
+}`;
 
 // Plan ground height at z: the town slopes down to the south (to the sea).
 export const groundAt = z => z <= 0 ? H.street : z <= 61.2 ? H.street + (H.south - H.street) * z / 61.2 : Math.max(H.south - Math.max(0, z - 80) * .025, -9);
@@ -58,7 +100,7 @@ export function createThermae({ registry, M, t }) {
     stone: addSurfaceNoise(std('#d8cdb9'), { mottle: .5, color: .05, rough: .06, wave: 0, peel: 0 }),         // dressed stone: terrace, steps, columns
     basin: std('#cfd9dc', { roughness: .4 }),                                                                  // grey-white marble of the pools
     water: std('#2f8cae', { roughness: .06, metalness: .05, transparent: true, opacity: .8, side: THREE.FrontSide }),
-    tile: std('#b65f43', { roughness: .85 }),                                                                  // roof tiles
+    tile: addSurfaceNoise(std('#b65f43', { roughness: .85 }), { mottle: .8, color: .07, rough: .04, wave: 0, peel: 0 }),                                                                  // roof tiles
     paving: std('#cbbfa7', { roughness: 1 }),
     bronze: std('#8d6b3c', { roughness: .4, metalness: .6 }),                                                 // fountain spouts
     marble: std('#f1ece3', { roughness: .45 }),                                                                // statues
@@ -67,6 +109,7 @@ export function createThermae({ registry, M, t }) {
     dark: std('#2c2622', { roughness: 1 }),                                                                    // openings
     fire: std('#3a1d10', { emissive: '#ff7426', emissiveIntensity: 1.4 }),
   };
+  addSurfacePattern(MAT.wall, { key: 'mixtum', glsl: MIXTUM }); addSurfacePattern(MAT.stone, { key: 'ashlar', glsl: ASHLAR }); addSurfacePattern(MAT.tile, { key: 'tiles', glsl: TILES });
   // Cut faces. Walls, floors and every other closed solid get a true cut face drawn on the cutting plane
   // (CUT FACES below); the vault shells, which are not closed, show their inside in the same colour.
   MAT.water.userData.keepColor = true;   // stays blue when the parts round it turn pale or get the highlight
@@ -248,7 +291,7 @@ export function createThermae({ registry, M, t }) {
         return [cx + R * Math.cos(a) * Math.cos(ph), ys + (rv + k) * Math.sin(a), cz + R * Math.cos(a) * Math.sin(ph) - ZC];
       }, hint));
     put(part, 'wall', 'vault', gridGeo(32, 1, (u, v) => {   // the arch face towards the room
-      const ph = Math.PI * u; return [cx + (r + v * t) * Math.cos(ph), ys + (rv + v * t) * Math.sin(ph), cz - ZC];
+      const ph = Math.PI * u; const k = v * t * .9; return [cx + (r + k) * Math.cos(ph), ys + (rv + k) * Math.sin(ph), cz - ZC];   // just short of the outside: no seam on the roof
     }, [0, 0, -1]));
   }
   // Pool sunk in the floor (the floor slab leaves a hole for it): marble basin and water.

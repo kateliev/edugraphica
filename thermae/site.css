@@ -4,13 +4,29 @@
    never restyle shared components and never edit assets/css/ for one microsite. */
 
 :root {
+  /* paper and ink, as in the drawing (assets/js/explorer/drawn.js): warm panels, sepia text, roof-tile accent */
+  --panel: rgba(247, 242, 232, .92); --panel-solid: #fdfaf3; --line: rgba(59, 45, 35, .2);
+  --ink: #33261d; --ink-2: #6b5a4c; --accent: #b0472a; --accent-ink: #ffffff;
+  --chip: #ebe2d1; --chip-ink: #6a3a24;
   --sea: #9a4b2f;                 /* links: a Roman terracotta */
-  --stage: #1f1c19;               /* the page and the Underground view: dark, a warm grey pool under the building */
+  --shadow: 0 8px 24px rgba(59, 45, 35, .18);
+  --stage: #1f1c19;               /* the Underground view of the painted model: dark, a warm grey pool under the building */
 }
+body.article { --stage: #ded6c8; }   /* text pages lie on paper */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) { --sea: #e39b7c; --stage: #1f1c19; }
+  :root:not([data-theme="light"]) {
+    --panel: rgba(38, 30, 24, .92); --panel-solid: #30271f; --line: rgba(236, 218, 194, .18);
+    --ink: #f3eadc; --ink-2: #bfae9a; --accent: #ec8a5e; --accent-ink: #2a1208; --chip: #453628; --chip-ink: #f0cfae;
+    --sea: #e39b7c; --shadow: 0 8px 24px rgba(0, 0, 0, .4); --stage: #1f1c19;
+  }
+  :root:not([data-theme="light"]) body.article { --stage: #1a1613; }
 }
-:root[data-theme="dark"] { --sea: #e39b7c; --stage: #1f1c19; }
+:root[data-theme="dark"] {
+  --panel: rgba(38, 30, 24, .92); --panel-solid: #30271f; --line: rgba(236, 218, 194, .18);
+  --ink: #f3eadc; --ink-2: #bfae9a; --accent: #ec8a5e; --accent-ink: #2a1208; --chip: #453628; --chip-ink: #f0cfae;
+  --sea: #e39b7c; --shadow: 0 8px 24px rgba(0, 0, 0, .4); --stage: #1f1c19;
+}
+:root[data-theme="dark"] body.article { --stage: #1a1613; }
 
 /* story figures: the numbered key under a drawing */
 .route-stops { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 22px; font-size: var(--fs-body); line-height: 1.45; }
