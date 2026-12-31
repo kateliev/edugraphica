@@ -79,6 +79,7 @@ startExplorer({ site: 'drazki', ns: 'ship', createModel, parts: PARTS, groups: G
 | `explode` | `false` hides the Explode button (the model takes itself apart its own way, e.g. the thermae's Floors control) |
 | `stage` | options for the scene: `scale` (1 = dinghy, 4.5 = Drazki: scenery, fog, waves and shadows grow), camera `view` limits, `shadowMap`, `waterAlpha` (how opaque the sea is next to the model; default 0.56), `palette` (base sky, sea and light), `palettes` (scene colour presets; with two or more the toolbar shows swatches, names in `looks.<key>`), `scenery: false` (no default islands and clouds; the model adds its own backdrop to `stage.scenery` and recolours it with `stage.onPalette`), `ground: { y }` (a model on land, e.g. a building: no sea, a plain unlit far ground at height `y` coloured `palette.ground`; the model adds its own terrain to `stage.scenery`; the toolbar's first scene button then reads `ui.site`), `paper: true` (sky and far ground in their exact colours, no tone mapping, so a horizon equal to the page's `--stage` melts into the page), `studioDisc: false` (plain Studio floor, no disc or rings) or `{ color, r }` (a pool of that colour under the model, fading into the stage colour, no rings). A palette may also carry `drawn` (the drawn look, see below), `farGround: false` (no far ground in that look), `stageColor` (its Studio colour, over the page's `--stage`) and `swatch` (a CSS background for its button) |
 | `controls` | toolbar controls the model adds: `range` (slider with a readout), `toggle`, `button` |
+| `onSelect(id)`, `viewOf(id)` | optional: react to a selected part (the thermae open the floor where it lies); return `{pos, target}` for a part that needs its own camera view |
 | `update(time, dt, state)` | animation step |
 | `anchor`, `labelHidden`, `onMode`, `bindUI`, `redraw` | optional hooks (label positions, hiding labels, scene changes, UI access, repaint after fonts load) |
 
@@ -183,6 +184,14 @@ python tools/serve.py 8130
 
 Open <http://127.0.0.1:8130/>. Pages use ES modules and load JSON, so they do not work from `file://`.
 Debug handle on 3D pages: `window.edugraphica` (stage, registry, model, state, ui).
+
+### Unselected parts, drawn patterns
+
+- By default the unselected parts turn see-through. A building needs the opposite: `registry.setGhost(colour, fn?)`
+  keeps them solid and takes their colour away; `fn(on)` lets the model's own extras follow. Materials with
+  `userData.keepColor` (water) keep theirs.
+- `addSurfacePattern(material, { key, glsl })` (surface.js) draws a model's own pattern on the surface: the thermae's
+  brick bands, dressed blocks and roof tiles. Call it after `addSurfaceNoise`; each `key` is one more shader.
 
 ### Cut faces
 

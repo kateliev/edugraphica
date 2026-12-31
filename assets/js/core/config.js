@@ -52,7 +52,7 @@ export const MICROSITES = [
     ],
   },
   {
-    id: 'thermae', path: 'thermae/', ready: false, card: 'thermae/card.jpg',   // prototype: the model only, no card yet
+    id: 'thermae', path: 'thermae/', ready: true, card: 'thermae/card.jpg',
     pages: [
       { id: 'model', path: '' },
       { id: 'story', path: 'story/' },

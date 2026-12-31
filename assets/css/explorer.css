@@ -133,7 +133,7 @@ body.explorer { overflow: hidden; }
        2. the model's buttons and Explode / Labels / Spin / Reset as equal buttons
        3. Water / Studio and the colours
      If a very narrow screen or a long translation does not fit, items wrap to another row; nothing scrolls. */
-  .toolbar { left: 12px; right: 12px; bottom: var(--toolbar-bottom); transform: none; max-width: none; overflow: visible;
+  .toolbar { width: auto; left: 12px; right: 12px; bottom: var(--toolbar-bottom); transform: none; max-width: none; overflow: visible;
     flex-wrap: wrap; justify-content: space-between; gap: 8px 8px; padding: 10px 12px; }
   .toolbar > .ctl-range { order: 1; flex: 1 1 100%; width: auto; min-width: 0; }   /* min-width: a long readout cuts with "…" instead of widening the row */
   .toolbar > .tg, .toolbar > .btn { order: 2; flex: 1 1 20%; padding: 8px 6px; }

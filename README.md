@@ -14,6 +14,10 @@ turn, take apart and explore part by part, plus the story around it. For young p
   to look inside like the museum's cutaway model. A history page follows the ship from the order
   in 1904 to the museum of today, and a story page tells of the night attack on the Ottoman cruiser
   *Hamidiye* on 21 November 1912.
+- **[Roman Thermae](thermae/)** — the great Roman baths of Odessos (Varna, about AD 200), the largest ancient
+  building found in Bulgaria. A 3D model shown as an ink-and-wash drawing, because everything above the ruins
+  is a reconstruction: 14 parts, four floors from the vaults down to the furnaces, and a section. A story page
+  follows an afternoon at the baths.
 
 ## How it is built
 
@@ -22,7 +26,7 @@ A static site with no build step, served by GitHub Pages from `main`. 3D runs on
 [youngsails.org](https://youngsails.org). Shared styles and code live in `assets/`; each microsite has
 its own folder with its model, texts and theme. See [documentation/README.md](documentation/README.md)
 for the structure and how to add a topic, and [documentation/drazki-sources.md](documentation/drazki-sources.md)
-for the sources of the Drazki model.
+and [documentation/varna-thermae-sources.md](documentation/varna-thermae-sources.md) for the sources of the models.
 
 Run it locally:
 

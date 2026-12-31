@@ -1,7 +1,7 @@
 /*! edugraphica.org · © 2026 Vassil Kateliev
  *  PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
  *  Commercial use requires permission. See README for permitted uses. */
-// Roman Thermae of Odessos (Varna) — procedural 3D model, prototype.
+// Roman Thermae of Odessos (Varna) — procedural 3D model.
 // Built to K. Vacheva's measured plans and her south-facade reconstruction (sources and the numbers used:
 // documentation/varna-thermae-sources.md). The vault forms follow the museum's own reconstruction drawing.
 // Everything above the walls is a reconstruction.
@@ -137,8 +137,11 @@ export function createThermae({ registry, M, t }) {
 
   // Horizontal slab: a plan outline (with holes) from y0 to y1.
   function slab(part, mat, role, pts, y0, y1, holes = []) {
-    const s = new THREE.Shape(pts.map(v2));
-    for (const h of holes) s.holes.push(new THREE.Path(h.map(v2)));
+    // outline one way round, holes the other: three.js turns them only together, and a hole the wrong way
+    // round has its sides inside out, which the cut faces (stencil count) show as a stray frame
+    const turned = (ps, cw) => { const v = ps.map(v2); return THREE.ShapeUtils.isClockWise(v) === cw ? v : v.reverse(); };
+    const s = new THREE.Shape(turned(pts, false));
+    for (const h of holes) s.holes.push(new THREE.Path(turned(h, true)));
     const g = new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false });
     g.rotateX(-Math.PI / 2); g.translate(0, y0, 0);
     put(part, mat, role, toCreasedNormals(g, CREASE));   // curved sides shade smoothly (no facets), corners stay sharp
@@ -286,7 +289,7 @@ export function createThermae({ registry, M, t }) {
   // Half-dome over a south apse (centre cx, cz on the chord): radius r, height rv above the spring ys.
   function semidome(part, cx, cz, r, rv, ys, t) {
     for (const [k, mat, hint] of [[0, 'vaultIn', [0, -1, 0]], [t, 'vaultOut', [0, 1, 0]]])
-      put(part, mat, 'vault', gridGeo(32, 12, (u, v) => {
+      put(part, mat, 'vault', gridGeo(32, 16, (u, v) => {   // 16: the same points as the barrel vault it meets, so no cracks
         const ph = Math.PI * u, a = Math.PI / 2 * v, R = r + k;
         return [cx + R * Math.cos(a) * Math.cos(ph), ys + (rv + k) * Math.sin(a), cz + R * Math.cos(a) * Math.sin(ph) - ZC];
       }, hint));
@@ -713,11 +716,13 @@ export function createThermae({ registry, M, t }) {
 
   // label spots: [plan x, plan z, height with the roofs on, height with them off]
   const SPOT = {
-    portico: [-14, -4.1, 6.4, 6.4], shops: [-16.8, 3, 7.4, 2.6], vestibules: [-35.25, 12, 13, 2.5], basilica: [0, 13.15, 17.6, 2.5],
+    portico: [-26, -4.1, 6.4, 6.4], shops: [-43.4, 30, 7.2, 2.6], vestibules: [-35.25, 12, 13, 2.5], basilica: [-15, 13.15, 17.6, 2.5],
     apodyteria: [-29.6, 32.3, 23, 2.5], frigidarium: [0, 26.4, 22.6, 2.5], tepidarium: [-6, 38.2, 18.5, 2.5], caldarium: [0, 52, 18.6, 2.5],
     heatedRooms: [-24.75, 52.5, 10.2, 2.5], pools: [0, 63, 1, 1], praefurnium: [-21, 66.5, .4, -2], latrines: [-44.2, 52, ground(52) + 5.6, ground(52) + 2],
     hypocaust: [-24.75, 47, .5, -1.2],
   };
+  // no label for what this floor does not show
+  const labelHidden = id => level < 3 ? id === 'hypocaust' || (id === 'pools' && level === 0) : id === 'pools' || id === 'portico';
   function anchor(id, out) {
     const p = SPOT[id]; if (!p) return false;
     out.set(p[0], level === 0 ? p[2] : p[3], p[1] - ZC).applyMatrix4(root.matrixWorld); return true;
@@ -743,7 +748,7 @@ export function createThermae({ registry, M, t }) {
     shadowSize: 72,
     motion: { heave: 0, roll: 0, pitch: 0 },
     explode: false,   // the Floors control takes the building apart instead
-    controls, update() {}, anchor, attach, onSelect, viewOf,
+    controls, update() {}, anchor, labelHidden, attach, onSelect, viewOf,
     onMode: m => {   // 'studio' is shown as Underground: going there opens the service floor, leaving it closes it
       mode = m; outdoors.visible = m !== 'studio';
       if (m === 'studio' && level === 0) ui?.controls.floors.set(3);

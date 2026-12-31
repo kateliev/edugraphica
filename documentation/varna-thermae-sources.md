@@ -2,7 +2,7 @@
 
 Research for a possible microsite on the Big Roman Thermae of Odessos (Големите римски терми, Varna),
 built the same way as Drazki: a 3D model with labelled parts, ways of operation, and a story page.
-Status: prototype model in `thermae/` (2026-10-22, reworked 2026-10-23): the building, its service floor and its site, names only, no texts yet; not on the landing page (`ready: false`).
+Status: version 1.0 in `thermae/` (2026-12-31): the model with its service floor and site, part texts and a story page in English and Bulgarian. The prototype dates from 2026-10-22.
 
 ## Sources
 
@@ -71,7 +71,7 @@ Measured by us from the scans, so ±1–2 m. Check them before modelling.
 - **Shops "possibly brothels"** (museum page): speculation, do not state as fact.
 - The identification of some small rooms (sudatorium, unctorium, destrictorium) is uncertain (museum page).
 
-## The prototype model (thermae/model/thermae.js)
+## The model (thermae/model/thermae.js)
 
 Built to the plan of Vacheva 2008 (Fig. 8a), measured on a metre grid laid over the scan (±1 m), and made
 symmetrical from the **west half**, which is the better excavated one and the half the museum drawing shows.
@@ -96,12 +96,17 @@ Heights follow Vacheva 1985 (plate I.2); the vault forms follow the museum's own
 | Furnace corridor (praefurnium) | floor at the south ground (−3.7), outer wall 1.4 m thick, 3.1 m high inside, the terrace slab on top; six furnaces, two by each apse (Vacheva 1985: six hearths) |
 | Hypocaust | under the caldarium, the tepidarium and the six south rooms: tiled floor 1.75 m below the bath floor, brick pillars 0.38 m square every 0.9 m |
 
-Guesses made for the prototype (to check): the A/A′ vaults (Vacheva 1985 draws domes there, 29 m high; the
+Guesses made for the model (to check): the A/A′ vaults (Vacheva 1985 draws domes there, 29 m high; the
 museum board draws barrel vaults with a lunette window); the latrine placed inside the south-west corner
 (the museum says it was in the outer west gallery); shops along the east and west sides and their doors; the
 level of the side streets; the hypocaust depth, pillar size and spacing (typical Roman values, not measured
 here); where the furnaces stand; the vaulted service galleries and drains of the service floor (Fig. 8b) are
 not modelled yet.
+
+Wall surfaces (2026-12-31): *opus mixtum* is certain, but the height of the bands (1.2 m of stone, 0.6 m of brick)
+and whether the outside was plastered over are **not known**; the model leaves the masonry visible. Rooms are
+shown plain inside, as they were faced with marble. The terrace base follows Vacheva 1985 (dressed blocks,
+courses of 0.5 m and 1 m); the length of the blocks and the tile pattern of the roofs are guesses.
 
 ## Fountains and pools (Vacheva 2008, Fig. 8a)
 
