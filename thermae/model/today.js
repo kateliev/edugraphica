@@ -60,23 +60,27 @@ function faces() {
 const UPV = new V3(0, 1, 0), DOWNV = new V3(0, -1, 0);
 
 /* =====================================================================
-   GROUND: the excavated site lies at the bath floor; the town round it stands higher (levels are estimates)
+   GROUND: the excavated site lies at the bath floor; the town round it stands higher: 1.4 m at the
+   north-west corner, 3 m at the southern street (measured in the owner's photos, ±0.5–1 m; the east side is a guess)
    ===================================================================== */
 const PIT = [[-53, -1.2], [46, -.6], [51, 8], [57.5, 57], [40, 58.8], [22, 58.2], [18.4, 80], [1.2, 78], [4, 55], [-2, 47.6], [-58, 49.6], [-60, 40]];
-const town = z => z < 0 ? 2.6 : z < 60 ? 2.6 - z / 60 : z < 110 ? 1.6 - (z - 60) * .016 : Math.max(.8 - (z - 110) * .02, -4);
+const town = z => z < 0 ? 1.4 : z < 50 ? 1.4 + z * .034 : z < 70 ? 3.1 + (z - 50) * .04 : z < 110 ? 3.9 : Math.max(3.9 - (z - 110) * .03, -2);
 export function todayGround(x, z) {
-  const d = edgeDistance(PIT, x, z), k = inside(PIT, x, z) ? 0 : step01(0, 2.4, d);
+  const d = edgeDistance(PIT, x, z), k = inside(PIT, x, z) ? 0 : step01(0, 2.8, d);
   return town(z) * k + (1 - k) * (noise(x * .35, z * .35) - .5) * .16;
 }
 
 /* =====================================================================
    RUINS
    ===================================================================== */
-// Where the walls stand high: [x, z, height, radius]. The first is the "Roman Tower", the pier at the north-west corner
-// of the west apodyterium; then the two masses east of it, and the west ends of the basilica hall's walls.
-const HIGH = [[-38.6, 21, 14, 3.4], [-30.2, 20.6, 9.5, 3], [-19.5, 20.6, 7.6, 4.2], [-24.5, 20.6, 6.2, 5], [-10, 20.6, 4.8, 6], [-39.6, 28, 5.2, 4], [-28, 6, 4.6, 7], [-2, 6, 4.8, 8], [30, 16, 4.2, 5], [17, 43, 3.9, 4]];
+// Where the walls stand high: [x, z, height, radius], heights above the grass inside the ruins, measured in the owner's
+// photos (±10–15 %): the mass at the hall's south wall, the west ends of the walls round the hall, the south-west stub;
+// the rest is estimated. The "Roman Tower" is a solid of its own (TOWER).
+const HIGH = [[-19.3, 21.4, 11.4, 3], [-24.5, 20.6, 5, 4], [-34.4, 20.6, 5, 3.4], [-30.2, 19, 5.3, 4.2], [-30.2, 7, 5.9, 3.4], [-40.8, 46, 6.9, 3.4], [-10, 20.6, 4.8, 6], [-39.6, 31, 4.2, 4], [-28, 6, 4.4, 5], [-2, 6, 4.8, 8], [30, 16, 4.2, 5], [17, 43, 3.9, 4]];
+// The "Roman Tower", the pier at the north-west corner of the west apodyterium: [height, x from, to, z from, to]
+const TOWER = [[-.4, -42.3, -36.9, 19.4, 30.4], [3, -42.1, -37, 19.6, 30], [7, -42, -37.3, 19.8, 29.6], [9.8, -42, -37.5, 19.9, 28.9], [10.8, -41.9, -37.7, 20.2, 28.2], [12.3, -41.6, -38, 20.6, 27.4], [14, -41.3, -38.4, 21, 26.4], [14.5, -41, -38.7, 21.5, 25.6]];
 function heightAt(x, z) {
-  let h = z < 4.5 ? .75 : Math.abs(x) > 42 ? .8 : z > 45 ? 1.9 : z < 9 ? 3.7 : x > 21 ? 2.5 : 3.1;
+  let h = x < -38.4 && z < 19.3 ? (x < -42 && z < 12 ? 1.4 : 1) : z < 4.5 ? .75 : Math.abs(x) > 42 ? .8 : z > 45 ? 1.9 : z < 9 ? 3.7 : x > 21 ? 2.5 : 3.1;
   const n = noise(x * .3 + 9, z * .3), m = noise(x * .9, z * .9 + 5), k = noise(x * 2.1 + 3, z * 2.1);
   for (const [a, b, top, r] of HIGH) {   // stumps with steep, stepped sides, not peaks
     const d = Math.hypot(x - a, z - b) / r + (m - .5) * .45;
@@ -92,7 +96,7 @@ function buildRuins(add) {
   function wall(at, L, t, holes = []) {
     const cuts = [0, L], hs = holes.map(o => {
       const [x, z] = at(o.s), r = o.arch ? o.w / 2 : 0; cuts.push(o.s - o.w / 2, o.s + o.w / 2);
-      return { ...o, r, kept: heightAt(x, z) > o.h + r + .8 };
+      return { ...o, r, kept: heightAt(x, z) > o.h + r + .45 };
     });
     for (let s = .45; s < L; s += .45) if (!cuts.some(c => Math.abs(c - s) < .16)) cuts.push(s);
     cuts.sort((a, b) => a - b);
@@ -136,7 +140,7 @@ function buildRuins(add) {
     W(X(-40.7), .4, X(-31.2), .4, .8, [[X(-36), 3, 3]]);
     W(X(-40), .4, X(-40), 20.5, 1.4, [[14, 2.4, 2.4]]);
     W(X(-30), .4, X(-30), 20.5, 2.4, [[13, 4, 3.6]]);
-    W(X(-40.7), 20.5, X(-16.5), 20.5, 2.1, [[X(-35), 3, 2.6], [X(-22.6), 3, 2.6]]);
+    W(X(-40.7), 20.5, X(-16.5), 20.5, 2.1, [[X(-35), 2.8, 1.9], [X(-22.6), 3, 2.6]]);
     W(X(-38.5), 20.5, X(-38.5), 44.1, 2.4, [[28, 2.6, 2.2]]);
     W(X(-19.1), 20.5, X(-19.1), 44.1, 4.6, [[33.25, 7, 5]]);
     W(X(-42), 44.1, X(-21.7), 44.1, 1.8, [[X(-35.5), 2.4, 2.2], [X(-25), 2.4, 2.2]]);
@@ -146,6 +150,21 @@ function buildRuins(add) {
     for (const z of [2.2, 7.9, 12.6, 15.4, 21, 26.5, 29.5, 35.3, 40.8, 43.5]) W(X(-45.7), z, X(-40.2), z, .6);
   }
   ring(0, 60, 7.15, 1.3, .15, 1.75); ring(0, 60, 11.6, 1.2, .45, 1.45);   // what the excavation south of the caldarium shows of its apse and of the terrace round it
+  { // the Roman Tower: rings of a rounded, weathered block, one every half metre
+    const N = 36, rows = [], at = y => { let i = 0; while (i < TOWER.length - 2 && y > TOWER[i + 1][0]) i++; const a = TOWER[i], b = TOWER[i + 1], k = (y - a[0]) / (b[0] - a[0]); return a.map((v, j) => v + (b[j] - v) * k); };
+    for (let y = -.4; y < 14.6; y += .5) {
+      const [, x0, x1, z0, z1] = at(Math.min(y, 14.5)), cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+      rows.push(Array.from({ length: N }, (_, i) => {
+        const a = (i + .5) / N * Math.PI * 2, c = Math.cos(a), q = Math.sin(a), e = Math.pow(Math.pow(Math.abs(c), 7) + Math.pow(Math.abs(q), 7), -1 / 7);
+        const rough = (noise(i * .55 + 3, y * .8) - .5) * (y > 9.5 ? .7 : .34) + (noise(i * 1.7, y * 2.3 + 9) - .5) * .2, gap = i === 21 || i === 20 ? (y > 2.5 && y < 9 ? -.45 : 0) : 0;   // the dark cleft in the west face
+        const k = e * (1 + (rough + gap) / 2.5); return [cx + c * k * (x1 - x0) / 2, cz + q * k * (z1 - z0) / 2, y > 13.5 ? y + (noise(i * .8, 4) - .5) * .7 : y];
+      }));
+    }
+    const V = ([x, z, y]) => P(x, y, z), top = rows[rows.length - 1], mid = V([-39.8, 23.6, 14.6]);
+    for (let r = 0; r < rows.length - 1; r++) for (let i = 0; i < N; i++) { const j = (i + 1) % N, a = (i + 1) / N * Math.PI * 2; F.quad(V(rows[r][i]), V(rows[r][j]), V(rows[r + 1][j]), V(rows[r + 1][i]), new V3(Math.cos(a), .15, Math.sin(a))); }
+    for (let i = 0; i < N; i++) F.tri(V(top[i]), V(top[(i + 1) % N]), mid, UPV);
+    add('trim', new THREE.BoxGeometry(.5, 4.6, .85).rotateX(-.05).translate(-42, 5.1, 21.4 - ZC));   // the modern concrete support
+  }
   add('ruin', F.geo());
 
   // loose stones: the heaps in the two apodyteria and the rows of carved blocks along the east side
@@ -161,7 +180,19 @@ function buildRuins(add) {
    ===================================================================== */
 function buildCovers(add) {
   const box = (mat, w, h, d, x, y, z) => add(mat, new THREE.BoxGeometry(w, h, d).translate(x, y, z - ZC));
-  for (const [x0, x1, z0, z1, y, mat] of [[-46.9, -41, 13, 43, 3.1, 'cover'], [13.6, 25.6, 45.6, 58, 2.9, 'redCover']]) {
+  { // the glazed roof over the passage west of the shops: a row of low barrels side by side, a little askew (owner's photos)
+    const x0 = -54.6, x1 = -46.7, z0 = 10.2, z1 = 42, n = 11, w = (z1 - z0) / n, y = 2.2, skew = x => (x - x1) * .3, rise = .5, seg = 8, F = faces();
+    const p = (x, i, k, dy = 0) => new V3(x, y + dy + Math.sin(k / seg * Math.PI) * rise, z0 + (i + k / seg) * w + skew(x) - ZC);
+    for (let i = 0; i < n; i++) for (let k = 0; k < seg; k++) {
+      F.quad(p(x0, i, k), p(x1, i, k), p(x1, i, k + 1), p(x0, i, k + 1), UPV); F.quad(p(x0, i, k, -.05), p(x1, i, k, -.05), p(x1, i, k + 1, -.05), p(x0, i, k + 1, -.05), DOWNV);
+    }
+    add('cover', F.geo());
+    const bar = Math.atan(.3), len = (x1 - x0) / Math.cos(bar);
+    for (let i = 0; i <= n; i++) add('steel', new THREE.BoxGeometry(len, .12, .12).rotateY(-bar).translate((x0 + x1) / 2, y - .02, z0 + i * w + skew((x0 + x1) / 2) - ZC));
+    for (const x of [x0, x1]) box('steel', .1, .12, z1 - z0, x, y - .04, (z0 + z1) / 2 + skew(x));
+    for (const x of [x0 + .3, x1 - .3]) for (let i = 0; i <= n; i += 2) box('steel', .14, y + .3, .14, x, y / 2 - .15, z0 + Math.min(Math.max(i * w, .2), z1 - z0 - .2) + skew(x));
+  }
+  for (const [x0, x1, z0, z1, y, mat] of [[13.6, 25.6, 45.6, 58, 2.9, 'redCover']]) {
     const F = faces(), n = 16, p = (x, k) => new V3(x, y + (k ? .14 : 0), 0);   // a shallow sheet with ribs
     F.quad(new V3(x0, y, z0 - ZC), new V3(x1, y + .5, z0 - ZC), new V3(x1, y + .5, z1 - ZC), new V3(x0, y, z1 - ZC), UPV);
     F.quad(new V3(x0, y - .08, z0 - ZC), new V3(x1, y + .42, z0 - ZC), new V3(x1, y + .42, z1 - ZC), new V3(x0, y - .08, z1 - ZC), DOWNV);
@@ -176,7 +207,7 @@ function buildCovers(add) {
    CHURCH OF ST. ATANAS (1838) — the outside
    Local frame: x along the church to the east, z to the south, y = 0 its floor; then turned and set on its outline.
    ===================================================================== */
-const CHURCH = { x: 42, z: 69.9, turn: -.0683, floor: 2.1 };   // middle of the outline (OpenStreetMap way 184546532), 3.9° off the baths
+const CHURCH = { x: 42, z: 69.9, turn: -.0683, floor: 4.4 };   // middle of the outline (OpenStreetMap way 184546532), 3.9° off the baths
 function buildChurch(addTo) {
   const m = new THREE.Matrix4().makeRotationY(CHURCH.turn).setPosition(CHURCH.x, CHURCH.floor, CHURCH.z - ZC);
   const add = (mat, g) => addTo(mat, prep(g).applyMatrix4(m));

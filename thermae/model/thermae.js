@@ -740,7 +740,7 @@ export function createThermae({ registry, M, t }) {
   }
   // Views into the open building for parts that lie low between the walls: [plan x, y, plan z] of the eye and the target.
   const VIEW = { pools: [[-34, 62, 82], [0, 0, 36]], latrines: [[-36, 22, 63], [-43.9, -3, 52]], hypocaust: [[-38, 40, 96], [-6, -2, 48]], praefurnium: [[-22, 36, 100], [-3, -3, 60]],
-    ruins: [[-2, 26, 72], [-25, 3, 24]], church: [[8, 17, 101], [42, 5, 69]] };
+    ruins: [[-76, 13, 2], [-34, 5.5, 25]], church: [[8, 17, 101], [42, 5, 69]] };
   function viewOf(id) {
     const v = VIEW[id]; if (!v) return null;
     const [pos, target] = v.map(([x, y, z]) => new V3(x, y, z - ZC));

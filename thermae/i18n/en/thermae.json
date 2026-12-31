@@ -316,7 +316,7 @@
         ],
         [
           "Tallest piece",
-          "the “Roman Tower”"
+          "the “Roman Tower”, ≈ 14.5 m above the grass"
         ],
         [
           "Uncovered area",
@@ -324,7 +324,7 @@
         ]
       ],
       "fact": "The loose carved stones lie in rows and heaps on the site. They are pieces of the building that fell down.",
-      "note": "The heights here are estimated from photographs and shadows, so they can be wrong by one or two metres. Sources give up to 22 m for the highest ruin, but do not say from which level."
+      "note": "We measured the tallest pieces from photographs, counting from the grass inside the site, so they can be wrong by one or two metres. The other walls are estimates. Sources give up to 22 m for the highest ruin, but do not say from which level. The site lies below the street, and the baths had another floor below that."
     },
     "church": {
       "name": "Church of St. Atanas",
@@ -364,11 +364,11 @@
     "chip": "Overview",
     "badge": "Today",
     "heading": "The baths today",
-    "text": "This is the same place about 1,800 years later. The roofs are gone and most walls are low. The town has grown over the southern side: a street, houses and the church of St. Atanas stand there now. The ground around the ruins is higher than the old floor, because earth and rubble built up over the centuries.",
+    "text": "This is the same place about 1,800 years later. The roofs are gone and most walls are low. The town has grown over the southern side: a street, houses and the church of St. Atanas stand there now. The ground around the ruins is higher than the old floor, because earth and rubble built up over the centuries. From the street you look down into the site: by about 1.4 m in the north-west and 3 m in the south.",
     "spec": [
       [
         "Highest ruin",
-        "the “Roman Tower”"
+        "the “Roman Tower”, ≈ 14.5 m"
       ],
       [
         "Church",
@@ -380,7 +380,7 @@
       ]
     ],
     "fact": "A second church, St. George, once stood inside the ruins. It was pulled down in 1948 to make way for the excavation.",
-    "hint": "Press “Baths over it” to see how big the Roman building was. The plan of the streets and houses is from OpenStreetMap (openstreetmap.org/copyright). The heights of the ruins are estimated from photographs, and the houses are simple blocks.",
+    "hint": "Press “Baths over it” to see how big the Roman building was. The plan of the streets and houses is from OpenStreetMap (openstreetmap.org/copyright). The heights of the ruins are measured from photographs or estimated, and the houses are simple blocks.",
     "link": {
       "label": "An afternoon at the baths →",
       "href": "thermae/story/"

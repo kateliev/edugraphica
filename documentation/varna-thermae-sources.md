@@ -200,7 +200,7 @@ anticlockwise from true east–west. The church is not parallel to them (about 4
 | Bell tower | against the south wall at the end of the narthex, two stages, grey pyramid roof | svetimesta.com, photos | sure |
 | Tower date | built in the 1990s (varnaheritage.com); "restored" (svetimesta.com) | | sources differ |
 | Heights | eaves ≈ 7 m, ridge ≈ 10 m, tower top ≈ 14.5 m, narthex eaves ≈ 4 m | our estimate from photos, scaled by the outline | ±1–1.5 m |
-| Floor level against the bath floor | not known; it stands higher than the ruins beside it. Model: 2.1 m | photos, our guess | open |
+| Floor level against the grass in the ruins | ≈ 4.4 m | bell tower in the owner's photos | ±1.5 m |
 
 One source calls it a basilica with a raised middle nave; from outside the photos show a single roof.
 The 38 m belfry on cities.blacksea.gr belongs to the Dormition cathedral, not to this church.
@@ -219,7 +219,31 @@ The switch "AD 200 | Today" shows it; "Baths over it" lays the Roman building ov
 
 - **Outlines** of 87 buildings and 51 streets: © OpenStreetMap contributors, ODbL. The credit is on screen in Today and in the overview card. The houses are plain blocks: their heights are guesses, or from the number of floors where the map gives it.
 - **Church**: numbers in the table above (`CHURCH` in today.js).
-- **Ruins**: the walls follow the plan of 1.0. Their heights are guesses, to correct in one place: `HIGH` (x, z, height, radius of the tall pieces) and `heightAt` (the rest, mostly 0.8–3.7 m) in today.js. They come from photos and from the length of the shadows on the aerial view: "Roman Tower" 14 m (shadow: 12–15 m; sources: "up to 22 m", level not given) at the north-west corner of the west apodyterium, about 8–9.5 m in the hall's south wall beside it, 3–4 m for most others.
-- **Ground**: the dig is at the bath floor (0 m), the town 2.6 m higher in the north and 1.6 m near the terrace: guesses.
-- **Also seen from the air**: a protective roof over the west shops, a red one west of the church, heaps of stones in both apodyteria, rows of blocks along the east side. Places approximate, single stones invented.
+- **Ruins**: the walls follow the plan of 1.0. The tall pieces are measured (next section): `TOWER` and `HIGH` in today.js. The other walls (`heightAt`, mostly 1–3.7 m) and the whole east side are estimates from photos and shadows.
+- **Ground**: the grass inside the ruins is taken as the bath floor (0 m). The town is 1.4 m higher at the north-west corner and about 3 m at the southern street (measured); the east side is a guess.
+- **Also seen from the air**: a glazed roof over the passage west of the shops, a red one west of the church, heaps of stones in both apodyteria, rows of blocks along the east side. Places approximate, single stones invented.
 - **Left out**: the foundations of St. George (place not found), fences, signs, cars.
+
+### Heights measured in the owner's photos (2026-12-31)
+
+Four photos by the owner from the pavement at the north-west corner. The four camera positions and lenses were solved
+together from about 20 points seen in several photos, the bell tower and five building corners from OpenStreetMap, and
+the upright bars of the fence. Check: the cameras fall on the line of the fence; the purple building, not used in the
+solution, falls within about 10 px of its place; the model seen from the same points covers the photos.
+Heights count from the grass inside the ruins; the scale is good to about ±10–15 %.
+
+| What | Height above the grass |
+|---|---|
+| "Roman Tower", top | ≈ 14.5 m (14–15.6); a solid block, about 5 × 10 m at the foot |
+| Its modern concrete support | from 2.9 to 7.3 m |
+| Arch beside it, underside of the crown | 3.3 m |
+| Mass at the north end of the apodyterium's east wall | ≈ 10.5 m |
+| Wall x = −30, south and north piece | ≈ 5 m and 5.6 m |
+| Stub at the south-west corner of the apodyterium | ≈ 6.5 m |
+| Glazed roof, edge | ≈ 2.2 m |
+| Pavement at the north-west corner | ≈ 1.4 m (eyes at 3 m) |
+| Southern street, foot of the fence | ≈ 3 m |
+| Church bell tower, top | ≈ 20.7 m ±1.4 |
+
+"Up to 22 m" (sources) cannot be counted from the grass. From the bottom of the passage under the glazed roof the tower
+would be higher, but that depth is not measured.
