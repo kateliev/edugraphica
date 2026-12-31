@@ -7,7 +7,7 @@
 //   label   shown when "Labels" is on
 // A room part is its floor and its vault (the Floors control takes the vaults off, then cuts lower).
 
-export const GROUPS = ['town', 'rooms', 'baths', 'service', 'structure'];
+export const GROUPS = ['town', 'rooms', 'baths', 'service', 'structure', 'today'];
 
 export const PARTS = [
   { id: 'portico', group: 'town', label: true },
@@ -24,4 +24,7 @@ export const PARTS = [
   { id: 'hypocaust', group: 'service', label: true },
   { id: 'latrines', group: 'service', label: true },
   { id: 'walls', group: 'structure' },
+  // the site today (model/today.js): choosing one switches the model to Today
+  { id: 'ruins', group: 'today', label: true },
+  { id: 'church', group: 'today', label: true },
 ];

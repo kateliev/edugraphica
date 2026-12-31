@@ -7,10 +7,12 @@
 // groups, parts, controls). createModel({ registry, M, t }) must return:
 //   { root, waterline:{x0,x1,hb[]}, floorY, home:{pos,target,tallDrop?}, update(time, dt),
 //     onExplode?(), anchor?(id, v3), redraw?(), controls?[], stage?{}, motion?{}, shadowSize?,
-//     labelHidden?(id, state), onSelect?(id), viewOf?(id) → { pos, target }, onMode?(mode), bindUI?(ui), attach?(stage), explode? }
+//     labelHidden?(id, state), onSelect?(id), viewOf?(id) → { pos, target }, onMode?(mode), bindUI?(ui), attach?(stage), explode?,
+//     overviewKey?() → key in M of the overview card to show (default 'overview'; ui.refreshOverview() repaints it) }
 //   explode:   false hides the Explode button (the model takes itself apart its own way).
 //   controls:  toolbar controls the model adds (ui.js → buildControls):
 //              { id, type:'range', min, max, step, value, label, format(v) → string, set(v) }
+//              { id, type:'choice', label, options:[[value, label key]…], value, set(value) }  (one of a few, not called at the start)
 //              { id, type:'toggle', label, value, set(on) }      { id, type:'button', label, run(), enabled?() }
 //              label = key in the model strings M.
 //   stage:     options for createStage (scale, view, shadowMap …) — see stage.js.

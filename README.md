@@ -16,7 +16,7 @@ turn, take apart and explore part by part, plus the story around it. For young p
   *Hamidiye* on 21 November 1912.
 - **[Roman Thermae](thermae/)** — the great Roman baths of Odessos (Varna, about AD 200), the largest ancient
   building found in Bulgaria. A 3D model shown as an ink-and-wash drawing, because everything above the ruins
-  is a reconstruction: 14 parts, four floors from the vaults down to the furnaces, and a section. A story page
+  is a reconstruction: 16 parts, a switch between AD 200 and today (the ruins and the church of St. Atanas), four floors from the vaults down to the furnaces, and a section. A story page
   follows an afternoon at the baths.
 
 ## How it is built

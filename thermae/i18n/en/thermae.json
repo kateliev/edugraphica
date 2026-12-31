@@ -52,7 +52,8 @@
     "rooms": "Entrances and halls",
     "baths": "Baths",
     "service": "Service",
-    "structure": "Structure"
+    "structure": "Structure",
+    "today": "The site today"
   },
   "controls": {
     "floors": "Floors",
@@ -60,7 +61,12 @@
     "sectionTitle": "Take away the half in front of you",
     "people": "People",
     "peopleTitle": "Show people for scale (1.70 m tall)",
-    "underground": "Underground"
+    "underground": "Underground",
+    "era": "Time",
+    "then": "AD 200",
+    "now": "Today",
+    "outline": "Baths over it",
+    "outlineTitle": "Show the Roman building as a see-through shape over the ruins"
   },
   "looks": {
     "drawn": "Drawing",
@@ -299,6 +305,50 @@
       ],
       "fact": "The highest piece of wall still standing is called the “Roman Tower”. It was never a tower. The first researchers even took these ruins for a fortress, until excavations in 1959–1971 uncovered the baths.",
       "note": "The exact height of the bands in the model is a guess."
+    },
+    "ruins": {
+      "name": "Ruins",
+      "text": "These are the walls you can visit today. The plan is still easy to read: the long basilica hall in the north, the two changing rooms at the sides and the cold and warm rooms between them. The tallest piece is a corner of the western changing room, called the “Roman Tower”. Modern roofs protect some of the weakest parts.",
+      "spec": [
+        [
+          "Main excavation",
+          "1959–1971, led by M. Mirchev"
+        ],
+        [
+          "Tallest piece",
+          "the “Roman Tower”"
+        ],
+        [
+          "Uncovered area",
+          "over 7,000 m²"
+        ]
+      ],
+      "fact": "The loose carved stones lie in rows and heaps on the site. They are pieces of the building that fell down.",
+      "note": "The heights here are estimated from photographs and shadows, so they can be wrong by one or two metres. Sources give up to 22 m for the highest ruin, but do not say from which level."
+    },
+    "church": {
+      "name": "Church of St. Atanas",
+      "text": "This church was built in 1838, after an older one on the same place burned down in 1836. It stands at the south-eastern corner of the baths, over a rounded end of one of the hot rooms and the Roman terrace. A porch with glass arches goes around its western end. Compare the sizes: the hot room of the baths was about twice as high as the roof of the church.",
+      "spec": [
+        [
+          "Built",
+          "1838"
+        ],
+        [
+          "Size with the porch",
+          "≈ 32 × 17 m"
+        ],
+        [
+          "Height of the roof",
+          "≈ 10 m"
+        ],
+        [
+          "Bell tower",
+          "≈ 14.5 m"
+        ]
+      ],
+      "fact": "The Greek words over the door tell the story: the old church burned on 15 February 1836, and the new one is dated 29 August 1838.",
+      "note": "Only the outside is modelled. The outline is from OpenStreetMap; the heights are estimated from photographs."
     }
   },
   "levels": {
@@ -306,5 +356,34 @@
     "vaults": "Without the vaults",
     "plan": "Floor plan",
     "service": "Service floor"
+  },
+  "today": {
+    "credit": "© OpenStreetMap contributors"
+  },
+  "overviewToday": {
+    "chip": "Overview",
+    "badge": "Today",
+    "heading": "The baths today",
+    "text": "This is the same place about 1,800 years later. The roofs are gone and most walls are low. The town has grown over the southern side: a street, houses and the church of St. Atanas stand there now. The ground around the ruins is higher than the old floor, because earth and rubble built up over the centuries.",
+    "spec": [
+      [
+        "Highest ruin",
+        "the “Roman Tower”"
+      ],
+      [
+        "Church",
+        "built in 1838"
+      ],
+      [
+        "Main excavation",
+        "1959–1971"
+      ]
+    ],
+    "fact": "A second church, St. George, once stood inside the ruins. It was pulled down in 1948 to make way for the excavation.",
+    "hint": "Press “Baths over it” to see how big the Roman building was. The plan of the streets and houses is from OpenStreetMap (openstreetmap.org/copyright). The heights of the ruins are estimated from photographs, and the houses are simple blocks.",
+    "link": {
+      "label": "An afternoon at the baths →",
+      "href": "thermae/story/"
+    }
   }
 }

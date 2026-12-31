@@ -19,6 +19,7 @@ import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/Buff
 import { V3, UP, rnd, gridGeo } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise, addSurfacePattern, addCutCap } from '../../assets/js/explorer/surface.js';
 import { DRAWING } from '../../assets/js/explorer/drawn.js';
+import { createToday, createTodaySite } from './today.js';
 
 const ZC = 34;   // plan z of the world origin
 // Heights (bath floor = 0). South ground and the terrace from Vacheva 1985, plate I.2; spring = where a vault starts.
@@ -44,14 +45,14 @@ float egLine(float v, float step, float w) { float d = abs(fract(v / step + .5) 
 // Walls: opus mixtum, bands of stone with bands of brick between them (the heights of the bands are a guess), outside
 // only: inside the rooms the walls were faced with marble (BTS, museum). Inside = a point just off the face lies in a
 // room: boxes of |x| from…to, z from…to (plan), up to y. The caldarium's and the corner rooms' apses count as inside too.
-const MIXTUM = `${LINES}
+const masonry = (inside, wear = '') => `${LINES}
 bool egIn(vec3 q, float x0, float x1, float z0, float z1, float y) { return q.x > x0 && q.x < x1 && q.z > z0 && q.z < z1 && q.y < y; }
 void egPattern(inout vec3 col, vec3 p, vec3 n) {
   if (abs(n.y) > .5) return;
   vec3 q = p + n * .4; q.x = abs(q.x); q.z += ${ZC.toFixed(1)};
-  if (egIn(q, 0., 30., 6.4, 19.8, 15.5) || egIn(q, 30., 39.5, .8, 19.8, 11.8) || egIn(q, 16.4, 37.7, 21.2, 43.4, 20.) || egIn(q, 0., 16.6, 21.2, 31.6, 21.)
+  ${inside ? `if (egIn(q, 0., 30., 6.4, 19.8, 15.5) || egIn(q, 30., 39.5, .8, 19.8, 11.8) || egIn(q, 16.4, 37.7, 21.2, 43.4, 20.) || egIn(q, 0., 16.6, 21.2, 31.6, 21.)
     || egIn(q, 0., 16.6, 33., 43.4, 17.) || egIn(q, 0., 10.7, 44.8, 60.3, 16.5) || egIn(q, 11.8, 40.2, 44.8, 60.3, 9.)
-    || length(q.xz - vec2(0., 60.)) < 6.6 || length(q.xz - vec2(35.25, 60.)) < 4.9) return;
+    || length(q.xz - vec2(0., 60.)) < 6.6 || length(q.xz - vec2(35.25, 60.)) < 4.9) return;` : ''}
   float v = p.y + .35, u = abs(n.x) > abs(n.z) ? p.z : p.x, f = mod(v, 1.8);
   float a = fwidth(v), brick = smoothstep(1.2 - a, 1.2 + a, f) * (1.0 - smoothstep(1.8 - a, 1.8, f)) * (1.0 - smoothstep(.5, 1.4, a / .6));
   float row = floor(v / .3);
@@ -59,7 +60,11 @@ void egPattern(inout vec3 col, vec3 p, vec3 n) {
   joint = max(joint, egLine(v, .1, .02) * brick);                                                                                            // thin bricks
   col = mix(col, vec3(.62, .30, .19), brick * .5);
   col *= 1.0 - .28 * joint;
+  ${wear}
 }`;
+const MIXTUM = masonry(true);
+// The ruins of today: the marble and the plaster are gone, so the masonry shows on every side, stained in patches.
+const RUIN = masonry(false, 'float st = egNoiseD(vec3(p.x * .5, p.y * .22, p.z * .5)).x; col = mix(col, vec3(.52, .21, .12), brick * .4); col *= .8 + .36 * st;');
 // The base of the south terrace: dressed blocks in courses of 0.5 m and 1 m (opus quadratum, Vacheva 1985).
 const ASHLAR = `${LINES}
 void egPattern(inout vec3 col, vec3 p, vec3 n) {
@@ -115,6 +120,14 @@ export function createThermae({ registry, M, t }) {
   MAT.water.userData.keepColor = true;   // stays blue when the parts round it turn pale or get the highlight
   const CUT = '#b39478';
   addCutCap(MAT.vaultOut, CUT); addCutCap(MAT.vaultIn, CUT);
+  // The site today (today.js): not cut by the section or the floors.
+  const now = (color, o = {}, noisy = true) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .92, ...o }); return noisy ? addSurfaceNoise(m, { mottle: .5, color: .05, rough: .05, wave: 0, peel: 0 }) : m; };
+  const NOW = {
+    ruin: now('#cdb18f'), stone: now('#d9d2c1'), plaster: now('#f1e4c0'), facing: now('#d8bd86'), trim: now('#e6d9b8'), tile: now('#b9553a'), metal: now('#9b9d99', { roughness: .6 }),
+    white: now('#f5f1e6'), dark: now('#2f3133', {}, false), steel: now('#5d5f60', {}, false), glass: now('#59707b', { roughness: .25 }, false), cover: now('#c4ccca', { roughness: .5 }, false), redCover: now('#8f3b30', {}, false),
+    skin: now('#c4946f', {}, false), trousers: now('#3f4a5c', {}, false), shirtA: now('#c9543c', {}, false), shirtB: now('#3f78a0', {}, false), shirtC: now('#ece7da', {}, false),
+  };
+  addSurfacePattern(NOW.ruin, { key: 'ruin', glsl: RUIN }); addSurfacePattern(NOW.tile, { key: 'tiles', glsl: TILES });
 
   /* =====================================================================
      BUCKETS: every piece goes into (part, material, role); one merged mesh each.
@@ -587,7 +600,7 @@ export function createThermae({ registry, M, t }) {
   /* =====================================================================
      MESHES, PARTS
      ===================================================================== */
-  const groups = new Map(), lifted = [];
+  const groups = new Map(), lifted = [], roman = [];   // roman: everything of AD 200 that is not lifted by the Floors
   for (const [k, geos] of buckets) {
     const [part, mat, role] = k.split('|');
     const gk = `${part}|${role}`;
@@ -597,7 +610,7 @@ export function createThermae({ registry, M, t }) {
   for (const [gk, g] of groups) {
     const [part, role] = gk.split('|'), up = role !== 'base';
     registry.add(root, part, g, { shadow: true });
-    if (up) lifted.push(g);
+    (up ? lifted : roman).push(g);
   }
 
   /* =====================================================================
@@ -635,10 +648,39 @@ export function createThermae({ registry, M, t }) {
   });
   function updateCaps() {
     caps.forEach(({ g, sets, face, plane }, i) => {
-      const on = plane.constant < 1e4;
+      const on = plane.constant < 1e4 && era === 'then';
       g.visible = on; sets.roof.visible = lifted[0]?.visible ?? true;
       if (i) face.position.y = plane.constant; else face.position.x = -plane.normal.x * plane.constant;
     });
+  }
+
+  /* =====================================================================
+     THEN AND NOW: the baths of AD 200 or the site today (today.js), on the same plan
+     ===================================================================== */
+  let era = 'then', outlineOn = false, outline = null;
+  const today = createToday({ registry, root, materials: NOW }), scenery = {};
+  // The baths as a see-through shape over the ruins: first their depth, then one see-through layer of colour, so walls
+  // behind walls do not add up, and the drawn look inks their edges. Built when it is first asked for.
+  function buildOutline() {
+    const geos = [];
+    for (const [k, list] of buckets) { const [, mat] = k.split('|'); if (['wall', 'vaultOut', 'tile', 'stone'].includes(mat)) geos.push(...list); }
+    const geo = mergeBufferGeometries(geos), g = new THREE.Group(), offset = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
+    const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide, ...offset }));
+    const skin = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b5562f', roughness: 1, transparent: true, opacity: .36, depthWrite: false, side: THREE.DoubleSide }));
+    depth.renderOrder = 10; skin.renderOrder = 11; g.add(depth, skin); root.add(g); return g;
+  }
+  function showEra() {
+    const then = era === 'then';
+    for (const g of roman) g.visible = then;
+    for (const g of lifted) g.visible = then && level === 0;
+    for (const k of ['ruins', 'church']) today[k].visible = !then;
+    today.visitors.visible = !then && peopleOn; people.visible = then && peopleOn && level < 3;
+    if (scenery.then) { scenery.then.visible = then; scenery.now.visible = !then; }
+    if (!then && outlineOn) outline ||= buildOutline();
+    if (outline) outline.visible = !then && outlineOn;
+    updateCaps();
+    const credit = document.querySelector('.scene-credit'); if (credit) credit.textContent = then ? 'edugraphica.org' : `edugraphica.org · ${t(M, 'today.credit')}`;
+    if (ui) { for (const k of ['floors', 'section']) ui.controls[k].el.hidden = !then; ui.controls.outline.el.hidden = then; ui.refreshOverview(); }
   }
 
   /* =====================================================================
@@ -681,15 +723,24 @@ export function createThermae({ registry, M, t }) {
   // Parts that the whole building hides open the floor where they can be seen; the visitor's own floor comes
   // back with the next part that does not need it. Moving the Floors control by hand takes over.
   const SEEN_AT = { pools: 2, latrines: 2, praefurnium: 3, hypocaust: 3 };
-  let own = null, auto = false;   // own: { level, mode } before a part opened its floor
-  function showFloor(v, m) { auto = true; if (m !== mode) ui.setMode(m); ui.controls.floors.set(v); auto = false; }
+  const TODAY = new Set(['ruins', 'church']);   // parts of the site today; choosing one goes there, choosing a Roman part goes back
+  let own = null, auto = false;   // own: { level, mode, era } before a part changed them
+  function show(s) {
+    auto = true;
+    if (s.era !== era) ui.controls.era.set(s.era);
+    if (era === 'then') { if (s.mode !== mode) ui.setMode(s.mode); if (s.level !== level) ui.controls.floors.set(s.level); }
+    auto = false;
+  }
   function onSelect(id) {
-    const need = SEEN_AT[id];
-    if (need === undefined) { if (own) { const o = own; own = null; showFloor(o.level, o.mode); } }
-    else if (level < need || (level === 3 && need === 2)) { own ||= { level, mode }; showFloor(need, need === 3 ? 'studio' : own.mode); }
+    const base = own || { level, mode, era }, s = { ...base }, need = SEEN_AT[id];
+    if (id) s.era = TODAY.has(id) ? 'now' : 'then';
+    if (need !== undefined && (level !== need || base.level !== need)) { if (base.level < need || (base.level === 3 && need === 2)) { s.level = need; if (need === 3) s.mode = 'studio'; } }
+    own = s.era !== base.era || s.level !== base.level || s.mode !== base.mode ? base : null;
+    show(s);
   }
   // Views into the open building for parts that lie low between the walls: [plan x, y, plan z] of the eye and the target.
-  const VIEW = { pools: [[-34, 62, 82], [0, 0, 36]], latrines: [[-36, 22, 63], [-43.9, -3, 52]], hypocaust: [[-38, 40, 96], [-6, -2, 48]], praefurnium: [[-22, 36, 100], [-3, -3, 60]] };
+  const VIEW = { pools: [[-34, 62, 82], [0, 0, 36]], latrines: [[-36, 22, 63], [-43.9, -3, 52]], hypocaust: [[-38, 40, 96], [-6, -2, 48]], praefurnium: [[-22, 36, 100], [-3, -3, 60]],
+    ruins: [[-2, 26, 72], [-25, 3, 24]], church: [[8, 17, 101], [42, 5, 69]] };
   function viewOf(id) {
     const v = VIEW[id]; if (!v) return null;
     const [pos, target] = v.map(([x, y, z]) => new V3(x, y, z - ZC));
@@ -699,19 +750,25 @@ export function createThermae({ registry, M, t }) {
   function setLevel(v) {
     level = v;
     if (!auto) own = null;
-    for (const g of lifted) g.visible = v === 0;
+    for (const g of lifted) g.visible = v === 0 && era === 'then';
     cutPlanes[1].constant = v === 2 ? 1.4 : v === 3 ? -.7 : 1e5;
     updateCaps();
-    people.visible = peopleOn && v < 3;
+    people.visible = peopleOn && v < 3 && era === 'then';
     if (v === 3 && mode !== 'studio') ui?.setMode('studio');
   }
   const controls = [
+    { id: 'era', type: 'choice', label: 'controls.era', options: [['then', 'controls.then'], ['now', 'controls.now']], value: 'then', set: v => {
+      era = v; if (!auto) own = null;
+      if (v === 'now' && mode === 'studio') { const a = auto; auto = true; ui.setMode('water'); auto = a; }
+      showEra();
+    } },
     { id: 'floors', type: 'range', min: 0, max: 3, step: 1, value: 0, label: 'controls.floors', format: v => t(M, `levels.${LEVELS[v]}`), set: setLevel },
     { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
       if (on && camera) cutPlanes[0].normal.x = camera.position.x < 0 ? 1 : -1;   // take away the half in front of the visitor
       cutPlanes[0].constant = on ? 0 : 1e5; updateCaps();
     } },
-    { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: true, set: on => { peopleOn = on; people.visible = on && level < 3; } },
+    { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: true, set: on => { peopleOn = on; showEra(); } },
+    { id: 'outline', type: 'toggle', label: 'controls.outline', title: 'controls.outlineTitle', value: false, set: on => { outlineOn = on; showEra(); } },
   ];
 
   // label spots: [plan x, plan z, height with the roofs on, height with them off]
@@ -719,17 +776,21 @@ export function createThermae({ registry, M, t }) {
     portico: [-26, -4.1, 6.4, 6.4], shops: [-43.4, 30, 7.2, 2.6], vestibules: [-35.25, 12, 13, 2.5], basilica: [-15, 13.15, 17.6, 2.5],
     apodyteria: [-29.6, 32.3, 23, 2.5], frigidarium: [0, 26.4, 22.6, 2.5], tepidarium: [-6, 38.2, 18.5, 2.5], caldarium: [0, 52, 18.6, 2.5],
     heatedRooms: [-24.75, 52.5, 10.2, 2.5], pools: [0, 63, 1, 1], praefurnium: [-21, 66.5, .4, -2], latrines: [-44.2, 52, ground(52) + 5.6, ground(52) + 2],
-    hypocaust: [-24.75, 47, .5, -1.2],
+    hypocaust: [-24.75, 47, .5, -1.2], ruins: [-38.6, 21, 15, 15], church: [42, 69.9, 13, 13],
   };
   // no label for what this floor does not show
-  const labelHidden = id => level < 3 ? id === 'hypocaust' || (id === 'pools' && level === 0) : id === 'pools' || id === 'portico';
+  const labelHidden = id => TODAY.has(id) !== (era === 'now') || era === 'now' ? !(TODAY.has(id) && era === 'now') : level < 3 ? id === 'hypocaust' || (id === 'pools' && level === 0) : id === 'pools' || id === 'portico';
   function anchor(id, out) {
     const p = SPOT[id]; if (!p) return false;
     out.set(p[0], level === 0 ? p[2] : p[3], p[1] - ZC).applyMatrix4(root.matrixWorld); return true;
   }
 
   // the site (ground, streets, trees) fading into the sky: added to the stage scenery (hidden in the Studio)
-  function attach(stage) { camera = stage.camera; stage.scenery.add(createSite(stage)); }
+  function attach(stage) {
+    camera = stage.camera;
+    const mat = fadingMaterials(stage);
+    stage.scenery.add(scenery.then = createSite(mat), scenery.now = createTodaySite(mat)); showEra();
+  }
 
   return {
     root, waterline: { x0: 0, x1: 0, hb: [0, 0] }, floorY: H.found,
@@ -751,10 +812,12 @@ export function createThermae({ registry, M, t }) {
     controls, update() {}, anchor, labelHidden, attach, onSelect, viewOf,
     onMode: m => {   // 'studio' is shown as Underground: going there opens the service floor, leaving it closes it
       mode = m; outdoors.visible = m !== 'studio';
+      if (m === 'studio' && era === 'now') ui?.controls.era.set('then');   // underground is a view of the Roman building
       if (m === 'studio' && level === 0) ui?.controls.floors.set(3);
       if (m !== 'studio' && level === 3) ui?.controls.floors.set(0);
     },
-    bindUI: api => { ui = api; },
+    overviewKey: () => era === 'then' ? 'overview' : 'overviewToday',
+    bindUI: api => { ui = api; showEra(); },
   };
 }
 
@@ -792,11 +855,15 @@ function fading(mat, fade) {
   return mat;
 }
 
-function createSite(stage) {
-  const g = new THREE.Group();
+// Materials of the surroundings (then and today): they all fade in the same way.
+function fadingMaterials(stage) {
   const fade = { egFadeC: { value: new THREE.Color(PAPER).convertLinearToSRGB() }, egFadeS: { value: new THREE.Color() }, egFadeR: { value: new THREE.Vector4(58, 130, 20, 1 / 38) } };
   stage.onPalette(p => fade.egFadeS.value.set(p.horizon).convertLinearToSRGB());   // screen colours (stage option paper)
-  const mat = (color, o) => fading(new THREE.MeshStandardMaterial({ color, roughness: 1, ...o }), fade);
+  return (color, o) => fading(new THREE.MeshStandardMaterial({ color, roughness: 1, ...o }), fade);
+}
+
+function createSite(mat) {
+  const g = new THREE.Group();
 
   // terrain: grid lines on the building's outline; under the building it lies below the hypocaust
   // (so a section shows the service floor, not ground)

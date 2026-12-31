@@ -59,7 +59,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   const specHtml = (rows, cls = '') => rows?.length ? `<dl class="spec ${cls}">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '';
   const factHtml = f => f ? `<div class="callout"><div class="eyebrow-label">${esc(t(S, 'ui.didYouKnow'))}</div><p>${esc(f)}</p></div>` : '';
   function overviewCard() {
-    const o = M.overview || {};
+    const o = M[model.overviewKey?.() || 'overview'] || {};   // a model with more than one state can have a card for each
     card.innerHTML = `
       <div class="eyebrow"><span class="chip">${esc(o.chip)}</span><span class="count">${esc(o.badge)}</span></div>
       <h2>${esc(o.heading)}</h2>
@@ -163,6 +163,12 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
       b.onclick = () => set(!on);
       ctl[c.id] = { el: b, set, value: () => on };
       toolbarEl.insertBefore(b, slot); if (on) c.set(on);
+    } else if (c.type === 'choice') {   // one of a few: a row of joined buttons
+      const box = Object.assign(document.createElement('div'), { className: 'seg', id: `ctl-${c.id}` }); box.setAttribute('role', 'group'); box.setAttribute('aria-label', label);
+      let val = c.value; const bs = c.options.map(([v, key]) => { const b = document.createElement('button'); b.textContent = t(M, key); b.dataset.value = v; press(b, v === val); b.onclick = () => set(v); box.appendChild(b); return b; });
+      const set = v => { val = v; bs.forEach(b => press(b, b.dataset.value === v)); c.set(v); };
+      ctl[c.id] = { el: box, set, value: () => val };
+      toolbarEl.insertBefore(box, slot);
     } else if (c.type === 'button') {
       const b = Object.assign(document.createElement('button'), { className: 'btn primary', id: `ctl-${c.id}`, textContent: label });
       if (c.title) b.title = t(M, c.title);
@@ -273,7 +279,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
 
   resize();
   overviewCard();
-  const api = { select, focusOn, resetView, setMode, updateLabels, processHover, tweenStep, controls: ctl, refreshControls };
+  const api = { select, focusOn, resetView, setMode, updateLabels, processHover, tweenStep, controls: ctl, refreshControls, refreshOverview: () => { if (!state.selected) overviewCard(); } };
   model.bindUI?.(api);
   return api;
 }

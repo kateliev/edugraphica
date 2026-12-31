@@ -176,3 +176,50 @@ passages near its ends stay.
 
 "Fourth-largest in Europe" is repeated by the BTS and Wikipedia without a primary source; the site says "often called".
 The museum's page also counts brothels among the outer rooms; the site leaves this out (no evidence is given).
+
+## The site today ("Then vs Now": research and model, 2026-12-31)
+
+Plan: [varna-thermae-today-plan.svg](varna-thermae-today-plan.svg). Present-day outlines © OpenStreetMap contributors
+(ODbL 1.0, read 2026-12-31): anything we publish from them needs that credit. Google Maps was used only to look, not to trace.
+
+**Fit of the map on our plan**: five wall corners, scale 0.995, differences 0.2–1.1 m. The baths are turned 9.4°
+anticlockwise from true east–west. The church is not parallel to them (about 4° apart).
+
+### Church of St. Atanas (outside only)
+
+| Item | Value | From | How sure |
+|---|---|---|---|
+| Date | 1838, on the site of a church burned on 15 Feb 1836 | inscription over the door (varnaheritage.com, svetimesta.com) | sure |
+| Place on our plan | corners (26.4, 60.6), (58.6, 62.8), (57.3, 79.0), (25.3, 77.4): over the south-east apse and the end of the terrace, mostly outside the baths | OSM way 184546532 | ±1–2 m |
+| Outline with the narthex | ≈ 32 × 17 m | OSM | ±1 m |
+| Body | 13 × 25 m | varnapoint.wordpress.com (a blog; not said if inside or outside) | fits the outline |
+| Form | three aisles under one hipped tile roof; three apses in the east | svetimesta.com, photos | sure |
+| East wall | dressed yellow stone, three low apses with blind arches and lead-grey roofs, three windows above | photo from the north-east | sure |
+| Other walls | cream plaster; small square windows above, arched ones below | photos | sure |
+| Narthex | glazed arcade, nine bays in the west, turning along the west part of the north and south walls; grey metal roof | svetimesta.com, photos (visit.varna.bg calls it "open") | sure |
+| Bell tower | against the south wall at the end of the narthex, two stages, grey pyramid roof | svetimesta.com, photos | sure |
+| Tower date | built in the 1990s (varnaheritage.com); "restored" (svetimesta.com) | | sources differ |
+| Heights | eaves ≈ 7 m, ridge ≈ 10 m, tower top ≈ 14.5 m, narthex eaves ≈ 4 m | our estimate from photos, scaled by the outline | ±1–1.5 m |
+| Floor level against the bath floor | not known; it stands higher than the ruins beside it. Model: 2.1 m | photos, our guess | open |
+
+One source calls it a basilica with a raised middle nave; from outside the photos show a single roof.
+The 38 m belfry on cities.blacksea.gr belongs to the Dormition cathedral, not to this church.
+
+### Ruins and surroundings
+
+- Highest: the "Roman Tower". "Up to 22 m" (sources) does not say from which level; in photos it looks lower than that above the grass. See the model numbers below.
+- The hall and the west rooms keep walls of several metres; most others are low (Commons photos 2005–2017). No figure per wall found.
+- Houses and a street stand over the south-west rooms' apses and the terrace; the caldarium's south end is under or beside them.
+- Medieval church of St. George: pulled down in 1948 to free the excavation; its foundations lie inside the baths (svetimesta.com, cities.blacksea.gr). Exact place not found.
+- Photos seen: svetimesta.com gallery (church, all rights theirs: look only); Wikimedia Commons, e.g. *St-Athanasius-Church-in-Varna.jpg*, *Odesos-thermae-in-Varna.jpg*, *Roman Thermae (23846003046).jpg* (CC BY-SA).
+
+### The model of today (`thermae/model/today.js`, `today-map.js`)
+
+The switch "AD 200 | Today" shows it; "Baths over it" lays the Roman building over it, see-through, on the same plan.
+
+- **Outlines** of 87 buildings and 51 streets: © OpenStreetMap contributors, ODbL. The credit is on screen in Today and in the overview card. The houses are plain blocks: their heights are guesses, or from the number of floors where the map gives it.
+- **Church**: numbers in the table above (`CHURCH` in today.js).
+- **Ruins**: the walls follow the plan of 1.0. Their heights are guesses, to correct in one place: `HIGH` (x, z, height, radius of the tall pieces) and `heightAt` (the rest, mostly 0.8–3.7 m) in today.js. They come from photos and from the length of the shadows on the aerial view: "Roman Tower" 14 m (shadow: 12–15 m; sources: "up to 22 m", level not given) at the north-west corner of the west apodyterium, about 8–9.5 m in the hall's south wall beside it, 3–4 m for most others.
+- **Ground**: the dig is at the bath floor (0 m), the town 2.6 m higher in the north and 1.6 m near the terrace: guesses.
+- **Also seen from the air**: a protective roof over the west shops, a red one west of the church, heaps of stones in both apodyteria, rows of blocks along the east side. Places approximate, single stones invented.
+- **Left out**: the foundations of St. George (place not found), fences, signs, cars.
