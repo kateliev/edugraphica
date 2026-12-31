@@ -224,8 +224,10 @@ export function createThermae({ registry, M, t }) {
     put(part, mat, 'base', quadsGeo(quad => {
       const P = (r, a, y) => new V3(cx + r * Math.cos(a), y, cz + r * Math.sin(a) - ZC);
       const rad = a => new V3(Math.cos(a), 0, Math.sin(a)), tan = a => new V3(-Math.sin(a), 0, Math.cos(a));
-      for (let i = 0; i < seg; i++) {
-        const s0 = a0 + (a1 - a0) * i / seg, s1 = a0 + (a1 - a0) * (i + 1) / seg, am = (s0 + s1) / 2;
+      const edges = wins.flatMap(o => [o.a - o.w / 2 / r0, o.a + o.w / 2 / r0]);   // the wall is divided exactly at the window edges
+      const div = [...Array(seg + 1)].map((_, i) => a0 + (a1 - a0) * i / seg).filter(a => !edges.some(e => Math.abs(e - a) < .012)).concat(edges).sort((a, b) => a - b);
+      for (let i = 0; i < div.length - 1; i++) {
+        const s0 = div[i], s1 = div[i + 1], am = (s0 + s1) / 2;
         const w = wins.find(o => Math.abs(am - o.a) * r0 < o.w / 2);
         for (const [ya, yb] of w ? [[y0, w.y0], [w.y1, y1]] : [[y0, y1]]) {
           quad([P(r0, s0, ya), P(r0, s1, ya), P(r0, s1, yb), P(r0, s0, yb)], [rad(s0).negate(), rad(s1).negate(), rad(s1).negate(), rad(s0).negate()]);
@@ -237,6 +239,22 @@ export function createThermae({ registry, M, t }) {
         }
       }
     }));
+  }
+  // Wall of a south apse (exedra) as in Vacheva 1985 (pp. 51-53, plate I.2): three flat-topped windows with squared
+  // stone between them, each flanked by two piers with a half-column on the inside and on the outside (бифори, six
+  // in each apse), on a moulded sill and under a plain entablature. Widths are a guess: no whole window was found.
+  // w = the opening in the wall on the inside face; the piers stand on its edges and take .2 m of it on each side.
+  function exedra(cx, cz, r0, r1, y1, w) {
+    const Y0 = .7, Y1 = 3.9, OUT = .28, wins = [1, 3, 5].map(k => ({ a: Math.PI * k / 6, w, y0: Y0 - .02, y1: Y1 + .02 }));
+    ringWall('walls', 'stone', cx, cz, r0, r1, H.found, y1, wins);
+    ringWall('walls', 'stone', cx, cz, r0 - OUT, r1 + OUT, Y0 - .22, Y0);
+    ringWall('walls', 'stone', cx, cz, r0 - OUT, r1 + OUT, Y1, Y1 + .3);
+    for (const o of wins) for (const e of [-1, 1]) {
+      const a = o.a + e * w / 2 / r0, c = Math.cos(a), d = Math.sin(a);
+      const pier = (h, y0, yb) => slab('walls', 'stone', 'base',   // plan: a bar through the wall with round ends, h = half its width
+        [...arc(r1, 0, h, -Math.PI / 2, Math.PI / 2, 12), ...arc(r0, 0, h, Math.PI / 2, Math.PI * 1.5, 12)].map(([u, v]) => [cx + u * c - v * d, cz + u * d + v * c]), y0, yb);
+      pier(.25, Y0, Y0 + .18); pier(.2, Y0 + .18, Y1 - .34); pier(.25, Y1 - .34, Y1);   // base, shaft, capital
+    }
   }
   // Six-sided solid from 8 corners (bottom 4, then top 4, same order): sloped roofs, steps.
   function hexa(part, mat, role, c) {
@@ -361,7 +379,7 @@ export function createThermae({ registry, M, t }) {
   slab('caldarium', 'floor', 'base', [...arc(0, 60, 6.5, 0, Math.PI), ...arc(0, 60, 5.5, Math.PI, 0)], -.3, 0);
   pool(arc(0, 60, 5.5, 0, Math.PI), { cx: 0, cz: 60, r: 5.5 });
   W(-8.7, 60.6, 8.7, 60.6, 1.2, H.cal, [{ at: 0, w: 13, h: 4.6, arch: true, ry: 4.7 }]);
-  ringWall('walls', 'wall', 0, 60, 6.5, 7.8, H.found, 4.6, [...Array(6)].map((_, i) => ({ a: Math.PI * (i + .5) / 6, w: 1.6, y0: .7, y1: 3.9 })));
+  exedra(0, 60, 6.5, 7.8, 4.6, 3.2);
   semidome('caldarium', 0, 60, 6.5, 4.7, 4.6, .7);
   barrel('caldarium', 'z', 0, 7.5, 44.1, 60.6, H.cal, .9);
   gable(-8.7, 44.1, 8.7, 44.1, 1.8, H.cal, 8.4);
@@ -446,7 +464,9 @@ export function createThermae({ registry, M, t }) {
     W(X(-41), 43.2, X(-41), 60.6, 2, H.sr);                                                  // west outer wall
     W(X(-29.75), 44.1, X(-29.75), 60.6, 1.5, H.sr, [{ at: 52, w: 1.6, h: 2.4 }]);
     W(X(-19.75), 44.1, X(-19.75), 60.6, 1.5, H.sr, [{ at: 52, w: 1.6, h: 2.4 }]);
-    W(X(-30.5), 60.6, X(-8.7), 60.6, 1.2, H.sr);                                             // south wall (the apse of I′ is open)
+    // south wall (the apse of I′ is open). Rooms II′ and III′: a group of three arched windows each, from plate I.2;
+    // Vacheva drew them by analogy with other baths (nothing is known of their number and size)
+    W(X(-30.5), 60.6, X(-8.7), 60.6, 1.2, H.sr, [-24.75, -15.5].flatMap(x => [-2.1, 0, 2.1].map(d => at(x + d, { w: 1.75, y: .5, h: 2, arch: true }))));
     // caldarium side walls: a wide opening into a niche with a rectangular pool
     W(X(-8.1), 44.1, X(-8.1), 60.6, 1.2, H.cal, [{ at: 53.75, w: 10, h: 6 }]);
     W(X(-11.25), 44.1, X(-11.25), 60.6, 1.5, H.cal);
@@ -455,12 +475,12 @@ export function createThermae({ registry, M, t }) {
     slab('caldarium', 'floor', 'base', R(-10.5, 48.65, -7.5, 58.85), -.3, 0, [nPool]);
     pool(nPool);
     slab('caldarium', 'tile', 'roof', R(-12, 44.1, -7.5, 60.6), H.cal, H.cal + .4);
-    // the heated rooms I′, II′, III′ (I′ with the big apse and six windows)
+    // the heated rooms I′, II′, III′ (I′ with the big apse and its three windows)
     slab('heatedRooms', 'floor', 'base', R(-40, 44.6, -30.5, 60), -.3, 0);
     slab('heatedRooms', 'floor', 'base', arc(X(-35.25), 60, 4.75, 0, Math.PI), -.3, 0);
     slab('heatedRooms', 'floor', 'base', R(-29, 44.6, -20.5, 60), -.3, 0);
     slab('heatedRooms', 'floor', 'base', R(-19, 44.6, -12, 60), -.3, 0);
-    ringWall('walls', 'wall', X(-35.25), 60, 4.75, 6, H.found, H.sr, [...Array(6)].map((_, i) => ({ a: Math.PI * (i + .5) / 6, w: 1.3, y0: .7, y1: 3.9 })));
+    exedra(X(-35.25), 60, 4.75, 6, H.sr, 2.4);
     semidome('heatedRooms', X(-35.25), 60, 4.75, 4.75, H.sr, .6);
     barrel('heatedRooms', 'z', X(-35.25), 4.75, 44.1, 60, H.sr, .6, 4.75, [true, false]);
     barrel('heatedRooms', 'z', X(-24.75), 4.25, 44.1, 60.6, H.sr, .6);

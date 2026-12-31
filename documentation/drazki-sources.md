@@ -48,12 +48,12 @@ history page (`drazki/i18n/*/history.json`) and the story page (`drazki/i18n/*/s
 - **End of service**: 1950 (Wikipedia, varna.info.bg) vs. 1954 (navypedia, Vimpel). The texts say "around 1950".
 - **1944–1945**: which boats sailed under which Soviet names differs from source to source. The texts say only that the boats came under Soviet command and were returned in July 1945.
 - **Loss of Letyashti**: 28 Nov 1918 (navypedia) vs. summer 1919 (Vimpel, Pan.bg). The text gives no date.
-- **Hull of the museum ship**: Strogi (Wikipedia, Vimpel, varna.info.bg); two news and photo pages say Smeli, which was lost or wrecked in 1943. The texts say Strogi.
+- **Hull of the museum ship**: Strogi (Wikipedia, Vimpel, varna.info.bg); two news and photo pages say Smeli, which capsized in a storm in 1943 (later raised and repaired). The texts say Strogi.
 - **Hole in Hamidiye**: about 10 m² (most Bulgarian accounts), 10 feet (Conway's, via Wikipedia), "10 m across" (Pan.bg). The text says "most Bulgarian accounts say about 10 square metres".
 - **Torpedo tubes**: 450 mm (navypedia, museum) vs. 460 mm (Wikipedia). The site uses 450 mm.
 - **Drazki's firing distance**: ≈ 100 m (Wikipedia, museum) vs. 50–60 m (Varna Eye, bg Wikipedia). The logbook says 50–100 m, and the texts follow it.
 - **Bulgarian casualties**: one wounded on Smeli (bg Wikipedia) vs. one killed (Varna Eye). The texts only say Smeli was hit and damaged.
-- **Armament after 1934**: 37 mm guns *added* (navypedia) vs. 47 mm *replaced* (Wikipedia). The texts follow navypedia.
+- **Armament after 1934**: 47 mm guns replaced by 37 mm Rheinmetall AA guns in 1934, and 47 mm restored in 1942 (navypedia, Vimpel). The texts follow this.
 - **Hamidiye's repairs**: some pages say she was out "for the rest of the war"; she was back at sea on 14 January 1913, and the texts say so.
 
 ## Numbers used in the model (measured off the 1908 drawing)

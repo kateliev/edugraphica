@@ -57,7 +57,7 @@
   "parts": {
     "hull": { "name": "Hull", "text": "The steel body of the ship: long, narrow and light, so she could slip through the water fast. Drazki is almost nine times longer than she is wide. Below the waterline the hull is painted red, a white stripe marks the waterline, and the sides above are grey, which makes a warship harder to see at sea.",
       "spec": [["Length", "38.0 m"], ["Beam", "4.4 m"], ["Draught", "≈ 1.3 m"], ["Displacement", "97.5 t"]],
-      "fact": "The hull was made in Chalon-sur-Saône, on a river far from the sea. It came to Varna in pieces and was put together there on a slipway built for the purpose, finished in August 1907." },
+      "fact": "The hull was made in Chalon-sur-Saône, on a river far from the sea. It came to Varna in pieces, was put together there on a slipway built for the purpose, and was finished in August 1907." },
     "forecastle": { "name": "Forecastle", "text": "The raised, rounded deck at the front. Its curved “turtle-back” shape lets the waves that break over the bow run off quickly to the sides. Under it live the crew, and the bow torpedo tube runs through it." },
     "deck": { "name": "Main deck", "text": "The working deck in the middle and at the stern, painted red-brown. The funnel casings, the ventilator, the twin torpedo tube and the aft steering wheel stand on it. The raised casings round the funnels cover the boiler rooms below; between them a hatch leads down to the stokehold." },
     "stem": { "name": "Stem", "text": "The front edge of the hull. Drazki has a straight, almost vertical stem that cuts through the waves. At its top you can see the round cap of the bow torpedo tube." },

@@ -148,7 +148,7 @@
         ]
       ],
       "fact": "Clothes were stolen in Roman baths all the time. People who could afford it brought a slave to guard theirs.",
-      "note": "The roof is not certain. The archaeologist K. Vacheva drew domes about 29 m high here; the drawing at the museum shows vaults like these. The model follows the museum drawing."
+      "note": "The roof is not certain. The architect K. Vacheva reconstructed domes about 29 m high here; the drawing at the museum shows vaults like these. The model follows the museum drawing."
     },
     "frigidarium": {
       "name": "Frigidarium",
@@ -205,23 +205,24 @@
           "calidus = hot"
         ]
       ],
-      "fact": "The Roman architect Vitruvius advised builders to turn the hot rooms to the south-west or south, because people bathed mostly from midday to evening."
+      "fact": "The Roman architect Vitruvius advised builders to turn the hot rooms to the south-west or south, because people bathed mostly from midday to evening.",
+      "note": "The apse has three windows, as in K. Vacheva’s reconstruction. Their exact size is not known."
     },
     "heatedRooms": {
       "name": "Heated rooms",
-      "text": "Six more heated rooms stand in a row, three on each side of the hot room. Some were probably for sweating in very hot, dry air. In others people may have cooled down slowly, or rubbed oil on their skin and scraped it off. The two corner rooms have large round apses with six windows each.",
+      "text": "Six more heated rooms stand in a row, three on each side of the hot room. Some were probably for sweating in very hot, dry air. In others people may have cooled down slowly, or rubbed oil on their skin and scraped it off. The two corner rooms end in large round apses with tall windows.",
       "spec": [
         [
           "Rooms",
           "6 (3 + 3)"
         ],
         [
-          "Windows in each apse",
-          "6"
+          "South apses",
+          "2 (in the corner rooms)"
         ]
       ],
       "fact": "Romans did not wash with soap. They rubbed olive oil on the skin and scraped it off, together with the dirt, using a curved metal tool: a strigil.",
-      "note": "We do not know for certain which room was used for what."
+      "note": "We do not know for certain which room was used for what. The south windows follow K. Vacheva’s reconstruction: three in each apse, between six piers with half-columns. She drew the arched windows of the other four rooms by comparison with other Roman baths, because nothing of them is known for certain."
     },
     "pools": {
       "name": "Pools and fountains",
