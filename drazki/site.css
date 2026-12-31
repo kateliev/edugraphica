@@ -1,5 +1,5 @@
 /* Drazki — microsite theme.
-   Loaded by every page of this microsite (drazki/ and drazki/story/), after the site-wide
+   Loaded by every page of this microsite (drazki/, drazki/history/ and drazki/story/), after the site-wide
    tokens.css, base.css and the layout file. Change the look of the whole microsite here
    by overriding the design tokens; never restyle shared components and never edit
    assets/css/ for one microsite. Other microsites and the landing page are not affected. */

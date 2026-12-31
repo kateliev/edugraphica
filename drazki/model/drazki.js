@@ -893,7 +893,7 @@ export function createDrazki({ registry, M, t }) {
     g.add(mesh(tf(new THREE.TorusGeometry(.05, .012, 6, 12, Math.PI * 1.4), [tip.x, tip.y - .6, tip.z], [0, 0, Math.PI * .8]), MAT.iron));
     add(root, 'torpedoDavit', g);
   }
-  // 47 mm Hotchkiss quick-firing gun on a pedestal (a gunner aims it with a shoulder piece).
+  // 47 mm Schneider quick-firing gun on a pedestal (a gunner aims it with a shoulder piece).
   function gun47() {
     const g = new THREE.Group();
     g.add(mesh(new THREE.LatheGeometry([[0, 0], [.32, 0], [.32, .05], [.2, .1], [.15, .78], [.18, .82], [0, .82]].map(([a, b]) => new THREE.Vector2(a, b)), 28), MAT.grey));

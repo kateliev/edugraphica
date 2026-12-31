@@ -47,6 +47,7 @@ export const MICROSITES = [
     id: 'drazki', path: 'drazki/', ready: true, card: 'drazki/card.jpg',
     pages: [
       { id: 'ship', path: '' },
+      { id: 'history', path: 'history/' },
       { id: 'story', path: 'story/' },
     ],
   },

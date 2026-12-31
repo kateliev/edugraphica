@@ -32,8 +32,8 @@ i18n/<lang>/common.json    site-wide interface words (buttons, footer, errors)
   card.jpg                 picture on the landing page
   model/                   3D model (parts.js = part list, <name>.js = geometry)
   i18n/<lang>/site.json    microsite name, tagline, landing-card text, tab labels
-  i18n/<lang>/<ns>.json    one file per page (ship.json, story.json …)
-  <page>/index.html        sub-pages (drazki/story/)
+  i18n/<lang>/<ns>.json    one file per page (ship.json, history.json, story.json …)
+  <page>/index.html        sub-pages (drazki/history/, drazki/story/)
 
 documentation/             this folder (public); documentation/private/ is gitignored
 tools/serve.py             local preview server (no-cache);  tools/i18n_check.py  translation checker
