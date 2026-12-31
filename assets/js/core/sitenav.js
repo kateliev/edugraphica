@@ -22,7 +22,17 @@ export function siteHref(path, lang) {
   return u.pathname + u.search;
 }
 
+// Count the visit (GoatCounter, SITE.goatcounter). Only on the live domain, so local tests are not counted; the
+// 404 page has no navigation and is not counted either.
+function countVisit() {
+  if (!SITE.goatcounter || location.hostname !== SITE.domain || document.querySelector('script[data-goatcounter]')) return;
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://gc.zgo.at/count.js'; s.dataset.goatcounter = SITE.goatcounter;
+  document.head.append(s);
+}
+
 export async function mountSiteNav({ site, current } = {}) {
+  countVisit();
   const lang = pickLang();
   const [S, W] = await Promise.all([loadStrings('common', lang), site ? loadStrings('site', lang, site) : {}]);
   mountSiteFoot(S);

@@ -20,7 +20,8 @@ assets/                    SHARED by every page — the single source of truth f
   css/landing.css          layout of the landing page
   js/core/config.js        SITE (name, owner, licences), LANGS, MICROSITES (+ their pages)
   js/core/i18n.js          language choice, string loading with English fallback, t(), applyDom()
-  js/core/sitenav.js       navigation bar (site mark, microsite tabs, language menu) and the footer
+  js/core/sitenav.js       navigation bar (site mark, microsite tabs, language menu) and the footer; loads the visitor
+                           counter (GoatCounter, `SITE.goatcounter`) on edugraphica.org only
   js/explorer/             reusable 3D explorer: stage.js, registry.js, ui.js, geometry.js, explorer.js, surface.js, drawn.js, devtools.js
   js/pages/article.js      story page renderer;  js/pages/landing.js  landing cards
   icons/, fonts/, img/     shared files

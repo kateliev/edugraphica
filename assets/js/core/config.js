@@ -20,6 +20,8 @@ export const SITE = {
   // E-mail kept in two pieces so the address never appears whole in the HTML or the
   // repository; sitenav.js joins it in the browser and builds the mailto link only on use.
   contact: ['vassil', 'kateliev.com'],
+  // Visitor counter (GoatCounter: no cookies); sitenav.js loads it, only on the live domain.
+  goatcounter: 'https://edugraphica.goatcounter.com/count',
 };
 
 // Languages.
