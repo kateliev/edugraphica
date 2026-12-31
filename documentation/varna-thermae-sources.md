@@ -218,7 +218,7 @@ The 38 m belfry on cities.blacksea.gr belongs to the Dormition cathedral, not to
 
 The switch "AD 200 | Today" shows it; "Baths over it" lays the Roman building over it, see-through, on the same plan.
 
-- **Outlines** of 16 buildings (those between the ruins and the streets round them; 87 were read) and 51 streets: © OpenStreetMap contributors, ODbL. The credit is on screen in Today and in the overview card. The houses are plain blocks: their heights are guesses, or from the number of floors where the map gives it.
+- **Outlines** of 87 buildings and 51 streets: © OpenStreetMap contributors, ODbL. The credit is on screen in Today and in the overview card. The houses are plain blocks: their heights are guesses, or from the number of floors where the map gives it.
 - **Church**: numbers in the table above (`CHURCH` in today.js).
 - **Ruins**: the walls follow the plan of 1.0. The tall pieces are measured (next section): `TOWER` and `HIGH` in today.js. The other walls (`heightAt`, mostly 1–3.7 m) and the whole east side are estimates from photos and shadows.
 - **Ground**: the grass inside the ruins is taken as the bath floor (0 m). The town is 1.4 m higher at the north-west corner and about 3 m at the southern street (measured); the east side is a guess.
