@@ -31,6 +31,8 @@ i18n/<lang>/common.json    site-wide interface words (buttons, footer, errors)
   index.html               main page (for Drazki: the 3D explorer)
   site.css                 the microsite's theme: overrides tokens for this microsite only
   card.jpg                 picture on the landing page
+  share.jpg                picture for social networks (1200 × 630), named in the og: tags of the pages' <head>;
+                           the landing page has assets/img/share.jpg
   model/                   3D model (parts.js = part list, <name>.js = geometry)
   i18n/<lang>/site.json    microsite name, tagline, landing-card text, tab labels
   i18n/<lang>/<ns>.json    one file per page (ship.json, history.json, story.json …)
