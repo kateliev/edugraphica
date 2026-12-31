@@ -40,7 +40,7 @@ export const glossFor = lang => (lang === 'en' ? 'bg' : 'en');
 // strings (<id>/i18n/<lang>/*.json) and theme (<id>/site.css).
 //   pages:  the microsite's tabs, in order. `path` is relative to the microsite folder.
 //           Tab labels come from <id>/i18n/<lang>/site.json → nav.<page id>.
-//   ready:  false = planned; not shown on the landing page.
+//   ready:  false = planned or retired; not shown on the landing page (the pages still open by direct link).
 //   card:   picture on the landing page (relative to the site root).
 export const MICROSITES = [
   {
@@ -59,7 +59,7 @@ export const MICROSITES = [
     ],
   },
   {
-    id: 'anatomy', path: 'anatomy/', ready: true, card: null,   // 2D: body diagram + bilingual quiz, no card picture yet
+    id: 'anatomy', path: 'anatomy/', ready: false, card: null,   // retired 2026-12-31, half finished; set ready: true to bring it back
     pages: [
       { id: 'body', path: '' },
     ],
