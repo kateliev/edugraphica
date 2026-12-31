@@ -70,11 +70,11 @@ const FRAG = `
 precision highp float;
 uniform sampler2D tColor, tDepth;
 uniform vec2 uRes;            // drawing buffer, device px
-uniform float uNear, uFar, uDpr, uPa;   // uPa: view angle of one line offset (radians)
+uniform float uNear, uFar, uDpr, uPa;   // uPa: view angle of one device px (radians)
 uniform vec3 uInk, uPaper;
 uniform vec4 uA, uB, uC, uD;  // (inkA, width, crease, colorEdge), (band, bands, wash, pool), (grain, hatch, offset, tremor), (sat, farA, farB, creaseA)
 uniform vec4 uE;              // (wet, pressure, hatchFrom, hatchGap)
-uniform vec4 uF;              // (fill, bleed, bleedPx, -)
+uniform vec4 uF;              // (fill, bleed, bleedPx, line offset in whole device px)
 varying vec2 vUv;
 const vec3 LUM = vec3(.299, .587, .114);
 
@@ -99,11 +99,13 @@ void main() {
   vec2 wu = (px + (vec2(vn(cs / 90.0 + 5.0), vn(cs / 90.0 + 17.0)) - .5) * 2.0 * uC.z * uDpr) / uRes;   // where the wash looks
 
   // ---- ink
-  vec2 o = vec2(uA.y * uDpr, 0.0) / uRes, q = vec2(0.0, uA.y * uDpr) / uRes;
-  float zc = iz(lu), zl = iz(lu - o), zr = iz(lu + o), zd = iz(lu - q), zu = iz(lu + q);
-  float bend = max(abs(zl + zr - 2.0 * zc), abs(zd + zu - 2.0 * zc)) / zc / uPa;   // ≈ change of slope; huge at a silhouette
-  float d2 = max(1.0, uA.y * uDpr * .5);   // and half as far, so a line wider than 1 px has no gap in the middle
-  if (d2 < uA.y * uDpr) bend = max(bend, bendAt(lu, d2, uPa * d2 / (uA.y * uDpr), zc));
+  // Depth is not interpolated: read it at pixel centres, whole pixels apart. With a fractional offset (Windows at
+  // 125 %, browser zoom) the two sides round unevenly and flat ground gets lines along the contours of the tremor.
+  float d1 = uF.w, d2 = max(1.0, floor(d1 * .5));
+  vec2 o = vec2(d1, 0.0) / uRes, q = vec2(0.0, d1) / uRes, du = (floor(px + trem) + .5) / uRes;
+  float zc = iz(du), zl = iz(du - o), zr = iz(du + o), zd = iz(du - q), zu = iz(du + q);
+  float bend = max(abs(zl + zr - 2.0 * zc), abs(zd + zu - 2.0 * zc)) / zc / (uPa * d1);   // ≈ change of slope; huge at a silhouette
+  if (d2 < d1) bend = max(bend, bendAt(du, d2, uPa * d2, zc));   // and half as far, so a line wider than 1 px has no gap in the middle
   float ink = smoothstep(uA.z, uA.z * 2.4, bend) * uD.w + smoothstep(6.0, 20.0, bend) * (1.0 - uD.w);   // creases lighter, outlines full
   vec4 c0 = texture2D(tColor, lu), cl = texture2D(tColor, lu - o), cr = texture2D(tColor, lu + o), cd = texture2D(tColor, lu - q), cu = texture2D(tColor, lu + q);
   float ce = length(chroma(cr.rgb) - chroma(cl.rgb)) + length(chroma(cu.rgb) - chroma(cd.rgb));
@@ -189,7 +191,7 @@ export function createDrawn(renderer, settings = {}) {
     U.uInk.value.copy(srgb(S.ink)); U.uPaper.value.copy(srgb(S.paper));
     U.uA.value.set(S.inkA, S.width, S.crease, S.colorEdge); U.uB.value.set(S.band, S.bands, S.wash, S.pool);
     U.uC.value.set(S.grain, S.hatch, S.offset, S.tremor); U.uD.value.set(S.sat, S.far[0], S.far[1], S.creaseA);
-    U.uE.value.set(S.wet, S.pressure, S.hatchFrom, S.hatchGap); U.uF.value.set(S.fill, S.bleed, S.bleedPx, 0);
+    U.uE.value.set(S.wet, S.pressure, S.hatchFrom, S.hatchGap); U.uF.value.set(S.fill, S.bleed, S.bleedPx, 1);   // the last one: see render()
   }
   set();
 
@@ -215,7 +217,8 @@ export function createDrawn(renderer, settings = {}) {
     renderer.setRenderTarget(null);
     const dpr = renderer.getPixelRatio();
     U.uRes.value.copy(size); U.uDpr.value = dpr; U.uNear.value = camera.near; U.uFar.value = camera.far;
-    U.uPa.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / size.y * S.width * dpr;
+    U.uPa.value = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) / size.y;
+    U.uF.value.w = Math.max(1, Math.round(S.width * dpr));
     renderer.render(post, postCam);
     info.autoReset = autoReset;
   }
