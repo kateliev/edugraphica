@@ -330,15 +330,35 @@ export function createToday({ registry, root, materials }) {
 /* =====================================================================
    SURROUNDINGS: ground, streets, houses, trees; mat(colour, options) makes the site's fading material (thermae.js)
    ===================================================================== */
+// Shared with the baths of AD 200 (thermae.js createSite), so the two times lie in the same landscape.
+// (read as linear and converted here, so the result does not depend on whether colour management is on yet)
+const sRGB = hex => new THREE.Color().setHex(hex, THREE.LinearSRGBColorSpace).convertSRGBToLinear(), GRASS = sRGB(0x465422), DRY = sRGB(0x736133);
+// colour of the grass at a place, for the vertices of the ground; worn: drier, as in the excavation
+export const grassAt = (x, z, out, worn) => out.copy(GRASS).lerp(DRY, worn ? .45 + .55 * noise(x * .12, z * .12) : .3 * noise(x * .08, z * .08));
+// broad-leaved trees: list of [x, z, size]; ground(x, z) gives the height
+export function addBroadTrees(list, ground, mat, mesh) {
+  const T = [], K = [];
+  list.forEach(([x, z, k], i) => {
+    const y = ground(x, z), h = 6.6 * k;
+    K.push(prep(new THREE.CylinderGeometry(.16 * k, .26 * k, h * .6, 7).translate(x, y + h * .3, z - ZC)));
+    for (let j = 0; j < 5; j++) {
+      const a = j * 1.26 + hash(i, 1) * 6, r = j ? 1.5 * k : 0, R = (j ? 1.9 : 2.4) * k * (.85 + .3 * hash(i, j)), s = new THREE.IcosahedronGeometry(R, 2), p = s.attributes.position;
+      for (let q = 0; q < p.count; q++) { const m = .86 + .28 * noise(p.getX(q) * 1.1 + i * 7, p.getZ(q) * 1.1 + p.getY(q) * .9 + j * 3); p.setXYZ(q, p.getX(q) * m, p.getY(q) * m * .85, p.getZ(q) * m); }
+      T.push(prep(toCreasedNormals(s.translate(x + Math.cos(a) * r, y + h * .78 + (j ? (hash(i, j + 9) - .5) * 1.4 : .9) * k, z + Math.sin(a) * r - ZC), 1.2)));
+    }
+  });
+  mesh(mergeBufferGeometries(T), mat('#6f8752', { roughness: .95 }), true); mesh(mergeBufferGeometries(K), mat('#7a6650'), true);
+}
+
 export function createTodaySite(mat) {
   const g = new THREE.Group(), mesh = (geo, m, cast) => { const o = new THREE.Mesh(geo, m); o.castShadow = !!cast; o.receiveShadow = true; g.add(o); return o; };
   // ground: 1 m squares round the site, wider further out; grass, drier inside the excavation
   const axis = (a, b, f0, f1) => { const s = new Set(); for (let v = a; v <= b; v += 10) if (v < f0 || v > f1) s.add(v); for (let v = f0; v <= f1; v += 1) s.add(v); return [...s].sort((p, q) => p - q); };
   const xs = axis(-400, 400, -66, 66), zs = axis(-380, 460, -8, 92), nx = xs.length, pos = [], col = [], idx = [];
-  const grass = new THREE.Color('#8f9b66').convertSRGBToLinear(), dry = new THREE.Color('#b3a67c').convertSRGBToLinear(), c = new THREE.Color();
+  const c = new THREE.Color();
   for (const z of zs) for (const x of xs) {
     pos.push(x, todayGround(x, z), z - ZC);
-    const k = inside(PIT, x, z) ? .45 + .55 * noise(x * .12, z * .12) : .3 * noise(x * .08, z * .08); c.copy(grass).lerp(dry, k); col.push(c.r, c.g, c.b);
+    grassAt(x, z, c, inside(PIT, x, z)); col.push(c.r, c.g, c.b);
   }
   for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = j * nx + i, b = a + 1, d = a + nx; idx.push(a, d, b, b, d, d + 1); }
   const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); tg.setIndex(idx); tg.computeVertexNormals();
@@ -373,16 +393,6 @@ export function createTodaySite(mat) {
   mesh(wl.geo(), mat('#e3dbcb', { side: THREE.DoubleSide }), true); mesh(rf.geo(), mat('#cfa792', { side: THREE.DoubleSide }), true);
 
   // broad-leaved trees where the satellite picture shows the larger groups
-  const T = [], K = [];
-  [[-60, 6, 1], [-57, 16, .9], [-63, 24, 1.1], [-64, 34, 1], [-22, 54, .75], [24, 95, .95], [35, 97, 1], [47, 95, .95], [56, 90, .85], [20.6, 62, .6], [61, 72, 1], [63, 62, .9], [66, 52, 1], [60, 6, .9], [57, -8, .8], [-48, -9, .8], [37, 52, .55], [9, 88, .9], [-4, 92, 1]].forEach(([x, z, k], i) => {
-    const y = todayGround(x, z), h = 6.6 * k;
-    K.push(prep(new THREE.CylinderGeometry(.16 * k, .26 * k, h * .6, 7).translate(x, y + h * .3, z - ZC)));
-    for (let j = 0; j < 5; j++) {
-      const a = j * 1.26 + hash(i, 1) * 6, r = j ? 1.5 * k : 0, R = (j ? 1.9 : 2.4) * k * (.85 + .3 * hash(i, j)), s = new THREE.IcosahedronGeometry(R, 2), p = s.attributes.position;
-      for (let q = 0; q < p.count; q++) { const m = .86 + .28 * noise(p.getX(q) * 1.1 + i * 7, p.getZ(q) * 1.1 + p.getY(q) * .9 + j * 3); p.setXYZ(q, p.getX(q) * m, p.getY(q) * m * .85, p.getZ(q) * m); }
-      T.push(prep(toCreasedNormals(s.translate(x + Math.cos(a) * r, y + h * .78 + (j ? (hash(i, j + 9) - .5) * 1.4 : .9) * k, z + Math.sin(a) * r - ZC), 1.2)));
-    }
-  });
-  mesh(mergeBufferGeometries(T), mat('#6f8752', { roughness: .95 }), true); mesh(mergeBufferGeometries(K), mat('#7a6650'), true);
+  addBroadTrees([[-60, 6, 1], [-57, 16, .9], [-63, 24, 1.1], [-64, 34, 1], [-22, 54, .75], [24, 95, .95], [35, 97, 1], [47, 95, .95], [56, 90, .85], [20.6, 62, .6], [61, 72, 1], [63, 62, .9], [66, 52, 1], [60, 6, .9], [57, -8, .8], [-48, -9, .8], [37, 52, .55], [9, 88, .9], [-4, 92, 1]], todayGround, mat, mesh);
   return g;
 }

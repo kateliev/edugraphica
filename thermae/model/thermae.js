@@ -19,7 +19,7 @@ import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/Buff
 import { V3, UP, rnd, gridGeo } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise, addSurfacePattern, addCutCap } from '../../assets/js/explorer/surface.js';
 import { DRAWING } from '../../assets/js/explorer/drawn.js';
-import { createToday, createTodaySite } from './today.js';
+import { createToday, createTodaySite, grassAt, addBroadTrees } from './today.js';
 
 const ZC = 34;   // plan z of the world origin
 // Heights (bath floor = 0). South ground and the terrace from Vacheva 1985, plate I.2; spring = where a vault starts.
@@ -894,14 +894,14 @@ function createSite(mat) {
     return [...s].sort((p, q) => p - q);
   };
   const xs = lines(-400, 400, [-75, 75], [-50.5, -46.5, 46.5, 50.5]), zs = lines(-380, 460, [-60, 110], [0, 61.2, 67.3]);
-  const pos = [], idx = [], nx = xs.length;
+  const pos = [], col = [], idx = [], nx = xs.length, c = new THREE.Color();
   const under = (x, z) => Math.abs(x) < 46.5 && z > 0 && z < 61.2;
-  for (const z of zs) for (const x of xs) pos.push(x, under(x, z) ? Math.min(groundAt(z) - .7, -2) : groundAt(z), z - ZC);
+  for (const z of zs) for (const x of xs) { pos.push(x, under(x, z) ? Math.min(groundAt(z) - .7, -2) : groundAt(z), z - ZC); grassAt(x, z, c); col.push(c.r, c.g, c.b); }
   for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) {
-    const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx.push(a, c, b, b, c, d);
+    const a = j * nx + i, b = a + 1, d = a + nx; idx.push(a, d, b, b, d, d + 1);
   }
-  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tg.setIndex(idx); tg.computeVertexNormals();
-  const terrain = new THREE.Mesh(tg, mat('#a39d74')); terrain.receiveShadow = true; g.add(terrain);
+  const tg = new THREE.BufferGeometry(); tg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); tg.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); tg.setIndex(idx); tg.computeVertexNormals();
+  const terrain = new THREE.Mesh(tg, mat('#ffffff', { vertexColors: true })); terrain.receiveShadow = true; g.add(terrain);
 
   // streets: the decumanus along the north side, the side streets along the slope
   const pave = mat('#c9bea6');
@@ -911,13 +911,20 @@ function createSite(mat) {
     st.receiveShadow = true; g.add(st);
   }
 
-  // cypresses (the museum drawing has them by the north-east corner)
+  // Trees. The museum drawing has cypresses by the north-east corner; where the others stood is not known: they are
+  // scenery, in loose groups off the streets, thinner to the south-west, where the first view looks in from.
   const trees = [];
-  for (const [x, z] of [[-44, -6], [44, -6], [-58, -2], [58, -2], [-62, 18], [62, 18], [-64, 40], [64, 40], [-30, 84], [30, 84], [0, 90], [-60, 74], [60, 74]]) {
+  for (const [x, z, k = 1] of [[-44, -6], [44, -6], [-58, -2], [58, -2], [-62, 18], [62, 18], [-64, 40], [64, 40], [-30, 84], [30, 84], [0, 90], [-60, 74], [60, 74],
+    [-61, -19, .9], [-66, -17, 1.1], [-24, -18, 1], [-19, -20, .8], [28, -18, 1.05], [33, -21, .85], [62, -18, 1.1], [67, -21, .9], [70, 10, .8], [73, 14, 1.1], [71, 52, 1], [75, 48, .85],
+    [66, 86, 1.1], [70, 82, .9], [38, 96, .85], [-38, 98, .9], [-73, 30, 1.1], [-76, 34, .85], [-72, 60, .9], [92, 30, 1], [95, 34, 1.1], [-94, 12, 1]]) {
     const y = groundAt(z);
-    trees.push(new THREE.ConeGeometry(1, 7.5, 10).translate(x, y + 4.4, z - ZC).toNonIndexed());
+    trees.push(new THREE.ConeGeometry(k, 7.5 * k, 10).translate(x, y + .65 + 3.75 * k, z - ZC).toNonIndexed());
     trees.push(new THREE.CylinderGeometry(.15, .18, .8, 6).translate(x, y + .4, z - ZC).toNonIndexed());
   }
   const tr = new THREE.Mesh(mergeBufferGeometries(trees), mat('#3d5a35', { roughness: .9 })); tr.castShadow = true; g.add(tr);
+  addBroadTrees([[-70, 6, 1.05], [-75, 11, .9], [-68, 48, .9], [-77, 52, 1.1], [-70, 84, .85], [-86, 40, 1], [-90, 66, .95], [-84, -20, 1.1], [-46, -20, 1], [-39, -24, .85], [-8, -20, .9], [2, -23, 1.1],
+    [12, -19, .85], [46, -20, 1.05], [52, -25, .9], [80, -20, 1.1], [68, 28, 1], [74, 32, .85], [67, 64, 1.05], [76, 68, .9], [84, 58, 1.1], [86, 16, 1], [50, 90, 1.05], [57, 95, .9], [44, 104, 1],
+    [18, 98, .85], [10, 106, 1.05], [-16, 100, .85], [-52, 100, .9], [-28, -40, 1.1], [-14, -46, .95], [22, -42, 1.1], [36, -46, .9], [64, -40, 1], [-62, -38, 1], [84, 88, 1]],
+  (x, z) => groundAt(z), mat, (geo, m) => { const o = new THREE.Mesh(geo, m); o.castShadow = o.receiveShadow = true; g.add(o); });
   return g;
 }
