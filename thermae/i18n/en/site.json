@@ -1,10 +1,11 @@
 {
   "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
-  "_status": "draft",
+  "_status": "complete",
   "name": "Roman Thermae",
   "tagline": "The great baths of Odessos",
-  "card": "A 3D model of the Roman Thermae of Odessos in Varna, the largest ancient building in Bulgaria.",
+  "card": "A drawn 3D model of the great Roman baths in Varna, the largest ancient building found in Bulgaria. Lift off the vaults, go down to the furnaces and spend an afternoon at the baths around AD 200.",
   "nav": {
-    "model": "The thermae"
+    "model": "The thermae",
+    "story": "An afternoon"
   }
 }

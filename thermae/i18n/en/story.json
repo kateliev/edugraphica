@@ -1,0 +1,205 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "_sources": "documentation/varna-thermae-sources.md — customs are from Roman writers and other baths, and the text says so",
+  "pageTitle": "An afternoon at the baths",
+  "chip": "Odessos, about AD 200",
+  "title": "An afternoon at the baths",
+  "lead": "It is a warm afternoon in Odessos, a Roman city on the Black Sea. The work of the day is done and half the town is on its way to the thermae. Let us go with them, room by room. The building is real, and you can still walk among its walls in Varna. Our visit is imagined: it is put together from what Roman writers tell us and from what was found in other baths.",
+  "sections": [
+    {
+      "heading": "At the door",
+      "paragraphs": [
+        "The street in front of the baths is full. Along the building runs a covered walk with columns, and behind it is a row of small shops. The entrances are at the two ends. In many Roman towns the ticket cost one quadrans, the smallest coin there was, and sometimes a rich citizen paid for everybody. We do not know what people paid in Odessos.",
+        "Three steps lead down into the entrance hall. The noise is the first surprise. The philosopher Seneca, who once lived above a bath, wrote about it: men groaning as they lift weights, somebody jumping into the pool with a great splash, sellers calling out their cakes and sausages."
+      ],
+      "figure": "routePlan"
+    },
+    {
+      "heading": "The great hall",
+      "paragraphs": [
+        "Beyond the entrance hall is the largest room of the building, almost 60 metres long. People walk up and down, talk business, play ball and exercise. Getting a little sweaty before the bath is part of the plan.",
+        "It is a room to be seen in. There were columns of marble and granite, and archaeologists found statues of Hercules, of Victory and of Asclepius and Hygieia, the gods of health."
+      ]
+    },
+    {
+      "heading": "Clothes off",
+      "paragraphs": [
+        "Next comes the changing room, the apodyterium. Clothes stay here, and it is wise to leave somebody to watch them. In the middle, water runs in a round marble basin.",
+        "Did men and women bathe together? Roman towns had different answers: separate rooms, or everyone together. For Odessos we do not know."
+      ],
+      "fact": "The building has two changing rooms and two rows of heated rooms, one in each half. Two crowds could go round at the same time without getting in each other’s way."
+    },
+    {
+      "heading": "Getting warm",
+      "paragraphs": [
+        "Now the heat begins. A door in the south wall leads to a row of heated rooms. You rub olive oil on your skin, or a slave does it for you. You sweat. Then you scrape off the oil, the sweat and the dirt with a strigil, a curved metal blade. That is how Romans washed.",
+        "From here you go to the warm room, the tepidarium, and sit for a while. The body needs time before the great heat. This order of rooms was common, but it was not a rule. Everyone could choose their own way."
+      ]
+    },
+    {
+      "heading": "The hot room",
+      "paragraphs": [
+        "The caldarium is the heart of the baths. Steam hangs under the high vault and light falls through the south windows. There are three hot pools: one in the round apse and one on each side. The floor is so hot that people wear wooden sandals.",
+        "The heat, the steam and the marble are all paid for by hard work that no visitor sees. It happens right under our feet."
+      ]
+    },
+    {
+      "heading": "Under the floor",
+      "paragraphs": [
+        "On the south side, below the terrace, runs a dark corridor 100 metres long. Here workers feed six furnaces. The hot air does not go up a chimney straight away. First it flows under the floors, which stand on hundreds of small brick pillars. Then it rises through hollow spaces in the walls and leaves through the chimneys.",
+        "So the floor and the walls warm the room, and there is no smoke inside. The Romans called this system a hypocaust. We use the same idea today when we put heating under the floor."
+      ],
+      "figure": "heating",
+      "fact": "Vitruvius describes a clever way to heat the water: three bronze boilers over one furnace. When hot water is taken from the first, warm water flows in from the second, and cold water flows into the second from the third."
+    },
+    {
+      "heading": "The cold pool",
+      "paragraphs": [
+        "Back through the warm room and into the frigidarium, the cold room. There is a pool at each end. One quick jump, one loud shout, and the visit is almost over.",
+        "Then you dry yourself, get dressed and perhaps stay a little longer in the great hall. Nobody is in a hurry. For the people of a Roman city the baths were also the club, the gym and the place to hear the news."
+      ]
+    },
+    {
+      "heading": "When the fires went out",
+      "paragraphs": [
+        "The baths used a great deal of water and fuel. They worked for only about a hundred years. The latest coins found here are from AD 275, and at the end of the 3rd century the furnaces went out for good. We do not know exactly why.",
+        "The building was too big to disappear. In the 14th century craftsmen had their workshops in the ruins. Later, houses and a church were built over them. In 1906 the scholar Ernst Kalinka recognised that the ruins were ancient. From 1959 to 1971 M. Mirchev and his team dug them out. Today they are an open-air museum in the middle of Varna."
+      ]
+    }
+  ],
+  "figureText": {
+    "routePlan": {
+      "caption": "One possible way through the western half of the baths. The eastern half is the same, mirrored. Plan after K. Vacheva (2008), simplified.",
+      "aria": "Plan of the baths with a dotted line from the north entrance through the great hall, the changing room, the heated rooms, the warm room and the hot room to the cold room.",
+      "street": "street",
+      "north": "N",
+      "none": "not heated",
+      "cold": "cold",
+      "warm": "warm",
+      "hot": "hot",
+      "stops": [
+        "The street and the entrance",
+        "The great hall (basilica)",
+        "The changing room (apodyterium)",
+        "The heated rooms: oil and sweat",
+        "The warm room (tepidarium)",
+        "The hot room (caldarium)",
+        "The cold room (frigidarium)"
+      ]
+    },
+    "heating": {
+      "caption": "How a hypocaust works.",
+      "aria": "Section through a heated room: a worker at a furnace on the left, hot air flowing between the pillars under the floor and up inside the wall on the right, a bather standing on the warm floor.",
+      "notToScale": "Not to scale",
+      "stops": [
+        "The furnace in the service corridor",
+        "Hot air flows between the brick pillars",
+        "The floor gets warm from below",
+        "The air rises inside the hollow wall",
+        "The pool is close to the fire, so its water stays hot"
+      ]
+    }
+  },
+  "facts": {
+    "heading": "The baths in numbers",
+    "spec": [
+      [
+        "Built",
+        "about AD 200"
+      ],
+      [
+        "In use",
+        "about 100 years"
+      ],
+      [
+        "Area",
+        "over 7,000 m²"
+      ],
+      [
+        "Longest side",
+        "≈ 101 m"
+      ],
+      [
+        "Furnaces",
+        "6"
+      ],
+      [
+        "Highest ruin",
+        "≈ 22 m"
+      ]
+    ]
+  },
+  "timeline": {
+    "heading": "From aqueduct to museum",
+    "items": [
+      [
+        "≈ 157",
+        "An aqueduct brings water to Odessos."
+      ],
+      [
+        "≈ 200",
+        "The baths are built."
+      ],
+      [
+        "275",
+        "The latest coins found here. Soon after, the baths close."
+      ],
+      [
+        "14th c.",
+        "Craftsmen work in the ruins."
+      ],
+      [
+        "1906",
+        "Ernst Kalinka recognises the ruins as ancient."
+      ],
+      [
+        "1959–71",
+        "M. Mirchev uncovers the building."
+      ],
+      [
+        "1968",
+        "It becomes a monument of national importance."
+      ]
+    ]
+  },
+  "cta": {
+    "heading": "Walk through it",
+    "text": "Take off the vaults, cut the building in half and go down to the furnaces in the 3D model.",
+    "label": "Open the 3D model",
+    "href": "thermae/"
+  },
+  "sources": {
+    "heading": "Sources",
+    "items": [
+      [
+        "Vacheva 2008: Големите терми на Одесос – 50 години по-късно (PDF)",
+        "http://journal.museumvarna.com/wp-content/uploads/2025/08/INMV-44-59-2008-K.-Vacheva.pdf"
+      ],
+      [
+        "Vacheva 1985: Южната фасада на римските терми на Одесос (PDF)",
+        "http://journal.museumvarna.com/wp-content/uploads/2026/07/6-ИНМВ-21-36-1985-.pdf"
+      ],
+      [
+        "Regional Museum of History Varna: Roman Thermae",
+        "https://www.museumvarna.com/en/museum-sites/roman-thermae/"
+      ],
+      [
+        "Vitruvius, On Architecture, Book V",
+        "https://en.wikisource.org/wiki/Ten_Books_on_Architecture/Book_V"
+      ],
+      [
+        "Seneca, Letters to Lucilius, 56",
+        "https://en.wikisource.org/wiki/Moral_letters_to_Lucilius/Letter_56"
+      ],
+      [
+        "English Heritage: Baths and Bathing in Roman Britain",
+        "https://www.english-heritage.org.uk/learn/story-of-england/romans/roman-bathing/"
+      ],
+      [
+        "Wikipedia: Ancient Roman bathing",
+        "https://en.wikipedia.org/wiki/Ancient_Roman_bathing"
+      ]
+    ]
+  }
+}

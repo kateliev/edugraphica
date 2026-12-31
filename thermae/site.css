@@ -11,3 +11,9 @@
   :root:not([data-theme="light"]) { --sea: #e39b7c; --stage: #1f1c19; }
 }
 :root[data-theme="dark"] { --sea: #e39b7c; --stage: #1f1c19; }
+
+/* story figures: the numbered key under a drawing */
+.route-stops { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 22px; font-size: var(--fs-body); line-height: 1.45; }
+.route-stops li { break-inside: avoid; margin: 0 0 3px; }
+.route-stops li::marker { font-weight: 700; color: var(--accent); }
+@media (max-width: 560px) { .route-stops { columns: 1; } }
