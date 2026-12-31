@@ -102,6 +102,8 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   controls.addEventListener('start', () => { userMoved = true; });
   function moveTo(pos, target) { tween = { t: 0, dur: reduceMotion ? .001 : .9, p0: camera.position.clone(), t0: controls.target.clone(), p1: pos, t1: target }; }
   function focusOn(id) {
+    const own = model.viewOf?.(id);   // the model's own view of a part that a look from outside does not show
+    if (own) { moveTo(own.pos, own.target); return; }
     const box = new THREE.Box3();
     model.root.updateMatrixWorld(true);
     for (const o of partObjs[id] || []) box.expandByObject(o);

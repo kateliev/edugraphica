@@ -20,6 +20,8 @@ export function createRegistry(partsMeta, state) {
   const partObjs = {}, partMats = {}, matCache = {}, pickables = [], explodables = [];
   const ACC = new THREE.Color('#ff6a1a'), BLACK = new THREE.Color(0);
   let pivot = null;          // optional group that turns as a whole (explode offsets follow it)
+  let onGhost = null;        // called with true while unselected parts are pale (a model's own extras can follow)
+  let pale = null;           // how unselected parts step back: null = see-through, a colour = solid but pale (setGhost)
   let cutMap = null;         // cutaway: { key: planes[] } for materials with userData.cut = key
   // Radial spread of the exploded view: each object also moves away from the model's centre by
   // spread × its own centre (model frame), so the parts fan out fore and aft and to the sides, not only up.
@@ -32,7 +34,7 @@ export function createRegistry(partsMeta, state) {
     const swap = mt => {
       if (!cache.has(mt)) {
         const c = mt.clone();
-        c.userData = { ...mt.userData, baseOpacity: mt.opacity, baseTransparent: mt.transparent, baseDepthWrite: mt.depthWrite,
+        c.userData = { ...mt.userData, baseOpacity: mt.opacity, baseTransparent: mt.transparent, baseDepthWrite: mt.depthWrite, baseColor: mt.color?.clone(),
           baseEmissive: mt.emissive?.clone(), baseEmissiveIntensity: mt.emissiveIntensity };   // lamps and fires keep their own glow
         if (c.userData.cut) c.clippingPlanes = cutMap?.[c.userData.cut] || [];
         reapplySurfaceNoise(c);   // clone() drops the shader hook of surface noise
@@ -90,8 +92,12 @@ export function createRegistry(partsMeta, state) {
   }
 
   // Hover and selection glow; with state.ghost the unselected parts fade out.
+  // A building is not a ship's hull: seen through, it leaves only its own shadow. setGhost(colour) keeps the
+  // unselected parts solid and takes their colour away instead (like the parts left uncoloured in a drawing);
+  // materials with userData.keepColor (water) keep theirs.
   function applyLook() {
     const sel = state.selected, hov = state.hover, selPart = sel && PART[sel];
+    onGhost?.(!!(sel && state.ghost));
     for (const id in partMats) {
       const P = PART[id], hl = id === sel || id === hov;
       const keepParent = selPart?.parent === id;                    // a detail is selected: keep its parent half-visible
@@ -102,6 +108,10 @@ export function createRegistry(partsMeta, state) {
         if (m.emissive) {
           if (hl) { m.emissive.copy(ACC); m.emissiveIntensity = id === sel ? .42 : .28; }
           else { m.emissive.copy(m.userData.baseEmissive || BLACK); m.emissiveIntensity = m.userData.baseEmissive ? m.userData.baseEmissiveIntensity : 0; }
+        }
+        if (pale && m.color && m.userData.baseColor && !m.userData.keepColor) {
+          m.color.copy(m.userData.baseColor); if (fade) m.color.lerp(pale, .82); else if (hl && state.ghost && sel) m.color.lerp(ACC, .5);
+          continue;
         }
         const tr = fade || m.userData.baseTransparent;
         if (m.transparent !== tr) { m.transparent = tr; m.needsUpdate = true; }
@@ -119,6 +129,6 @@ export function createRegistry(partsMeta, state) {
     for (const id in partMats) for (const m of partMats[id]) if (m.userData.cut) { m.clippingPlanes = cutMap?.[m.userData.cut] || []; m.needsUpdate = true; }
   }
 
-  return { PART, partObjs, partMats, pickables, reg, adopt, add, rebase, offsetOf, applyExplode, applyLook, paint, setCut, setPivot: p => { pivot = p; },
+  return { PART, partObjs, partMats, pickables, reg, adopt, add, rebase, offsetOf, applyExplode, applyLook, paint, setCut, setGhost: (c, fn) => { pale = c ? new THREE.Color(c) : null; onGhost = fn || null; }, setPivot: p => { pivot = p; },
     setSpread: ([x, y, z]) => { spread.set(x, y, z); for (const ex of explodables) ex.move = null; } };
 }

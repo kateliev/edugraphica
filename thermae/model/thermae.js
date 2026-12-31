@@ -64,10 +64,12 @@ export function createThermae({ registry, M, t }) {
     marble: std('#f1ece3', { roughness: .45 }),                                                                // statues
     brick: std('#ad6a4e', { roughness: .9 }),                                                                  // hypocaust floor and pillars, furnaces
     earth: std('#b49e80', { roughness: 1 }),                                                                   // the fill under the unheated rooms
+    dark: std('#2c2622', { roughness: 1 }),                                                                    // openings
     fire: std('#3a1d10', { emissive: '#ff7426', emissiveIntensity: 1.4 }),
   };
   // Cut faces. Walls, floors and every other closed solid get a true cut face drawn on the cutting plane
   // (CUT FACES below); the vault shells, which are not closed, show their inside in the same colour.
+  MAT.water.userData.keepColor = true;   // stays blue when the parts round it turn pale or get the highlight
   const CUT = '#b39478';
   addCutCap(MAT.vaultOut, CUT); addCutCap(MAT.vaultIn, CUT);
 
@@ -337,7 +339,8 @@ export function createThermae({ registry, M, t }) {
   hypocaust(-7.5, 45, 7.5, 60);
   hypocaust(-16.5, 33.2, 16.5, 43.2, [[-16.2, 35.4, -13.9, 42.4], [13.9, 35.4, 16.2, 42.4]]);
   for (const s of [-1, 1]) for (const [a, b] of [[-40, -30.5], [-29, -20.5], [-19, -12]]) hypocaust(Math.min(s * a, s * b), 44.6, Math.max(s * a, s * b), 60);
-  slab('walls', 'earth', 'base', rect(-45.9, .9, 45.9, 60), H.found, -1.95);   // packed earth under the unheated rooms (inside the outer walls)
+  // (not under the latrines and the southern side shops: their floors lie lower, at the level of the side street)
+  slab('walls', 'earth', 'base', [[-45.9, .9], [45.9, .9], [45.9, 34], [39.6, 34], [39.6, 60], [-39.6, 60], [-39.6, 34], [-45.9, 34]], H.found, -1.95);   // packed earth under the unheated rooms (inside the outer walls)
   for (const s of [-1, 1]) steps('praefurnium', s < 0 ? -56.5 : 50.5, 61.4, s < 0 ? -50.5 : 56.5, 64.6, H.south, -.05, s < 0 ? '+x' : '-x');
 
   /* =====================================================================
@@ -432,6 +435,8 @@ export function createThermae({ registry, M, t }) {
     slab('latrines', 'floor', 'base', R(-45.7, 43.9, -42, 59.7), ly - .3, ly);
     for (const r of [R(-45.7, 44.6, -45.1, 51), R(-45.7, 53, -45.1, 59.7), R(-45.1, 59.1, -42, 59.7), R(-45.1, 43.9, -42, 44.5)])
       slab('latrines', 'stone', 'base', r, ly, ly + .45);
+    for (const [z0, z1] of [[44.9, 50.8], [53.3, 58.8]]) for (let z = z0 + .3; z < z1; z += .62)   // the openings in the benches
+      put('latrines', 'dark', 'base', new THREE.CircleGeometry(.12, 14).rotateX(-Math.PI / 2).translate(X(-45.36), ly + .46, z - ZC));
     slab('latrines', 'tile', 'roof', R(-46.7, 43.1, -41.6, 60.5), ly + 5, ly + 5.35);
   }
   // fountain basin on a foot (used in the apodyteria)
@@ -557,11 +562,11 @@ export function createThermae({ registry, M, t }) {
      is not zero the plane lies inside a solid, and only there the cap is drawn. Needs closed solids, so the
      open vault shells are left out (they show their inside instead, addCutCap above).
      ===================================================================== */
-  // cuts: [section along the axis (keeps x ≤ constant), floor cut (keeps y ≤ constant)]; 1e5 = keep everything.
+  // cuts: [section along the axis (keeps the half away from the camera), floor cut (keeps y ≤ constant)]; 1e5 = keep everything.
   // The constants change, never the number of planes, so no shader is rebuilt.
   const cutPlanes = [new THREE.Plane(new V3(-1, 0, 0), 1e5), new THREE.Plane(new V3(0, -1, 0), 1e5)];
   const solids = { base: [], roof: [] };
-  for (const [k, geos] of buckets) { const [, mat, role] = k.split('|'); if (mat !== 'water' && solids[role]) solids[role].push(...geos); }
+  for (const [k, geos] of buckets) { const [, mat, role] = k.split('|'); if (mat !== 'water' && mat !== 'dark' && solids[role]) solids[role].push(...geos); }
   const caps = cutPlanes.map((plane, i) => {
     const g = new THREE.Group(); g.visible = false; root.add(g);
     const pass = (side, op) => new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false,
@@ -586,7 +591,7 @@ export function createThermae({ registry, M, t }) {
     caps.forEach(({ g, sets, face, plane }, i) => {
       const on = plane.constant < 1e4;
       g.visible = on; sets.roof.visible = lifted[0]?.visible ?? true;
-      if (i) face.position.y = plane.constant; else face.position.x = plane.constant;
+      if (i) face.position.y = plane.constant; else face.position.x = -plane.normal.x * plane.constant;
     });
   }
 
@@ -620,13 +625,34 @@ export function createThermae({ registry, M, t }) {
      CONTROLS, LABELS, API
      ===================================================================== */
   registry.setCut({ sec: cutPlanes });
+  const capPale = new THREE.Color(CUT).lerp(new THREE.Color('#efe9de'), .6);
+  registry.setGhost('#efe9de', on => { for (const { face } of caps) if (on) face.material.color.copy(capPale); else face.material.color.set(CUT); });   // with a part selected the rest stays solid, uncoloured
   // Floors, from the top down: the whole building; without the vaults and roofs; the floor plan (walls cut
   // 1.4 m above the floor); the service floor (cut below the bath floor: hypocaust, furnace corridor,
   // foundations). The service floor is shown in the Studio (out on the site the ground would hide it).
   const LEVELS = ['whole', 'vaults', 'plan', 'service'];
-  let level = 0, mode = 'water', peopleOn = true, ui = null;
+  let level = 0, mode = 'water', peopleOn = true, ui = null, camera = null;
+  // Parts that the whole building hides open the floor where they can be seen; the visitor's own floor comes
+  // back with the next part that does not need it. Moving the Floors control by hand takes over.
+  const SEEN_AT = { pools: 2, latrines: 2, praefurnium: 3, hypocaust: 3 };
+  let own = null, auto = false;   // own: { level, mode } before a part opened its floor
+  function showFloor(v, m) { auto = true; if (m !== mode) ui.setMode(m); ui.controls.floors.set(v); auto = false; }
+  function onSelect(id) {
+    const need = SEEN_AT[id];
+    if (need === undefined) { if (own) { const o = own; own = null; showFloor(o.level, o.mode); } }
+    else if (level < need || (level === 3 && need === 2)) { own ||= { level, mode }; showFloor(need, need === 3 ? 'studio' : own.mode); }
+  }
+  // Views into the open building for parts that lie low between the walls: [plan x, y, plan z] of the eye and the target.
+  const VIEW = { pools: [[-34, 62, 82], [0, 0, 36]], latrines: [[-36, 22, 63], [-43.9, -3, 52]], hypocaust: [[-38, 40, 96], [-6, -2, 48]], praefurnium: [[-22, 36, 100], [-3, -3, 60]] };
+  function viewOf(id) {
+    const v = VIEW[id]; if (!v) return null;
+    const [pos, target] = v.map(([x, y, z]) => new V3(x, y, z - ZC));
+    if (camera.aspect < 1) pos.sub(target).multiplyScalar(id === 'latrines' ? 1.2 : 1.7).add(target);   // phones: further back
+    return { pos, target };
+  }
   function setLevel(v) {
     level = v;
+    if (!auto) own = null;
     for (const g of lifted) g.visible = v === 0;
     cutPlanes[1].constant = v === 2 ? 1.4 : v === 3 ? -.7 : 1e5;
     updateCaps();
@@ -635,7 +661,10 @@ export function createThermae({ registry, M, t }) {
   }
   const controls = [
     { id: 'floors', type: 'range', min: 0, max: 3, step: 1, value: 0, label: 'controls.floors', format: v => t(M, `levels.${LEVELS[v]}`), set: setLevel },
-    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => { cutPlanes[0].constant = on ? 0 : 1e5; updateCaps(); } },
+    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
+      if (on && camera) cutPlanes[0].normal.x = camera.position.x < 0 ? 1 : -1;   // take away the half in front of the visitor
+      cutPlanes[0].constant = on ? 0 : 1e5; updateCaps();
+    } },
     { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: true, set: on => { peopleOn = on; people.visible = on && level < 3; } },
   ];
 
@@ -652,7 +681,7 @@ export function createThermae({ registry, M, t }) {
   }
 
   // the site (ground, streets, trees) fading into the sky: added to the stage scenery (hidden in the Studio)
-  function attach(stage) { stage.scenery.add(createSite(stage)); }
+  function attach(stage) { camera = stage.camera; stage.scenery.add(createSite(stage)); }
 
   return {
     root, waterline: { x0: 0, x1: 0, hb: [0, 0] }, floorY: H.found,
@@ -671,7 +700,7 @@ export function createThermae({ registry, M, t }) {
     shadowSize: 72,
     motion: { heave: 0, roll: 0, pitch: 0 },
     explode: false,   // the Floors control takes the building apart instead
-    controls, update() {}, anchor, attach,
+    controls, update() {}, anchor, attach, onSelect, viewOf,
     onMode: m => {   // 'studio' is shown as Underground: going there opens the service floor, leaving it closes it
       mode = m; outdoors.visible = m !== 'studio';
       if (m === 'studio' && level === 0) ui?.controls.floors.set(3);
@@ -732,7 +761,7 @@ function createSite(stage) {
   const xs = lines(-400, 400, [-75, 75], [-50.5, -46.5, 46.5, 50.5]), zs = lines(-380, 460, [-60, 110], [0, 61.2, 67.3]);
   const pos = [], idx = [], nx = xs.length;
   const under = (x, z) => Math.abs(x) < 46.5 && z > 0 && z < 61.2;
-  for (const z of zs) for (const x of xs) pos.push(x, under(x, z) ? Math.min(groundAt(z), -2) : groundAt(z), z - ZC);
+  for (const z of zs) for (const x of xs) pos.push(x, under(x, z) ? Math.min(groundAt(z) - .7, -2) : groundAt(z), z - ZC);
   for (let j = 0; j < zs.length - 1; j++) for (let i = 0; i < nx - 1; i++) {
     const a = j * nx + i, b = a + 1, c = a + nx, d = c + 1; idx.push(a, c, b, b, c, d);
   }
