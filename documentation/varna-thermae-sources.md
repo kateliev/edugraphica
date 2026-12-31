@@ -109,6 +109,10 @@ and whether the outside was plastered over are **not known**; the model leaves t
 shown plain inside, as they were faced with marble. The terrace base follows Vacheva 1985 (dressed blocks,
 courses of 0.5 m and 1 m); the length of the blocks and the tile pattern of the roofs are guesses.
 
+Covering of the vaults (2026-12-31): **not known**, no source we have describes it. The model shows tiles bedded in
+mortar straight on the curve of the barrel vaults, and waterproof mortar on the groin vaults and half-domes (owner's
+choice of look). To check: Vacheva 1989 on the vaults in *opus mixtum* (not read yet).
+
 ## Fountains and pools (Vacheva 2008, Fig. 8a)
 
 Fig. 8a is captioned "plan of the bath floor with the fountains and the *alvei* (pools) marked" and numbers

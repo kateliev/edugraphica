@@ -82,6 +82,26 @@ void egPattern(inout vec3 col, vec3 p, vec3 n) {
   float rib = egLine(u, .75, .2);
   col *= 1.0 + .14 * rib - .34 * max(egLine(u - .13, .75, .05), egLine(u + .13, .75, .05)) - .22 * egLine(s, .9, .05) * (1.0 - rib);
 }`;
+// The same tiles bedded in mortar straight on a barrel vault: the rows of cover tiles run over the curve from spring to
+// spring, the overlaps follow its arc, and a row of ridge tiles closes the crown. barrels = [{ axis, c, a0, a1, ys, r }] in
+// the mesh's own space (c = centre of the span, r = radius of the outside), so the pattern knows which vault a point is on.
+const vaultTiles = barrels => {
+  const f = v => v.toFixed(3);
+  return `${LINES}
+void egPattern(inout vec3 col, vec3 p, vec3 n) {
+  float u = 0., s = 0., R = 0.;   // u: along the vault, s: along the arc from the crown, R: radius
+  ${barrels.map(({ axis, c, a0, a1, ys, r }) => {
+    const [al, ac] = axis === 'x' ? ['p.x', 'p.z'] : ['p.z', 'p.x'];
+    return `if (${al} > ${f(Math.min(a0, a1) - .01)} && ${al} < ${f(Math.max(a0, a1) + .01)} && abs(length(vec2(${ac} - ${f(c)}, p.y - ${f(ys)})) - ${f(r)}) < .12) { u = ${al}; R = ${f(r)}; s = R * atan(${ac} - ${f(c)}, max(p.y - ${f(ys)}, 0.)); }`;
+  }).join('\n  ')}
+  float side = abs(s), rib = egLine(u, .75, .2), fade = 1.0 - smoothstep(.12, .4, max(fwidth(u) / .75, fwidth(side) / .9));
+  if (R == 0.) return;
+  float ridge = 1.0 - smoothstep(.2, .2 + fwidth(side), side);
+  col *= 1.0 + fade * .1 * (egHash(vec3(floor(u / .75), floor(s / .9), R)) - .5);   // no two tiles are fired alike
+  float tiles = 1.0 + .14 * rib - .34 * max(egLine(u - .13, .75, .05), egLine(u + .13, .75, .05)) - .22 * egLine(side, .9, .05) * (1.0 - rib);
+  col *= mix(1.0, mix(tiles, 1.1 - .25 * egLine(u, .6, .05), ridge) * (1.0 - .3 * egLine(side - .23, 100., .06)), .45);   // .45: fainter than on the sloped roofs, as the covering is not known
+}`;
+};
 
 // Plan ground height at z: the town slopes down to the south (to the sea).
 export const groundAt = z => z <= 0 ? H.street : z <= 61.2 ? H.street + (H.south - H.street) * z / 61.2 : Math.max(H.south - Math.max(0, z - 80) * .025, -9);
@@ -100,6 +120,7 @@ export function createThermae({ registry, M, t }) {
   const MAT = {
     wall: addSurfaceNoise(std('#e2cbb0'), { mottle: .45, color: .05, rough: .06, wave: 0, peel: 0 }),          // lime-plastered masonry (opus mixtum under it)
     vaultOut: addSurfaceNoise(std('#d4a183', { side: THREE.DoubleSide }), { mottle: .5, color: .06, rough: .06, wave: 0, peel: 0 }),   // the mortar skin over the vaults
+    vaultTile: addSurfaceNoise(std('#b65f43', { roughness: .85, side: THREE.DoubleSide }), { mottle: .8, color: .07, rough: .04, wave: 0, peel: 0 }),   // tiles laid on the barrel vaults
     vaultIn: std('#f2ebe0', { roughness: .95, side: THREE.DoubleSide }),                                       // plastered ceilings
     floor: std('#ebe7df', { roughness: .75, envMapIntensity: .45 }),                                           // marble (little sky in it: most floors are indoors)
     stone: addSurfaceNoise(std('#d8cdb9'), { mottle: .5, color: .05, rough: .06, wave: 0, peel: 0 }),         // dressed stone: terrace, steps, columns
@@ -119,7 +140,7 @@ export function createThermae({ registry, M, t }) {
   // (CUT FACES below); the vault shells, which are not closed, show their inside in the same colour.
   MAT.water.userData.keepColor = true;   // stays blue when the parts round it turn pale or get the highlight
   const CUT = '#b39478';
-  addCutCap(MAT.vaultOut, CUT); addCutCap(MAT.vaultIn, CUT);
+  addCutCap(MAT.vaultOut, CUT); addCutCap(MAT.vaultTile, CUT); addCutCap(MAT.vaultIn, CUT);
   // The site today (today.js): not cut by the section or the floors.
   const now = (color, o = {}, noisy = true) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .92, ...o }); return noisy ? addSurfaceNoise(m, { mottle: .5, color: .05, rough: .05, wave: 0, peel: 0 }) : m; };
   const NOW = {
@@ -285,13 +306,15 @@ export function createThermae({ registry, M, t }) {
     }
   }
 
-  // ---- vaults (shells with a plastered inside and a mortar outside)
+  // ---- vaults (shells with a plastered inside; outside tiles on the barrels, mortar on the groins and half-domes)
+  const barrels = [];   // for the tile pattern (vaultTiles)
   // Barrel vault: axis 'x' (runs east–west, span across z) or 'z'; c = plan centre of the span, half = half-span,
   // a0…a1 = extent along the axis, ys = spring, t = shell; rise = half for a round vault.
   function barrel(part, axis, c, half, a0, a1, ys, t, rise = half, ends = [true, true]) {
     const pt = (al, ang, h, r) => { const ac = c + h * Math.cos(ang), y = ys + r * Math.sin(ang); return axis === 'x' ? [al, y, ac - ZC] : [ac, y, al - ZC]; };
     put(part, 'vaultIn', 'vault', gridGeo(1, 32, (u, v) => pt(a0 + (a1 - a0) * u, Math.PI * v, half, rise), [0, -1, 0]));
-    put(part, 'vaultOut', 'vault', gridGeo(1, 32, (u, v) => pt(a0 + (a1 - a0) * u, Math.PI * v, half + t, rise + t), [0, 1, 0]));
+    put(part, 'vaultTile', 'vault', gridGeo(1, 32, (u, v) => pt(a0 + (a1 - a0) * u, Math.PI * v, half + t, rise + t), [0, 1, 0]));
+    barrels.push(axis === 'x' ? { axis, c: c - ZC, a0, a1, ys, r: half + t } : { axis, c, a0: a0 - ZC, a1: a1 - ZC, ys, r: half + t });
     [a0, a1].forEach((al, i) => {   // the shell's end faces (arch rings)
       if (!ends[i]) return;
       const sg = i ? 1 : -1, hint = axis === 'x' ? [sg * Math.sign(a1 - a0), 0, 0] : [0, 0, sg * Math.sign(a1 - a0)];
@@ -620,6 +643,7 @@ export function createThermae({ registry, M, t }) {
   /* =====================================================================
      MESHES, PARTS
      ===================================================================== */
+  addSurfacePattern(MAT.vaultTile, { key: 'vault-tiles', glsl: vaultTiles(barrels) });
   const groups = new Map(), lifted = [], roman = [];   // roman: everything of AD 200 that is not lifted by the Floors
   for (const [k, geos] of buckets) {
     const [part, mat, role] = k.split('|');
@@ -683,7 +707,7 @@ export function createThermae({ registry, M, t }) {
   // behind walls do not add up, and the drawn look inks their edges. Built when it is first asked for.
   function buildOutline() {
     const geos = [];
-    for (const [k, list] of buckets) { const [, mat] = k.split('|'); if (['wall', 'vaultOut', 'tile', 'stone'].includes(mat)) geos.push(...list); }
+    for (const [k, list] of buckets) { const [, mat] = k.split('|'); if (['wall', 'vaultOut', 'vaultTile', 'tile', 'stone'].includes(mat)) geos.push(...list); }
     const geo = mergeBufferGeometries(geos), g = new THREE.Group(), offset = { polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 };
     const depth = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ colorWrite: false, transparent: true, side: THREE.DoubleSide, ...offset }));
     const skin = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b5562f', roughness: 1, transparent: true, opacity: .36, depthWrite: false, side: THREE.DoubleSide }));
@@ -739,6 +763,9 @@ export function createThermae({ registry, M, t }) {
   // 1.4 m above the floor); the service floor (cut below the bath floor: hypocaust, furnace corridor,
   // foundations). The service floor is shown in the Studio (out on the site the ground would hide it).
   const LEVELS = ['whole', 'vaults', 'plan', 'service'];
+  // The slider runs the other way, like the building: up = the whole building, each step down takes a floor away,
+  // the bottom is the service floor. onSlider turns a level into a slider position and back.
+  const onSlider = v => LEVELS.length - 1 - v;
   let level = 0, mode = 'water', peopleOn = true, ui = null, camera = null;
   // Parts that the whole building hides open the floor where they can be seen; the visitor's own floor comes
   // back with the next part that does not need it. Moving the Floors control by hand takes over.
@@ -748,7 +775,7 @@ export function createThermae({ registry, M, t }) {
   function show(s) {
     auto = true;
     if (s.era !== era) ui.controls.era.set(s.era);
-    if (era === 'then') { if (s.mode !== mode) ui.setMode(s.mode); if (s.level !== level) ui.controls.floors.set(s.level); }
+    if (era === 'then') { if (s.mode !== mode) ui.setMode(s.mode); if (s.level !== level) ui.controls.floors.set(onSlider(s.level)); }
     auto = false;
   }
   function onSelect(id) {
@@ -775,6 +802,7 @@ export function createThermae({ registry, M, t }) {
     updateCaps();
     people.visible = peopleOn && v < 3 && era === 'then';
     if (v === 3 && mode !== 'studio') ui?.setMode('studio');
+    if (v < 3 && mode === 'studio') ui?.setMode('water');   // up from the service floor: back out on the site
   }
   const controls = [
     { id: 'era', type: 'choice', label: 'controls.era', options: [['then', 'controls.then'], ['now', 'controls.now']], value: 'then', set: v => {
@@ -782,7 +810,7 @@ export function createThermae({ registry, M, t }) {
       if (v === 'now' && mode === 'studio') { const a = auto; auto = true; ui.setMode('water'); auto = a; }
       showEra();
     } },
-    { id: 'floors', type: 'range', min: 0, max: 3, step: 1, value: 0, label: 'controls.floors', format: v => t(M, `levels.${LEVELS[v]}`), set: setLevel },
+    { id: 'floors', type: 'range', min: 0, max: LEVELS.length - 1, step: 1, value: onSlider(0), label: 'controls.floors', format: v => t(M, `levels.${LEVELS[onSlider(v)]}`), set: v => setLevel(onSlider(v)) },
     { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
       if (on && camera) cutPlanes[0].normal.x = camera.position.x < 0 ? 1 : -1;   // take away the half in front of the visitor
       cutPlanes[0].constant = on ? 0 : 1e5; updateCaps();
@@ -823,7 +851,10 @@ export function createThermae({ registry, M, t }) {
         hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' },
       // Looks: an ink-and-wash drawing (the start: nothing here is certain, and a drawing says so) and the painted model.
       palettes: [
-        { key: 'drawn', drawn: { paper: PAPER }, farGround: false, stageColor: PAPER, sunI: 1.75, hemiI: .26, exposure: .95, swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
+        { key: 'drawn', farGround: false, stageColor: PAPER, sunI: 1.925, hemiI: .208, exposure: .82,   // tuned by the owner in the dev panel (2026-12-31)
+          drawn: { paper: PAPER, ink: '#3c3c40', inkA: .68, width: 1, crease: .45, creaseA: .85, colorEdge: .5, band: .25, bands: 4, wash: .46, pool: .31,
+            grain: 1, hatch: 1.22, hatchFrom: 1, hatchGap: 5.5, offset: 0, tremor: 1.4, pressure: 1, sat: 1.5, wet: .3, fill: .51, bleed: 0, bleedPx: 6, far: [180, 700] },
+          swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
         { key: 'painted', swatch: 'linear-gradient(180deg, #6b9cc6, #d3d9d6 54%, #d4a183 56%, #b65f43)' },
       ] },
     shadowSize: 72,
@@ -833,8 +864,8 @@ export function createThermae({ registry, M, t }) {
     onMode: m => {   // 'studio' is shown as Underground: going there opens the service floor, leaving it closes it
       mode = m; outdoors.visible = m !== 'studio';
       if (m === 'studio' && era === 'now') ui?.controls.era.set('then');   // underground is a view of the Roman building
-      if (m === 'studio' && level === 0) ui?.controls.floors.set(3);
-      if (m !== 'studio' && level === 3) ui?.controls.floors.set(0);
+      if (m === 'studio' && level < 3) ui?.controls.floors.set(onSlider(3));
+      if (m !== 'studio' && level === 3) ui?.controls.floors.set(onSlider(0));
     },
     overviewKey: () => era === 'then' ? 'overview' : 'overviewToday',
     bindUI: api => { ui = api; showEra(); },
