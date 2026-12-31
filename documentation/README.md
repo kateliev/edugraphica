@@ -61,6 +61,9 @@ raw colours. The navigation bar and the footer are built by `sitenav.js`, so the
 After the Apple Human Interface Guidelines, with our own accent (orange; brick on the thermae). The rules:
 
 - Panels: `--radius` 10 px, `--pad` 20 px inside, all round (tighter only in the bars on phones).
+- Phones (`max-width: 820px` or `max-height: 500px`): one slim bar at the top (home, tabs, language), one at the bottom
+  (Parts, Info, one or two model controls, the fold button) and one line of footer. The other controls unfold from the
+  bottom bar. A control stays in the folded bar with `bar: true` in `model.controls`, or class `bar` in the page's HTML.
 - Titles are plain bold text: one font, one colour, sentence case. No capitals, no coloured letters.
 - The site mark is `edugraphica`, all lowercase; only the accent colour divides *edu* and *graphica*.
 - 3D pages: both columns have the same width (`--panel-w`) and the same height. The header row (site mark + title on

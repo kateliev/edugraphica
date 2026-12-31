@@ -12,6 +12,8 @@ import { ROOT, pickLang, loadStrings, setLang, t } from './i18n.js';
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>';
 
+const HOME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5.5v-6h-5v6H4z"/></svg>';
+
 // The site mark as HTML: one place, so every page shows the same words.
 export const siteMark = () => 'edu<b>graphica</b>';
 
@@ -54,28 +56,34 @@ export async function mountSiteNav({ site, current } = {}) {
   el.setAttribute('aria-label', t(S, 'nav.aria'));
   el.innerHTML = `
     <a class="site-mark" href="${siteHref('', lang)}" title="${esc(t(S, 'nav.home'))}">${siteMark()}</a>
+    ${tabs ? `<a class="site-home" href="${siteHref('', lang)}" aria-label="${esc(t(S, 'nav.home'))}" title="${esc(t(S, 'nav.home'))}">${HOME}</a>` : ''}
     ${tabs ? `<div class="site-tabs">${tabs}</div>` : ''}
     <label class="site-lang" title="${esc(t(S, 'ui.language'))}">${GLOBE}
       <select aria-label="${esc(t(S, 'ui.language'))}">${options}</select>
       <span class="site-lang-code" aria-hidden="true">${lang.toUpperCase()}</span>
     </label>`;
+  const cur = el.querySelector('.site-tab[aria-current]');   // very narrow phones: the tabs scroll sideways, start at the current one
+  if (cur) cur.parentElement.scrollLeft = cur.offsetLeft - cur.parentElement.offsetLeft;
   el.querySelector('select').addEventListener('change', e => setLang(e.target.value));
   return { S, W, lang };
 }
 
 // Site footer: copyright (owner's GitHub profile), domain, code and content licences, source repository, e-mail.
 // Any page with <footer id="siteFoot" class="site-foot"></footer> gets it. Words come from common.json → foot;
+// On phones it is one line: base.css hides .foot-full and shows .foot-short.
 // mountSiteNav passes its strings, a page without navigation (404) lets the footer load them.
 export async function mountSiteFoot(S) {
   const el = document.getElementById('siteFoot');
   if (!el) return;
   S ??= await loadStrings('common', pickLang());
-  const lic = (key, l) => esc(t(S, key)).replace('{l}', `<a href="${l.url}" rel="license">${esc(l.name)}</a>`);
+  const full = s => s && `<span class="foot-full">${s}</span>`;
+  const lic = (key, l) => { const [a, b = ''] = esc(t(S, key)).split('{l}');
+    return `${full(a)}<a href="${l.url}" rel="license">${full(esc(l.name))}<span class="foot-short">${esc(l.short)}</span></a>${full(b)}`; };
   const sep = '<span aria-hidden="true">·</span>';
   el.innerHTML = `<span>© <a href="${SITE.ownerUrl}" rel="author">${esc(SITE.owner)}</a></span>${sep}<span>${SITE.domain}</span>`
     + `${sep}<span>${lic('foot.code', SITE.licenses.code)}</span>${sep}<span>${lic('foot.content', SITE.licenses.content)}</span>`
     + `${sep}<a href="${SITE.repo}">GitHub</a>`
-    + `${sep}<a class="site-foot-mail" href="#"></a>`;
+    + `<span class="foot-full" aria-hidden="true">·</span><a class="site-foot-mail foot-full" href="#"></a>`;
   // the address is joined only here, and the mailto link only when the link is used
   const mail = el.querySelector('.site-foot-mail'), addr = () => SITE.contact.join('@');
   mail.textContent = addr();

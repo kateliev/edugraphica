@@ -14,8 +14,8 @@ export const SITE = {
   // Licences (see LICENSE, LICENSE-CONTENT and the README): code = all JavaScript, including the
   // procedural 3D models; content = texts, part descriptions, translations, data files, images.
   licenses: {
-    code: { name: 'PolyForm Noncommercial', url: 'https://polyformproject.org/licenses/noncommercial/1.0.0' },
-    content: { name: 'CC BY-NC-SA 4.0', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
+    code: { name: 'PolyForm Noncommercial', short: 'PolyForm NC', url: 'https://polyformproject.org/licenses/noncommercial/1.0.0' },
+    content: { name: 'CC BY-NC-SA 4.0', short: 'CC BY-NC-SA', url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/' },
   },
   // E-mail kept in two pieces so the address never appears whole in the HTML or the
   // repository; sitenav.js joins it in the browser and builds the mailto link only on use.

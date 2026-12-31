@@ -77,10 +77,6 @@
       <a class="brand-site panel" href="../">edu<b>graphica</b></a>
       <div class="brand panel">
         <h1 id="modelTitle">Thermae</h1>
-        <div class="sheet-toggles">
-          <button class="tg" data-sheet="parts" aria-expanded="false" aria-controls="parts" data-i18n="ui.parts">Parts</button>
-          <button class="tg" data-sheet="cardPanel" aria-expanded="false" aria-controls="cardPanel" data-i18n="ui.info">Info</button>
-        </div>
       </div>
     </div>
     <section class="card panel sheet" id="cardPanel" data-i18n-attr="aria-label:ui.infoAria">
@@ -96,11 +92,17 @@
       <button id="sceneStudio" aria-pressed="false" data-i18n="controls.underground">Underground</button>
     </div>
     <button class="tg" id="explode" aria-pressed="false" data-i18n="ui.explode">Explode</button>
-    <button class="tg" id="labelsBtn" aria-pressed="false" data-i18n="ui.labels">Labels</button>
+    <button class="tg bar" id="labelsBtn" aria-pressed="false" data-i18n="ui.labels">Labels</button>
     <button class="tg" id="spin" aria-pressed="false" data-i18n="ui.spin">Spin</button>
     <div class="sep"></div>
     <div class="sw" role="group" id="swatches" data-i18n-attr="aria-label:ui.colour"></div>
     <button class="tg" id="reset" data-i18n="ui.reset" data-i18n-attr="title:ui.resetTitle">Reset</button>
+    <!-- phones only: the panel buttons, and the button that unfolds the rest. Class "bar" = stays in the folded phone bar -->
+    <div class="sheet-toggles">
+      <button class="tg" data-sheet="parts" aria-expanded="false" aria-controls="parts" data-i18n="ui.parts">Parts</button>
+      <button class="tg" data-sheet="cardPanel" aria-expanded="false" aria-controls="cardPanel" data-i18n="ui.info">Info</button>
+    </div>
+    <button class="tg bar-more" id="barMore" aria-expanded="false" data-i18n-attr="aria-label:ui.more;title:ui.more"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
   </nav>
 
   <footer id="siteFoot" class="site-foot"></footer>

@@ -811,7 +811,7 @@ export function createThermae({ registry, M, t }) {
       showEra();
     } },
     { id: 'floors', type: 'range', min: 0, max: LEVELS.length - 1, step: 1, value: onSlider(0), label: 'controls.floors', format: v => t(M, `levels.${LEVELS[onSlider(v)]}`), set: v => setLevel(onSlider(v)) },
-    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
+    { id: 'section', type: 'toggle', bar: true, label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
       if (on && camera) cutPlanes[0].normal.x = camera.position.x < 0 ? 1 : -1;   // take away the half in front of the visitor
       cutPlanes[0].constant = on ? 0 : 1e5; updateCaps();
     } },

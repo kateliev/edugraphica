@@ -14,7 +14,7 @@
 //              { id, type:'range', min, max, step, value, label, format(v) → string, set(v) }
 //              { id, type:'choice', label, options:[[value, label key]…], value, set(value) }  (one of a few, not called at the start)
 //              { id, type:'toggle', label, value, set(on) }      { id, type:'button', label, run(), enabled?() }
-//              label = key in the model strings M.
+//              label = key in the model strings M. bar: true keeps a control in the folded bar on phones (room for one or two).
 //   stage:     options for createStage (scale, view, shadowMap …) — see stage.js.
 //   motion:    gentle motion on the water { heave (m), pitch, roll (rad) }; defaults suit a dinghy.
 //   shadowSize (optional): half-size in metres of the sun's shadow box (default 4).

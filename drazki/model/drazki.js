@@ -1770,7 +1770,7 @@ export function createDrazki({ registry, M, t }) {
       format: v => v === 0 ? fmt('controls.ahead') : fmt('controls.turned', { a: Math.abs(v) }),
       set: v => { train = v; mount.rotation.y = -deg(v); onFireState(); } },
     { id: 'fire', type: 'button', label: 'controls.fire', title: 'controls.fireTitle', run: fire, enabled: canFire },
-    { id: 'cutaway', type: 'toggle', label: 'controls.cutaway', title: 'controls.cutawayTitle', value: false, set: setCutaway },
+    { id: 'cutaway', type: 'toggle', bar: true, label: 'controls.cutaway', title: 'controls.cutawayTitle', value: false, set: setCutaway },
     { id: 'people', type: 'toggle', label: 'controls.people', title: 'controls.peopleTitle', value: false, set: on => { peopleOn = on; } },
   ];
   setCutaway(false);

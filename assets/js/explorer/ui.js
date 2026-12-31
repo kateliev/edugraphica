@@ -41,18 +41,23 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     }
   }
   /* ---------------- phone sheets ----------------
-     On phones the parts list and the info card are drop-down sheets of the same kind:
-     closed at start, opened by their buttons (or by choosing a part), one at a time. */
-  const PHONE = matchMedia('(max-width: 820px)');
+     On phones the parts list and the info card are sheets of the same kind, standing on the bottom bar:
+     closed at start, opened by their buttons (or by choosing a part). The bar's fold button shows the rest of
+     the controls (.toolbar.open). One of the three is open at a time. Same condition as in explorer.css. */
+  const PHONE = matchMedia('(max-width: 820px), (max-height: 500px)');
+  const toolbarEl = document.querySelector('.toolbar'), moreBtn = $('barMore');
+  const unfold = on => { toolbarEl.classList.toggle('open', on); moreBtn?.setAttribute('aria-expanded', String(on)); };
   const sheets = { parts: $('parts'), cardPanel: $('cardPanel') };
   function openSheet(id) {   // id = 'parts' | 'cardPanel' | null (close all)
+    unfold(false);
     for (const [k, el] of Object.entries(sheets)) el.classList.toggle('open', k === id);
     document.querySelectorAll('.sheet-toggles [data-sheet]').forEach(b => b.setAttribute('aria-expanded', String(b.dataset.sheet === id)));
   }
   document.querySelectorAll('.sheet-toggles [data-sheet]').forEach(b => { b.onclick = () => openSheet(sheets[b.dataset.sheet].classList.contains('open') ? null : b.dataset.sheet); });
+  if (moreBtn) moreBtn.onclick = () => { const on = !toolbarEl.classList.contains('open'); openSheet(null); unfold(on); };
   document.querySelectorAll('.sheet-close').forEach(b => { b.onclick = () => openSheet(null); });
-  // choosing a part (list, model, label): select it, and on phones show its card
-  function choose(id, focus) { select(id, focus); if (id && PHONE.matches) openSheet('cardPanel'); }
+  // choosing a part (list, model, label): select it, and on phones show its card; a tap beside the model closes everything
+  function choose(id, focus) { select(id, focus); if (PHONE.matches) openSheet(id ? 'cardPanel' : null); }
 
   /* ---------------- info card ---------------- */
   const specHtml = (rows, cls = '') => rows?.length ? `<dl class="spec ${cls}">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '';
@@ -108,27 +113,38 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     for (const o of partObjs[id] || []) box.expandByObject(o);
     if (box.isEmpty()) return;
     const c = box.getCenter(new THREE.Vector3()), r = Math.max(box.getSize(new THREE.Vector3()).length() / 2, .12 * Math.sqrt(stage.scale));
-    const dir = camera.position.clone().sub(controls.target).normalize();
+    const dir = camera.position.clone().sub(controls.target).normalize(), narrow = clamp(camera.aspect * 1.4, .5, 1);   // tall screens: fit the part to the width
     if (dir.y < .12) { dir.y = .25; dir.normalize(); }
-    moveTo(c.clone().addScaledVector(dir, clamp(r / Math.sin(deg(camera.fov / 2)) * 1.05, controls.minDistance * 1.1, controls.maxDistance * .45)), c);
+    moveTo(c.clone().addScaledVector(dir, clamp(r / Math.sin(deg(camera.fov / 2)) / narrow * 1.05, controls.minDistance * 1.1, controls.maxDistance * .45)), c);
   }
   // Home view, pulled back on tall narrow screens so the whole model fits between the header and the toolbar,
   // and on wide ones when the two columns leave less than half of the width free.
   function homeView() {
     const a = camera.aspect, rails = [...document.querySelectorAll('.rail')].reduce((s, el) => s + el.offsetWidth, 0);   // 0 on phones
     const k = a < 1 ? clamp(.95 / a, 1, 2.3) : clamp(.52 / (1 - rails / canvas.clientWidth), 1, 1.4);
-    const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the phone header is taller than the toolbar
+    const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the bars of a phone cover little
     return { pos: tg.clone().add(model.home.pos.clone().sub(model.home.target).multiplyScalar(k)), target: tg };
   }
   const resetView = () => { const h = homeView(); moveTo(h.pos, h.target); };
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
-    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); lift = -1;
     if (!userMoved && !tween) { const hv = homeView(); camera.position.copy(hv.pos); controls.target.copy(hv.target); }
   }
   addEventListener('resize', resize);
   const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  // While a sheet covers the lower part of a phone screen, the picture moves up by half of the covered height,
+  // so what the camera looks at stands in the middle of the free part.
+  let lift = 0;   // pixels now; -1 = set again (the size has changed)
+  function liftStep(dt) {
+    const w = canvas.clientWidth, h = canvas.clientHeight, el = PHONE.matches && w < h && Object.values(sheets).find(s => s.classList.contains('open'));
+    const goal = el ? Math.round((h - el.offsetTop) / 2) : 0;
+    if (lift === goal) return;
+    lift = lift < 0 || reduceMotion || Math.abs(goal - lift) < 1 ? goal : lift + (goal - lift) * Math.min(1, dt * 8);
+    if (lift) camera.setViewOffset(w, h, 0, lift, w, h); else camera.clearViewOffset();
+  }
   function tweenStep(dt) {
+    liftStep(dt);
     if (!tween) return;
     tween.t += dt / tween.dur; const k = ease(Math.min(1, tween.t));
     camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k);
@@ -136,11 +152,9 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   }
 
   /* ---------------- toolbar ---------------- */
-  // On phones the toolbar folds into rows and the footer under it may wrap; the CSS keeps
-  // the toolbar above the footer and the sheets above the toolbar with these heights.
-  const toolbarEl = document.querySelector('.toolbar'), footEl = $('siteFoot'), appEl = $('app');
+  // The CSS keeps the columns (on phones the sheets) above the toolbar with this height.
+  const appEl = $('app');
   new ResizeObserver(() => appEl.style.setProperty('--toolbar-h', `${toolbarEl.offsetHeight}px`)).observe(toolbarEl);
-  if (footEl) new ResizeObserver(() => appEl.style.setProperty('--foot-h', `${footEl.offsetHeight}px`)).observe(footEl);
   const press = (el, on) => el.setAttribute('aria-pressed', String(on));
 
   // The model's own controls go in front of the standard buttons (Explode, Labels …).
@@ -178,6 +192,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
       toolbarEl.insertBefore(b, slot);
     }
   }
+  for (const c of model.controls || []) if (c.bar) ctl[c.id].el.classList.add('bar');   // stays in the folded phone bar
   const refreshControls = () => { for (const k in ctl) ctl[k].refresh?.(); };
   refreshControls();
 
@@ -275,7 +290,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   }
   addEventListener('keydown', e => {
     if (e.target.matches('input, select')) return;
-    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') { if (PHONE.matches && Object.values(sheets).some(el => el.classList.contains('open'))) openSheet(null); else select(null); }
+    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') { if (PHONE.matches && [toolbarEl, ...Object.values(sheets)].some(el => el.classList.contains('open'))) openSheet(null); else select(null); }
   });
 
   resize();
