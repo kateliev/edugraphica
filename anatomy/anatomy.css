@@ -7,15 +7,15 @@ body.anatomy { min-height: 100%; }
 .ana-wrap > .site-nav { margin: 0 0 12px; }
 .ana-wrap > .site-foot { margin-top: 18px; }
 
-.ana-head { padding: 16px 22px 18px; margin-bottom: 14px; }
-.ana-head h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 5.5vw, 52px); line-height: .95; text-transform: uppercase; margin: 6px 0 8px; }
+.ana-head { padding: var(--pad); margin-bottom: 14px; }
+.ana-head h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 4vw, 36px); line-height: 1.15; margin: 6px 0 8px; }
 .ana-head .lead { font-size: 16px; line-height: 1.5; margin: 0; max-width: 70ch; }
 
 .ana-cols { display: grid; grid-template-columns: minmax(0, 1fr) 400px; gap: 14px; align-items: start; }
 .ana-side { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
 
 /* diagram */
-.ana-figure { padding: 12px; display: flex; flex-direction: column; align-items: center; gap: 10px; position: sticky; top: 12px; }
+.ana-figure { padding: var(--pad); display: flex; flex-direction: column; align-items: center; gap: 10px; position: sticky; top: 12px; }
 #body { display: block; width: auto; max-width: 100%; height: clamp(420px, calc(100vh - 100px), 860px); overflow: visible; touch-action: manipulation; }
 #body .paper { fill: var(--paper); }
 .ana-segs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -35,12 +35,12 @@ body.anatomy { min-height: 100%; }
 #tag .tag-bg { font-size: 7.5px; font-weight: 600; fill: var(--ink-2); }
 
 /* controls */
-.ana-ctl { padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ana-ctl { padding: var(--pad); display: flex; flex-direction: column; gap: 8px; }
 .ana-ctl .seg button { flex: 1 1 0; }
 .ana-ctl .note { margin: 0; }
 
 /* info / quiz card */
-.ana-card { padding: 14px 16px; min-height: 150px; }
+.ana-card { padding: var(--pad); min-height: 150px; }
 .ana-card p { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
 .ana-hint { color: var(--ink-2); }
 .ana-names { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -66,7 +66,7 @@ body.anatomy { min-height: 100%; }
 .ana-final { font-family: var(--font-display); font-weight: 700; font-size: 56px; color: var(--accent); line-height: 1; margin-bottom: 6px; }
 
 /* word list */
-.ana-list { padding: 12px 14px; }
+.ana-list { padding: var(--pad); }
 .ana-list h2 { margin: 0 0 8px; }
 .ana-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .ana-chip { display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); background: var(--panel-solid); border-radius: var(--radius-sm); padding: 4px 9px; cursor: pointer; line-height: 1.2; }

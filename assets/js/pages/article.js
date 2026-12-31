@@ -4,7 +4,7 @@
 // Edugraphica — story / text page renderer (any microsite). A page calls:
 //   startArticle({ site: 'drazki', ns: 'story', current: 'story', figures: { name: (el, A, lang) => {} } })
 // All text comes from <site>/i18n/<lang>/<ns>.json:
-//   { pageTitle, chip, title, titleAccent?, lead,
+//   { pageTitle, chip, title, lead,
 //     sections: [{ heading, paragraphs: [], fact?, figure? }],    figure = key into `figures`
 //     facts?: { heading, spec: [[k, v]] }, timeline?: { heading, items: [[time, text]] },
 //     cta?: { heading, text, label, href },                        href relative to the site root
@@ -20,8 +20,6 @@ export async function startArticle({ site, ns, current, figures = {} }) {
   document.documentElement.lang = lang;
   const A = await loadStrings(ns, lang, site);
   document.title = [A.pageTitle, W.name, t(S, 'site.name')].filter(Boolean).join(' · ');
-  const title = A.title || '', ai = A.titleAccent ?? -1;
-  const titleHtml = ai >= 0 && ai < title.length ? `${esc(title.slice(0, ai))}<span>${esc(title[ai])}</span>${esc(title.slice(ai + 1))}` : esc(title);
   const spec = rows => rows?.length ? `<dl class="spec">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '';
 
   const sections = (A.sections || []).map((s, i) => `
@@ -39,7 +37,7 @@ export async function startArticle({ site, ns, current, figures = {} }) {
   ].join('');
 
   document.getElementById('article').innerHTML = `
-    <header class="article-head panel"><span class="chip">${esc(A.chip)}</span><h1>${titleHtml}</h1><p class="lead">${esc(A.lead)}</p></header>
+    <header class="article-head panel"><span class="chip">${esc(A.chip)}</span><h1>${esc(A.title)}</h1><p class="lead">${esc(A.lead)}</p></header>
     <div class="article-cols"><div class="article-main">${sections}</div><aside class="article-aside">${aside}</aside></div>
     ${A.sources ? `<div class="article-sources panel"><h3>${esc(A.sources.heading)}</h3><ul>${A.sources.items.map(([l, u]) => `<li>${u ? `<a href="${esc(u)}" rel="noopener">${esc(l)}</a>` : esc(l)}</li>`).join('')}</ul></div>` : ''}`;
 

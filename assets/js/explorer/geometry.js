@@ -114,9 +114,9 @@ export function pillowGeo(lx, ly, lz, e = .42) {
   g.computeVertexNormals(); return g;
 }
 // Font stack for text printed onto models (names, decals, compass cards):
-// the site display font from tokens.css, so a font change there reaches the boats too.
+// the --font-print token of tokens.css, apart from the interface font.
 export const displayFont = () =>
-  (getComputedStyle(document.documentElement).getPropertyValue('--font-display').trim() || '"Sofia Sans Condensed", sans-serif');
+  (getComputedStyle(document.documentElement).getPropertyValue('--font-print').trim() || '"Sofia Sans Condensed", sans-serif');
 
 export function canvasTex(w, h, draw, srgb = true) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;

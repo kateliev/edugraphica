@@ -23,9 +23,8 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   const gloss = id => G?.parts?.[id]?.name || '';
 
   applyDom([M, S]);
-  // title with one accent letter (M.titleAccent = its index)
-  const title = M.title || '', ai = M.titleAccent ?? -1;
-  $('modelTitle').innerHTML = ai >= 0 && ai < title.length ? `${esc(title.slice(0, ai))}<span>${esc(title[ai])}</span>${esc(title.slice(ai + 1))}` : esc(title);
+  const title = M.title || '';
+  $('modelTitle').textContent = title;
   document.title = [M.pageTitle || title, t(S, 'site.name')].join(' · ');
   $('partCount').textContent = t(S, 'ui.partsCount', { n: parts.length });
 
@@ -113,9 +112,11 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     if (dir.y < .12) { dir.y = .25; dir.normalize(); }
     moveTo(c.clone().addScaledVector(dir, clamp(r / Math.sin(deg(camera.fov / 2)) * 1.05, controls.minDistance * 1.1, controls.maxDistance * .45)), c);
   }
-  // Home view, pulled back on tall narrow screens so the whole model fits between the header and the toolbar.
+  // Home view, pulled back on tall narrow screens so the whole model fits between the header and the toolbar,
+  // and on wide ones when the two columns leave less than half of the width free.
   function homeView() {
-    const a = camera.aspect, k = a < 1 ? clamp(.95 / a, 1, 2.3) : 1;
+    const a = camera.aspect, rails = [...document.querySelectorAll('.rail')].reduce((s, el) => s + el.offsetWidth, 0);   // 0 on phones
+    const k = a < 1 ? clamp(.95 / a, 1, 2.3) : clamp(.52 / (1 - rails / canvas.clientWidth), 1, 1.4);
     const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the phone header is taller than the toolbar
     return { pos: tg.clone().add(model.home.pos.clone().sub(model.home.target).multiplyScalar(k)), target: tg };
   }

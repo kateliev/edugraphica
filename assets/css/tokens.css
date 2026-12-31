@@ -4,27 +4,31 @@
    Cascade: tokens.css (all pages) → <microsite>/site.css (one microsite and its sub-pages)
    → an optional page stylesheet. A microsite re-themes itself by overriding these variables
    in its site.css; it never edits this file.
-   Look (inherited from youngsails.org): bright water and sky, white HUD panels,
-   signal orange as the single accent. */
+   Look: after the Apple Human Interface Guidelines. The content comes first; controls lie on
+   translucent panels, in one plain font and sentence case. Titles are bold text in one colour:
+   no capitals, no coloured letters. The accent is ours: signal orange (thermae: brick). */
 
-/* Fonts: the only place they are loaded. Sofia Sans (Lettersoup, OFL) has Bulgarian
-   Cyrillic letterforms by default; Russian forms switch on through locl for lang="ru". */
-@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,700;1,400&family=Sofia+Sans+Condensed:wght@500;600;700&display=swap");
+/* Fonts: the only place they are loaded. The interface uses the font of the visitor's system
+   (San Francisco, Segoe UI …). Bulgarian pages use Sofia Sans (Lettersoup, OFL), because most system
+   fonts do not have the Bulgarian Cyrillic letterforms. Sofia Sans Condensed is for lettering on 3D models. */
+@import url("https://fonts.googleapis.com/css2?family=Sofia+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sofia+Sans+Condensed:wght@700&display=swap");
 
 :root {
   /* colour */
   --stage: #d3e8f5;               /* page ground behind 3D scenes and content */
-  --panel: rgba(255, 255, 255, .9);
+  --panel: rgba(250, 250, 252, .82);
   --panel-solid: #ffffff;
-  --line: rgba(14, 44, 70, .13);
-  --ink: #0c2235;                 /* main text */
-  --ink-2: #4a6277;               /* secondary text */
+  --line: rgba(60, 60, 67, .18);
+  --ink: #1d1d1f;                 /* main text */
+  --ink-2: #56565b;               /* secondary text */
   --accent: #e2560f;              /* signal orange */
   --accent-ink: #ffffff;          /* text on accent */
-  --chip: #e5eff6;
-  --chip-ink: #1d4766;
+  --chip: rgba(118, 118, 128, .14);   /* grey fill: tracks, quiet buttons, blocks inside a panel */
+  --chip-ink: #1d1d1f;
+  --chip-hover: rgba(118, 118, 128, .26);
+  --thumb: #ffffff;               /* the current segment of a segmented control */
   --sea: #0f5f86;
-  --shadow: 0 10px 30px rgba(8, 32, 54, .16);
+  --shadow: 0 8px 28px rgba(0, 0, 0, .14), 0 0 1px rgba(0, 0, 0, .2);
 
   /* semantic colours (quizzes, notes) */
   --ok: #1f9d55;
@@ -33,32 +37,38 @@
 
 
   /* type */
-  --font-display: "Sofia Sans Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
-  --font-body: "Sofia Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-body);   /* titles: the same font, bold */
+  --font-print: "Sofia Sans Condensed", "Arial Narrow", sans-serif;   /* lettering on 3D models */
   --fs-body: 14px;
   --fs-small: 12.5px;
-  --fs-h1: 40px;
-  --fs-h2: 34px;
+  --fs-h1: 20px;                  /* site mark and model title */
+  --fs-h2: 22px;
 
   /* shape and space */
-  --radius: 14px;
-  --radius-sm: 9px;
+  --radius: 10px;                 /* panels */
+  --radius-sm: 8px;               /* blocks and rows inside a panel */
+  --pad: 20px;                    /* inside every panel, all round */
   --gutter: 16px;
 }
 
+:root:lang(bg) { --font-body: "Sofia Sans", system-ui, sans-serif; }
+
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --stage: #0b1824; --panel: rgba(11, 24, 37, .88); --panel-solid: #0f1f2e; --line: rgba(180, 214, 240, .14);
-    --ink: #e6f0f8; --ink-2: #9db3c6; --accent: #ff7a33; --accent-ink: #1d0a00; --chip: #16304a; --chip-ink: #bfe0f7;
-    --sea: #5fb7e0; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+    --stage: #0b1824; --panel: rgba(30, 30, 32, .82); --panel-solid: #2c2c2e; --line: rgba(235, 235, 245, .18);
+    --ink: #f5f5f7; --ink-2: #b4b4b9; --accent: #ff7a33; --accent-ink: #1d0a00; --chip: rgba(118, 118, 128, .28); --chip-ink: #f5f5f7;
+    --chip-hover: rgba(118, 118, 128, .45); --thumb: #636366;
+    --sea: #5fb7e0; --shadow: 0 8px 28px rgba(0, 0, 0, .45), 0 0 1px rgba(255, 255, 255, .3);
     --ok: #4cc584; --warn: #f0b429; --danger: #ff6b6b;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --stage: #0b1824; --panel: rgba(11, 24, 37, .88); --panel-solid: #0f1f2e; --line: rgba(180, 214, 240, .14);
-  --ink: #e6f0f8; --ink-2: #9db3c6; --accent: #ff7a33; --accent-ink: #1d0a00; --chip: #16304a; --chip-ink: #bfe0f7;
-  --sea: #5fb7e0; --shadow: 0 10px 30px rgba(0, 0, 0, .45);
+  --stage: #0b1824; --panel: rgba(30, 30, 32, .82); --panel-solid: #2c2c2e; --line: rgba(235, 235, 245, .18);
+  --ink: #f5f5f7; --ink-2: #b4b4b9; --accent: #ff7a33; --accent-ink: #1d0a00; --chip: rgba(118, 118, 128, .28); --chip-ink: #f5f5f7;
+    --chip-hover: rgba(118, 118, 128, .45); --thumb: #636366;
+  --sea: #5fb7e0; --shadow: 0 8px 28px rgba(0, 0, 0, .45), 0 0 1px rgba(255, 255, 255, .3);
   --ok: #4cc584; --warn: #f0b429; --danger: #ff6b6b;
   color-scheme: dark;
 }

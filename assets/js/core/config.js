@@ -6,7 +6,7 @@
 // and the list of microsites with their pages (used by the landing page and the navigation).
 
 export const SITE = {
-  name: 'Edugraphica',
+  name: 'edugraphica',
   domain: 'edugraphica.org',
   repo: 'https://github.com/kateliev/edugraphica',
   owner: 'Vassil Kateliev',

@@ -1,41 +1,18 @@
 /*! edugraphica.org · © 2026 Vassil Kateliev
  *  PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
  *  Commercial use requires permission. See README for permitted uses. */
+// Retired 2026-12-31: Apple HIG became the look of the site (tokens.css, base.css). Nothing loads this file; to
+// bring the tab back: import uiTab in explorer/devtools.js and add panel.addTab(uiTab()).
 // Edugraphica — the UI tab of the developer panel (core/devpanel.js): a glimpse of other page styles, not
 // a theme editor. It works on the design tokens of assets/css/tokens.css, so it fits any edugraphica page:
-//   style  — Current (the site as it is) or Metro (after Microsoft's Metro: flat, square, solid panels,
-//            no blur or shadows, Segoe UI, light lowercase headings, a blue accent);
+//   style  — Current (the site as it is) or one of core/devstyles.js: Metro, Neumorphism, Apple HIG,
+//            Glassmorphism;
 //   theme  — auto, light or dark (the site's data-theme);
 //   fields — accent, panel colour and opacity, text colour, corner radius, display and body font.
-// Fields are set on <html> as inline variables, so they act on top of either style; Reset clears them.
+// Fields are set on <html> as inline variables, so they act on top of any style; Reset clears them.
 // Nothing is kept: a reload shows the site as it is (Save in the panel keeps a set).
 
-const METRO = `
-:root[data-ui="metro"] {
-  --radius: 0px; --radius-sm: 0px; --shadow: none;
-  --font-display: "Segoe UI", "Selawik", system-ui, sans-serif; --font-body: "Segoe UI", "Selawik", system-ui, sans-serif;
-  --panel: #ffffff; --panel-solid: #ffffff; --line: rgba(0, 0, 0, .08); --ink: #111111; --ink-2: #5d5d5d;
-  --accent: #0078d7; --accent-ink: #ffffff; --chip: #f0f0f0; --chip-ink: #111111;
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-ui="metro"]:not([data-theme="light"]) { --panel: #1f1f1f; --panel-solid: #2b2b2b; --line: rgba(255, 255, 255, .08);
-    --ink: #ffffff; --ink-2: #a6a6a6; --accent: #2b88d8; --chip: #2b2b2b; --chip-ink: #ffffff; }
-}
-:root[data-ui="metro"][data-theme="dark"] { --panel: #1f1f1f; --panel-solid: #2b2b2b; --line: rgba(255, 255, 255, .08);
-  --ink: #ffffff; --ink-2: #a6a6a6; --accent: #2b88d8; --chip: #2b2b2b; --chip-ink: #ffffff; }
-/* flat and square everywhere on the page (not in the developer panel) */
-:root[data-ui="metro"] :where(body *):not(.dp, .dp *, .dp-handle) { border-radius: var(--radius) !important; box-shadow: none !important; }
-:root[data-ui="metro"] .panel { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: transparent; }
-/* light lowercase headings, plain small labels */
-:root[data-ui="metro"] .brand h1, :root[data-ui="metro"] .card h2, :root[data-ui="metro"] .parts header h2 {
-  font-weight: 300; text-transform: lowercase; letter-spacing: 0; }
-:root[data-ui="metro"] .eyebrow-label, :root[data-ui="metro"] .chip, :root[data-ui="metro"] .brand-site, :root[data-ui="metro"] .site-tab {
-  letter-spacing: .02em; text-transform: lowercase; font-weight: 600; }
-:root[data-ui="metro"] .site-lang { white-space: nowrap; flex-shrink: 0; }
-/* pressed = a solid accent tile */
-:root[data-ui="metro"] .tg[aria-pressed="true"], :root[data-ui="metro"] .seg button[aria-pressed="true"] {
-  background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-`;
+import { STYLES, styleSheet } from './devstyles.js';
 
 // the fields: CSS variable, label, kind
 const FIELDS = [['--accent', 'accent', 'color'], ['--panel-solid', 'panel', 'color'], ['--ink', 'text', 'color']];
@@ -45,7 +22,7 @@ const FONTS = [['', '(style default)'], ['"Sofia Sans Condensed", sans-serif', '
 
 export function uiTab() {
   const root = document.documentElement, css = getComputedStyle(root);
-  if (!document.getElementById('eg-ui-metro')) document.head.append(Object.assign(document.createElement('style'), { id: 'eg-ui-metro', textContent: METRO }));
+  if (!document.getElementById('eg-ui-styles')) document.head.append(Object.assign(document.createElement('style'), { id: 'eg-ui-styles', textContent: styleSheet() }));
   const own = {};   // the fields set here: variable → value
   const put = (k, v) => { if (v === '' || v == null) { delete own[k]; root.style.removeProperty(k); } else { own[k] = v; root.style.setProperty(k, v); } };
   const read = k => css.getPropertyValue(k).trim();
@@ -67,11 +44,12 @@ export function uiTab() {
   }
   const radius = () => parseFloat(read('--radius')) || 0;
   const style = () => root.dataset.ui || 'current';
+  const setStyle = id => { if (STYLES.some(s => s.id === id)) root.dataset.ui = id; else delete root.dataset.ui; };
   const fontOf = k => own[k] ?? '';
 
   function apply(o) {   // a set from export()
     for (const k of Object.keys(own)) put(k, '');
-    if (o.style === 'metro') root.dataset.ui = 'metro'; else delete root.dataset.ui;
+    setStyle(o.style);
     if (o.theme === 'light' || o.theme === 'dark') root.dataset.theme = o.theme; else delete root.dataset.theme;
     for (const [k, v] of Object.entries(o.vars || {})) put(k, v);
   }
@@ -80,9 +58,8 @@ export function uiTab() {
     id: 'ui', label: 'UI',
     controls: [
       { type: 'buttons', label: 'Style', items: [
-        { label: 'Current', title: 'The site as it is', run: () => { delete root.dataset.ui; }, active: () => style() === 'current' },
-        { label: 'Metro', title: 'After Microsoft Metro: flat, square, solid, Segoe UI', run: () => { root.dataset.ui = 'metro'; }, active: () => style() === 'metro' },
-      ] },
+        { id: 'current', label: 'Current', title: 'The site as it is' }, ...STYLES,
+      ].map(({ id, label, title }) => ({ label, title, run: () => setStyle(id), active: () => style() === id })) },
       { type: 'select', label: 'theme', options: [['auto', 'auto (system)'], ['light'], ['dark']],
         get: () => root.dataset.theme || 'auto', set: v => { if (v === 'auto') delete root.dataset.theme; else root.dataset.theme = v; } },
       { type: 'heading', label: 'Fields' },

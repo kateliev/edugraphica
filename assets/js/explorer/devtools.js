@@ -7,11 +7,9 @@
 //   Graphics — the look (stage palettes), presets of the drawn look, every drawn setting as a slider,
 //              light and surface. Its settings (the current look as a palette entry for the model, with
 //              every drawn setting) can be copied, saved, downloaded and loaded again (devpanel.js).
-//   UI       — a glimpse of other page styles (core/devui.js: Current / Metro, theme, a few fields).
 //   Info     — frame rate, draw calls, shaders, the camera (Copy camera gives a home view).
 // Changes are live; a reload starts again from the page's own looks (load a saved set to go back to it).
 import { createDevPanel } from '../core/devpanel.js';
-import { uiTab } from '../core/devui.js';
 import { DRAWN, DRAWN_PRESETS } from './drawn.js';
 import { SURFACE_NOISE } from './surface.js';
 
@@ -120,7 +118,6 @@ export function mountDevTools(E) {
     },
   });
 
-  panel.addTab(uiTab());
 
   // ---- Info: frame rate and the renderer's counters, the camera
   let frames = 0, fps = 0, t0 = performance.now();

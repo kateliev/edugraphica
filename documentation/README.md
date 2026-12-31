@@ -53,6 +53,18 @@ To change the look of **everything**, edit the tokens. To change **one microsite
 accent colour), override tokens in its `site.css`. Pages never restyle shared components and never use
 raw colours. The navigation bar and the footer are built by `sitenav.js`, so they are the same everywhere.
 
+### The look
+
+After the Apple Human Interface Guidelines, with our own accent (orange; brick on the thermae). The rules:
+
+- Panels: `--radius` 10 px, `--pad` 20 px inside, all round (tighter only in the bars on phones).
+- Titles are plain bold text: one font, one colour, sentence case. No capitals, no coloured letters.
+- The site mark is `edugraphica`, all lowercase; only the accent colour divides *edu* and *graphica*.
+- 3D pages: both columns have the same width (`--panel-w`) and the same height. The header row (site mark + title on
+  the left, navigation on the right) is as wide as its column and `--head-h` high on both sides.
+- Font: the visitor's system font; Bulgarian pages use Sofia Sans for its Bulgarian letterforms.
+- The UI tab of the developer panel, where other styles were tried (`devui.js`, `devstyles.js`), is retired: nothing loads it.
+
 ## Text and languages
 
 - All visible text is in JSON. English is the source and the fallback; a missing Bulgarian string shows in English.
@@ -127,11 +139,6 @@ The backtick key (`` ` ``) or the DEV button shows and hides it.
   look with that key.
 - **Colour bleed** (`bleed`, `bleedPx` in drawn.js): the wash runs out under the ink into the next wash,
   darker colour into lighter, further in some places than others; the lines do not move.
-- **UI** (`assets/js/core/devui.js`, usable on any edugraphica page): a glimpse of other page styles, not a
-  theme editor. Style Current or Metro (after Microsoft Metro: flat, square, solid panels, no blur or shadows,
-  Segoe UI, light lowercase headings, a blue accent; in `:root[data-ui="metro"]` rules), theme auto / light /
-  dark, and a few fields on top (accent, panel colour and opacity, text colour, corners, display and body
-  font) set as inline variables on `<html>`. Reset clears the fields; a reload shows the site as it is.
 - **Info**: frame rate, draw calls, triangles, shaders, buffer size, a pixel-ratio switch, the camera
   (its settings are a `home` view and the field of view; loading one moves the camera there).
 Changes are live; a reload starts from the page's own looks again. The stage's `tune({ …palette keys })` applies them; it makes the sky
