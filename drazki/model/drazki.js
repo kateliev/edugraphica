@@ -311,6 +311,30 @@ export function createDrazki({ registry, M, t }) {
     add(root, 'stem', tube(new THREE.CatmullRomCurve3(pts, false, 'centripetal', .4), .055, MAT.grey, 60));
   }
 
+  // Rubbing strake: a stout timber along each side just above the waterline, painted like the hull, with iron
+  // caps at its ends (French midship section: 0.40 m above the waterline; its length from museum-ship photos).
+  {
+    const ST0 = 4.3, ST1 = 31.5, Y = .45, H = .045, T = .1, g = new THREE.Group();
+    // a bar of rectangular section swept along the hull side, its outer corners a little rounded
+    const SEC = [[-.02, -H], [T - .02, -H], [T, -H + .02], [T, H - .02], [T - .02, H], [-.02, H]];
+    const bar = (xa0, xa1, side, grow = 0) => {
+      const n = Math.max(2, Math.ceil((xa1 - xa0) / .3)), pos = [], idx = [], m = SEC.length;
+      for (let i = 0; i <= n; i++) {
+        const xa = xa0 + (xa1 - xa0) * i / n, z = hb(xa, Y), nr = hullNormal(xa, Y, side), l = Math.hypot(nr.x, nr.z);
+        for (const [o, h] of SEC) { const k = o > 0 ? o + grow : o; pos.push(X(xa) + nr.x / l * k, Y + h + Math.sign(h) * grow, side * z + nr.z / l * k); }
+      }
+      const tri = (a, b, c) => (side > 0 ? idx.push(a, b, c) : idx.push(a, c, b));
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const a = i * m + j, b = i * m + (j + 1) % m, c = a + m, d = b + m; tri(a, c, b); tri(b, c, d); }
+      for (let j = 1; j < m - 1; j++) { tri(0, j, j + 1); tri(n * m, n * m + j + 1, n * m + j); }
+      const q = new THREE.BufferGeometry(); q.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); q.setIndex(idx);
+      const f = q.toNonIndexed(); f.computeVertexNormals(); return f;   // flat faces: crisp edges
+    };
+    for (const s of [1, -1]) g.add(group(   // one child per side: they explode apart
+      mesh(bar(ST0, FC, s), cutMat(MAT.grey.clone(), 'main')), mesh(bar(FC, ST1, s), cutMat(MAT.grey.clone(), 'fwd')),
+      mesh(bar(ST0 - .02, ST0 + .1, s, .012), cutMat(MAT.iron.clone(), 'main')), mesh(bar(ST1 - .1, ST1 + .02, s, .012), cutMat(MAT.iron.clone(), 'fwd'))));
+    add(root, 'strake', g);
+  }
+
   // Bridge wings: two platforms of perforated steel plate, one on each side of the conning tower and the
   // forecastle, level with the top of the forecastle (CAD reconstruction, Draganov 2025; owner's notes).
   // They start flush with the back of the tower and keep their width forward; the outer edge stands out
@@ -544,6 +568,8 @@ export function createDrazki({ registry, M, t }) {
     g.add(mesh(tf(new THREE.CircleGeometry(FUN_R - .01, 32), [0, .3, 0], [-Math.PI / 2, 0, 0]), MAT.void));            // the uptake goes on down to the boiler: dark
     g.add(mesh(tf(new THREE.TorusGeometry(FUN_R, .025, 8, 40), [0, h, 0], [Math.PI / 2, 0, 0]), MAT.black));
     g.add(mesh(tf(new THREE.CylinderGeometry(FUN_R + .05, FUN_R + .16, .16, 32), [0, .07, 0]), MAT.grey));   // flared base
+    // Drazki's mark: two white lines round the second funnel (Vimpel; museum ship)
+    if (f.id === 'aft') for (const y of [h - .34, h - .5]) g.add(mesh(tf(new THREE.CylinderGeometry(FUN_R + .005, FUN_R + .005, .07, 40, 1, true), [0, y, 0]), MAT.white));
     // steam pipe up the back, whistle on the forward funnel
     g.add(mesh(cylGeo(new V3(-FUN_R - .07, .1, .12), new V3(-FUN_R - .07, h - .05, .12), .035, 10), MAT.copper));
     if (f.id === 'fwd') {
@@ -726,15 +752,15 @@ export function createDrazki({ registry, M, t }) {
     g.add(mesh(tf(new THREE.BoxGeometry(.4, .3, .45), [X(10.05), SHAFT0.y + .02, 0]), MAT.engine));   // thrust block
     add(root, 'shaft', g);
   }
-  // Propeller: three bronze blades, about 1.8 m across.
+  // Propeller: four bronze blades, about 1.8 m across (Fig. 2 shows an opposite pair; a Bulgarian history says four).
   const prop = new THREE.Group();
   {
     prop.position.set(X(PROP.xa), PROP.y, 0);
     const hub = new THREE.LatheGeometry([[0, -.2], [.14, -.16], [.16, .05], [.12, .2], [0, .32]].map(([a, b]) => new THREE.Vector2(a, b)), 20);
     hub.rotateZ(Math.PI / 2); prop.add(mesh(hub, MAT.bronze));
     const blades = [], R = .9, P = 1.9;
-    for (let k = 0; k < 3; k++) {
-      const psi = k * Math.PI * 2 / 3;
+    for (let k = 0; k < 4; k++) {
+      const psi = k * Math.PI / 2;
       blades.push((() => {
         const nu = 10, nv = 6, pos = [], idx = [];
         for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) {
@@ -779,6 +805,16 @@ export function createDrazki({ registry, M, t }) {
     }
     frame.push(tube(new THREE.CatmullRomCurve3(GUARD.map(([x, y]) => new V3(X(x), y, 0)), false, 'centripetal'), .05, MAT.red, 80).geometry);   // propeller guard
     add(root, 'rudder', mesh(mergeGeos(frame), MAT.red));
+  }
+  // Bow rudder (builder's drawing, Fig. 2; museum ship): a small plate under the forefoot, upright at its after
+  // edge and cut away forward. Its stock runs up into a narrow trunk, into which the plate could be drawn.
+  {
+    const a = 34.05, f = 35.45, foot = -1.52, g = new THREE.Group(), sh = new THREE.Shape();
+    sh.moveTo(X(a), KEEL(a) + .06); sh.lineTo(X(a), foot + .05); sh.quadraticCurveTo(X(a), foot, X(a + .05), foot);
+    sh.lineTo(X(a + .9), foot); sh.lineTo(X(f), KEEL(f) + .06); sh.closePath();
+    const pg = new THREE.ExtrudeGeometry(sh, { depth: .03, bevelEnabled: true, bevelThickness: .015, bevelSize: .012, bevelSegments: 2 });
+    pg.translate(0, 0, -.015); g.add(mesh(pg, MAT.red));
+    add(root, 'bowRudder', g);
   }
 
   /* =====================================================================
@@ -855,18 +891,23 @@ export function createDrazki({ registry, M, t }) {
     g.add(mesh(tf(new THREE.TorusGeometry(.13, .016, 6, 20), [X(32.46), y, 0], [0, Math.PI / 2, 0]), MAT.brass));
     add(root, 'bowTube', g);
   }
-  // Bow spar: a short pole over the bow tube, ending in a ball of chain (a fender for the bow).
+  // Bow spar: a short pole over the bow tube, ending in a pad of woven rope (a fender for the bow; museum ship).
   {
     const g = new THREE.Group(), a = new V3(X(36.7), TOP(36.7) + .1, 0), b = new V3(X(40.1), TOP(38) - .02, 0);
     g.add(mesh(cylGeo(a, b, .065, 14, .05), MAT.grey));
     for (const xa of [36.85, 37.6]) g.add(mesh(cylGeo(new V3(X(xa), deckY(xa, 0) - .03, 0), a.clone().lerp(b, (xa - 36.7) / 3.4), .045, 10), MAT.grey));   // crutches
-    const links = [], c = b.clone().add(new V3(.12, -.04, 0));
-    for (let i = 0; i < 46; i++) {
-      const d = new V3(rnd() - .5, rnd() - .5, rnd() - .5).normalize(), q = new THREE.Quaternion().setFromUnitVectors(new V3(0, 0, 1), d).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 0, 1), rnd() * Math.PI));
-      const lg = new THREE.TorusGeometry(.045, .014, 5, 10); lg.scale(1.5, 1, 1); lg.applyMatrix4(M4.compose(c.clone().addScaledVector(d, .14 + rnd() * .04), q, new V3(1, 1, 1))); links.push(lg);
+    // the pad: a pear of rope over the end of the pole, strands wound both ways
+    const PADL = .62, dir = b.clone().sub(a).normalize(), p0 = b.clone().addScaledVector(dir, -PADL + .12), rope = [];
+    const padR = u => .055 + .085 * Math.sin(Math.PI * Math.min(1, .08 + u * .72) ** 1.6) * (u > .85 ? Math.sqrt(Math.max(0, 1 - ((u - .85) / .15) ** 2)) : 1);
+    const qd = new THREE.Quaternion().setFromUnitVectors(UP, dir);
+    const at = (u, an, o = 0) => new V3(Math.cos(an) * (padR(u) + o), u * PADL, Math.sin(an) * (padR(u) + o)).applyQuaternion(qd).add(p0);
+    const core = new THREE.LatheGeometry([...Array(17)].map((_, i) => new THREE.Vector2(i === 16 ? 0 : padR(i / 16), i / 16 * PADL)), 20);
+    core.applyQuaternion(qd); core.translate(p0.x, p0.y, p0.z); rope.push(core);
+    for (const w of [1, -1]) for (let k = 0; k < 9; k++) {
+      const pts = [...Array(25)].map((_, i) => { const u = Math.sin(i / 24 * Math.PI / 2); return at(u, k / 9 * Math.PI * 2 + w * u * 3.6, .004); });   // closer together towards the tip
+      rope.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, .011, 5));
     }
-    links.push(tf(new THREE.SphereGeometry(.14, 14, 10), c.toArray()));
-    g.add(mesh(mergeGeos(links), MAT.iron));
+    g.add(mesh(mergeGeos(rope), MAT.canvas));
     add(root, 'bowSpar', g);
   }
   // Spare torpedo on deck, ready to load.
@@ -1793,6 +1834,7 @@ export function createDrazki({ registry, M, t }) {
     ensign: () => new V3(X(STAFF.xa) - .745, STAFF.y + STAFF.staff - .48, 0),
     nameplate: () => onHull(35.25, 1.36, 1, .05).p,
     bulkheads: () => new V3(X(9.6), .3, .6),
+    strake: () => onHull(20, .45, 1, .12).p,
     twinTubes: () => new V3(mount.position.x, mount.position.y + 1.4, 0),
     foreGun: () => GUNS[0].gun.position.clone().add(new V3(0, 1.15, 0)),
     torpedo: () => new V3(X(8.1), deckY(8.1, 1.12) + .55, 1.12),

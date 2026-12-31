@@ -8,7 +8,7 @@ turn, take apart and explore part by part, plus the story around it. For young p
 ## Topics
 
 - **[Drazki](drazki/)** — the Bulgarian torpedo boat *Дръзки* (Schneider et Cie, 1907–1908).
-  A 3D model built from the original builder's drawing, with 46 selectable parts: hull, boilers,
+  A 3D model built from the original builder's drawing, with 48 selectable parts: hull, boilers,
   triple-expansion engine, torpedo tubes, guns, conning tower, crew quarters and more. Set the speed
   (smoke, wake, engine and propeller move), turn the twin torpedo tube and fire, or open the cutaway
   to look inside like the museum's cutaway model. A history page follows the ship from the order

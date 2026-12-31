@@ -17,6 +17,7 @@ export const PARTS = [
   { id: 'forecastle', group: 'hull', off: [0, 1.6, 0], spread: 0, label: true },
   { id: 'deck', group: 'hull', off: [0, 1.0, 0], spread: 0 },
   { id: 'stem', group: 'hull', off: [1.4, 0, 0] },
+  { id: 'strake', group: 'hull', off: [0, 0, .7], spread: 0, split: true },
   { id: 'breakwater', group: 'hull', off: [.6, 2.8, 1.8], split: true },
   { id: 'bulkheads', group: 'hull', off: [0, 0, 0], spread: 0, inside: true, label: true },
   { id: 'portholes', group: 'hull', off: [0, 0, 0], spread: 0 },
@@ -29,6 +30,7 @@ export const PARTS = [
   { id: 'shaft', group: 'machinery', off: [0, -1.6, 0], label: true },
   { id: 'propeller', group: 'machinery', off: [-2.4, -1.2, 0], label: true },
   { id: 'rudder', group: 'machinery', off: [-3, 0, 0], label: true },
+  { id: 'bowRudder', group: 'machinery', off: [0, -1.4, 0] },
   { id: 'funnels', group: 'machinery', off: [0, 5.5, 0], spread: 3, label: true },   // the two funnels also part from each other
   { id: 'shellHole', group: 'machinery', off: [0, 0, 0], spread: 0, parent: 'funnels', sub: true, label: true },   // moves with its funnel
   { id: 'ventilators', group: 'machinery', off: [0, 3.2, 2.0] },
