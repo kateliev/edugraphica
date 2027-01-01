@@ -24,5 +24,6 @@ export const PARTS = [
   { id: 'vaults', group: 'structure', label: true },
   { id: 'benches', group: 'structure', label: true },
   { id: 'roof', group: 'structure', label: true },
+  { id: 'church', group: 'place', label: true },
   { id: 'monastery', group: 'place', label: true },
 ];

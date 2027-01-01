@@ -1,0 +1,159 @@
+/*! edugraphica.org · © 2026 Vassil Kateliev
+ *  PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
+ *  Commercial use requires permission. See README for permitted uses. */
+// The other buildings of the monastery at Karaach Teke, at full height. Called by scriptorium.js, which lends its tools.
+// Known: where the walls stand (the sketch in monastery.js) and what the excavators write about them (Popkonstantinov and
+// Kostova 2008). Every height, roof, window and piece of furniture is a reconstruction, mostly after other monasteries.
+// Plan metres as in scriptorium.js. The plan lines run almost along the axes, so the buildings are set exactly along them.
+// Roles (what the Floors control takes off): roof → upper → vault → base.
+import * as THREE from 'three';
+import { V3 } from '../../assets/js/explorer/geometry.js';
+
+// rooms with plastered walls, up to height y: boxes [y, x0, x1, z0, z1] or circles [y, x, z, radius]; a little larger than the room
+export const INSIDE = [];
+const CH = { x: 43.2, z: 17.9, r: 2.1, f: .3 };   // church: middle of the dome, half the square under it, floor
+export const CHURCH_INSIDE = [[4.9, 34.9, 41.3, 14.6, 21.2], [7.3, CH.x - 2.2, CH.x + 2.2, CH.z - 2.2, CH.z + 2.2], [10, CH.x, CH.z, 1.95], [5.3, CH.x, CH.z - 3, 1.95], [5.3, CH.x, CH.z + 3, 1.95], [5.3, CH.x + 3, CH.z, 1.95]];
+
+export function createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFrame, closedBook, openBook, stool, groundAt }) {
+  const RAD = Math.PI / 180;
+  let seed = 7; const rand = () => (seed = (seed * 16807) % 2147483647) / 2147483647;   // own numbers: the scriptorium's shelves keep theirs
+
+  /* ============================== TOOLS ============================== */
+  // faces with given normals; each quad is turned so that it looks along its normal
+  function faces(list) {
+    const pos = [], nor = [], a = new V3(), b = new V3();
+    for (const [P, N] of list) {
+      const flat = Array.isArray(N[0]) ? N : P.map(() => N);
+      a.set(...P[1]).sub(b.set(...P[0])); const c = new V3(...P[2]).sub(b), ok = a.cross(c).dot(new V3(...flat[0]).add(new V3(...flat[2]))) > 0;
+      for (const t of P.length === 4 ? [[0, 1, 2], [0, 2, 3]] : [[0, 1, 2]]) for (const i of ok ? t : [t[0], t[2], t[1]]) { pos.push(...P[i]); nor.push(...flat[i]); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+    return g;
+  }
+  // slab under a sloping roof face: 4 (or 3) top corners [x, y, z] in the plan, thickness straight down
+  function slab(part, mat, role, pts, th = .18) {
+    const T = pts.map(([x, y, z]) => [x - XC, y, z - ZC]), L = T.map(([x, y, z]) => [x, y - th, z]), n = new V3(...T[1]).sub(new V3(...T[0])).cross(new V3(...T[2]).sub(new V3(...T[0]))).normalize(), c = new V3();
+    if (n.y < 0) n.negate(); for (const p of T) c.add(new V3(...p).divideScalar(T.length));
+    const N = n.toArray(), list = [[T, N], [L, N.map(v => -v)]];
+    for (let i = 0; i < T.length; i++) { const j = (i + 1) % T.length, d = new V3(...T[j]).sub(new V3(...T[i])), m = new V3(d.z, 0, -d.x).normalize(), mid = new V3(...T[i]).add(new V3(...T[j])).multiplyScalar(.5).sub(c); if (m.dot(mid) < 0) m.negate(); list.push([[T[i], T[j], L[j], L[i]], m.toArray()]); }
+    put(part, mat, role, faces(list));
+  }
+  // piece of a round wall; angles in degrees, clockwise from east; y0 may be [at a0, at a1] for one straight slice under an arch
+  function sector(part, mat, role, cx, cz, r0, r1, a0, a1, y0, y1) {
+    const [ya, yb] = y0.length ? y0 : [y0, y0], n = Math.max(1, Math.ceil((a1 - a0) / 7.5)), list = [], P = (r, a, y) => [cx - XC + r * Math.cos(a * RAD), y, cz - ZC + r * Math.sin(a * RAD)], R = (a, s) => [s * Math.cos(a * RAD), 0, s * Math.sin(a * RAD)];
+    for (let i = 0; i < n; i++) {
+      const a = a0 + (a1 - a0) * i / n, b = a0 + (a1 - a0) * (i + 1) / n;
+      for (const [r, s] of [[r1, 1], [r0, -1]]) list.push([[P(r, a, ya), P(r, b, yb), P(r, b, y1), P(r, a, y1)], [R(a, s), R(b, s), R(b, s), R(a, s)]]);
+      for (const [y, z, s] of [[y1, y1, 1], [ya, yb, -1]]) list.push([[P(r0, a, y), P(r0, b, z), P(r1, b, z), P(r1, a, y)], [0, s, 0]]);
+    }
+    if (a1 - a0 < 360) for (const [a, s, y] of [[a0, 1, ya], [a1, -1, yb]]) list.push([[P(r0, a, y), P(r1, a, y), P(r1, a, y1), P(r0, a, y1)], [s * Math.sin(a * RAD), 0, -s * Math.cos(a * RAD)]]);
+    put(part, mat, role, faces(list));
+  }
+  // round wall on its middle radius with arched windows: [{ a: middle (degrees), w, y, h }]
+  function roundWall(part, mat, role, cx, cz, r, th, a0, a1, y0, y1, holes = []) {
+    const S = (a, b, lo, hi) => b - a > .01 && sector(part, mat, role, cx, cz, r - th / 2, r + th / 2, a, b, lo, hi);
+    let from = a0;
+    for (const { a, w, y, h } of holes) {
+      const half = w / 2 / r / RAD, n = 10, top = i => y + h + w / 2 * Math.sqrt(Math.max(0, 1 - (i / n * 2 - 1) ** 2));
+      S(from, a - half, y0, y1); if (y > y0) S(a - half, a + half, y0, y);
+      for (let i = 0; i < n; i++) S(a - half + 2 * half * i / n, a - half + 2 * half * (i + 1) / n, [top(i), top(i + 1)], y1);
+      from = a + half;
+    }
+    S(from, a1, y0, y1);
+  }
+  // roof with two slopes: ridge along 'x' or 'z', from a to b; c: the ridge line, half: to the wall face, yw: top of the wall. Returns the ridge height
+  function gable(part, axis, a, b, c, half, yw, over = .5, slope = .45) {
+    const e = half + over, yE = yw + .12 - over * slope, yR = yw + .12 + half * slope, th = .18, o = axis === 'x' ? zs : q => q;
+    for (const s of [-1, 1]) prism(part, 'tile', 'roof', axis, o([[c, yR], [c + s * e, yE], [c + s * e, yE + th], [c, yR + th]]), a, b);
+    prism(part, 'tile', 'roof', axis, o([[c - .2, yR + .06], [c + .2, yR + .06], [c + .1, yR + .3], [c - .1, yR + .3]]), a, b);
+    return yR;
+  }
+  // the wall under the gable end, from a to b along the axis
+  const gableEnd = (part, mat, axis, a, b, c, half, yw, yR) => prism(part, mat, 'roof', axis, (axis === 'x' ? zs : q => q)([[c - half, yw], [c + half, yw], [c, yR]]), a, b);
+  const lathe = (part, mat, role, x, y, z, pts, n = 32) => put(part, mat, role, new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), n).translate(x - XC, y, z - ZC));
+  // plastered half-dome (open shell) over a round room: looking out along (dx, dz), or a whole dome
+  const halfDome = (part, role, cx, cz, y, rad, rise, dx, dz) => put(part, 'vaultIn', role, new THREE.LatheGeometry([...Array(9)].map((_, i) => new THREE.Vector2(rad * Math.cos(i * Math.PI / 16), rise * Math.sin(i * Math.PI / 16))), dx == null ? 32 : 18,
+    dx == null ? 0 : Math.atan2(dx, dz) - Math.PI / 2, dx == null ? Math.PI * 2 : Math.PI).translate(cx - XC, y, cz - ZC));
+  // the outline of the lost building, for "What is left": lists of plan points [x, y, z]
+  const outline = [], line = (...P) => outline.push(P);
+  const ring = (cx, cz, r, y, a0 = 0, a1 = 360) => line(...[...Array(25)].map((_, i) => { const a = (a0 + (a1 - a0) * i / 24) * RAD; return [cx + r * Math.cos(a), y, cz + r * Math.sin(a)]; }));
+  function shell(axis, a, b, c, half, yw, top, y0 = 0) {   // as gable()
+    const q = (u, y, v) => axis === 'x' ? [u, y, v] : [v, y, u];
+    for (const u of [a, b]) line(q(u, y0, c - half), q(u, yw, c - half), q(u, top, c), q(u, yw, c + half), q(u, y0, c + half));
+    for (const [y, v] of [[yw, c - half], [yw, c + half], [top, c]]) line(q(a, y, v), q(b, y, v));
+  }
+  // column with base and capital, standing at (x, y, z), h high
+  function column(part, mat, x, y, z, h, r = .15, role = 'base') {
+    const on = at(part, role, x, y, z);
+    on(mat, B(r * 3, .14, r * 3)); on(mat, C(r * 1.25, r * 1.4, .1, 0, .14)); on(mat, C(r * .88, r, h - .5, 0, .24, 0, 16)); on(mat, C(r * 1.5, r * .9, .16, 0, h - .26, 0, 16)); on(mat, B(r * 3.1, .1, r * 3.1, 0, h - .1));
+  }
+
+  /* ============================== THE CHURCH ==============================
+     Three round arms and a dome on a square, a western arm and a narthex (the sketch); a stone platform, a gallery on three
+     sides, marble, coloured floor tiles and wall paintings (Popkonstantinov and Kostova 2008). */
+  {
+    const P = 'church', M = 'wallPainted', { x: X, z: Z, r, f } = CH, t = .8, y0 = -.3, hs = 6.9, ha = 5.2, hw = 4.9, zN = Z - 3.5, zS = Z + 3.5, xw = 34.65;
+    const o = { part: P, mat: M, y0 };
+    box(P, 'stone', 'base', 31.2, -.9, 11.3, 49.6, f - .02, 24.5);                                         // the platform, with steps on the west
+    for (let i = 1; i < 3; i++) box(P, 'stone', 'base', 31.2 - i * .36, -.9, Z - 2, 31.2, f - .02 - i * .15, Z + 2);
+    // west part: narthex and the western arm
+    W(xw, zN - t / 2, xw, zS + t / 2, t, hw, [{ at: Z, w: 1.6, y: f, h: 2, arch: true }, { at: Z, w: .7, y: f + 3.3, h: .5, arch: true }], o);
+    for (const z of [zN, zS]) W(xw + t / 2, z, X - r - t / 2, z, t, hw, [36.5, 39.5].map(x => ({ at: x, w: .7, y: f + 1.6, h: 1.1, arch: true })), o);
+    W(38.1, zN + t / 2, 38.1, zS - t / 2, .7, hw, [{ at: Z, w: 1.8, y: f, h: 2.3, arch: true }], o);
+    const yR = gable(P, 'x', xw - t / 2 - .35, X - r - t / 2, Z, 3.5 + t / 2, hw, .45);
+    gableEnd(P, M, 'x', xw - t / 2, xw + t / 2, Z, 3.5 + t / 2, hw, yR);
+    // the square under the dome: four wide arches; the corners between them are the piers
+    for (const s of [-1, 1]) {
+      W(X - r - t / 2, Z + s * r, X + r + t / 2, Z + s * r, t, hs, [{ at: X, w: 3, y: f, h: 3.6, arch: true }], o);
+      W(X + s * r, Z - r + t / 2, X + s * r, Z + r - t / 2, t, hs, [{ at: Z, w: 3, y: f, h: 3.6, arch: true }], o);
+      for (const q of [-1, 1]) column(P, 'marble', X + s * 1.44, f, Z + q * 1.44, 3.5, .13);
+    }
+    // three round arms
+    for (const [dx, dz, a] of [[0, -1, 180], [1, 0, -90], [0, 1, 0]]) {
+      const cx = X + dx * 3, cz = Z + dz * 3;
+      for (const s of [-1, 1]) dz ? box(P, M, 'base', X + s * r - t / 2, y0, Math.min(cz, Z + dz * (r + t / 2)), X + s * r + t / 2, ha, Math.max(cz, Z + dz * (r + t / 2)))
+        : box(P, M, 'base', Math.min(cx, X + r + t / 2), y0, Z + s * r - t / 2, Math.max(cx, X + r + t / 2), ha, Z + s * r + t / 2);
+      roundWall(P, M, 'base', cx, cz, r, t, a, a + 180, y0, ha, [45, 90, 135].map(k => ({ a: a + k, w: .6, y: f + 1.7, h: 1.2 })));
+      roundWall(P, 'stone', 'roof', cx, cz, r + .48, .16, a - 8, a + 188, ha - .1, ha + .06);              // cornice
+      lathe(P, 'tileRound', 'roof', cx, ha, cz, [[r + .72, 0], [r + .72, .16], [1.3, 1.08], [0, 1.5]]);
+      halfDome(P, 'vault', cx, cz, ha, r - t / 2 + .04, 1.3, dx, dz);
+      ring(cx, cz, r + t / 2, 0, a, a + 180); ring(cx, cz, r + t / 2, ha, a, a + 180);
+    }
+    shell('x', xw - t / 2, X - r - t / 2, Z, 3.5 + t / 2, hw, yR);
+    { const k = r + t / 2, c = y => [[X - k, y, Z - k], [X + k, y, Z - k], [X + k, y, Z + k], [X - k, y, Z + k], [X - k, y, Z - k]]; line(...c(ha)); line(...c(hs)); for (const p of c(ha).slice(1)) line(p, [p[0], hs, p[2]]); ring(X, Z, 2.25, hs + .4); ring(X, Z, 2.25, 9.9);
+      for (const a of [0, 90]) line(...[...Array(13)].map((_, i) => { const q = Math.PI * i / 12, u = 2.5 * Math.cos(q); return [X + (a ? 0 : u), 9.9 + 1.9 * Math.sin(q), Z + (a ? u : 0)]; })); }
+    halfDome(P, 'roof', X, Z, 9.8, 1.76, 1.6);
+    // dome on a drum with eight windows
+    { const s = new THREE.Shape(), k = r + t / 2 - .01; s.moveTo(-k, -k); s.lineTo(k, -k); s.lineTo(k, k); s.lineTo(-k, k); s.lineTo(-k, -k); s.holes.push(new THREE.Path().absarc(0, 0, 1.72, 0, Math.PI * 2, true));
+      put(P, M, 'vault', new THREE.ExtrudeGeometry(s, { depth: .4, bevelEnabled: false, curveSegments: 24 }).rotateX(-Math.PI / 2).translate(X - XC, hs, Z - ZC)); }
+    put(P, 'tile', 'roof', new THREE.CylinderGeometry(2.3 * Math.SQRT2, 2.85 * Math.SQRT2, .5, 4, 1).rotateY(Math.PI / 4).toNonIndexed().translate(X - XC, hs + .62, Z - ZC));
+    roundWall(P, M, 'roof', X, Z, 2, .5, -22.5, 337.5, hs + .4, 9.9, [...Array(8)].map((_, i) => ({ a: i * 45, w: .5, y: 8, h: 1.1 })));
+    sector(P, 'stone', 'roof', X, Z, 2.1, 2.42, 0, 360, 9.82, 9.98);
+    lathe(P, 'tileRound', 'roof', X, 9.9, Z, [[2.55, 0], [2.55, .1], [2.34, .5], [1.98, 1.02], [1.44, 1.48], [.76, 1.78], [0, 1.9]], 40);
+    { const on = at(P, 'roof', X, 11.75, Z); on('iron', C(.05, .07, .3)); on('iron', B(.07, .9, .07, 0, .25)); on('iron', B(.07, .07, .56, 0, .8)); }
+    // gallery: marble columns and a tiled roof round the west part
+    {
+      const gx = 32, gz = 12.1, n = [5, 6], zz = 2 * Z - gz, end = X - r - t / 2 - .55, spots = [];
+      for (let i = 0; i <= n[1]; i++) spots.push([gx, gz + (zz - gz) * i / n[1]]);
+      for (let i = 1; i < n[0]; i++) for (const z of [gz, zz]) spots.push([gx + (end - gx) * i / (n[0] - 1), z]);
+      for (const [x, z] of spots) column(P, 'marble', x, f, z, 2.5, .14);
+      for (const z of [gz, zz]) box(P, 'wood', 'roof', gx - .14, f + 2.5, z - .14, end + .2, f + 2.74, z + .14);
+      box(P, 'wood', 'roof', gx - .14, f + 2.5, gz, gx + .14, f + 2.74, zz);
+      const yi = 4.15, yo = 2.98, ix = xw - t / 2, iz = zN - t / 2, ox = gx - .5, oz = gz - .5, e = end + .35, m = z => 2 * Z - z;
+      slab(P, 'tile', 'roof', [[e, yi, iz], [ix, yi, iz], [ox, yo, oz], [e, yo, oz]]); slab(P, 'tile', 'roof', [[e, yi, m(iz)], [ix, yi, m(iz)], [ox, yo, m(oz)], [e, yo, m(oz)]]);
+      slab(P, 'tile', 'roof', [[ix, yi, iz], [ix, yi, m(iz)], [ox, yo, m(oz)], [ox, yo, oz]]);
+      const on = at(P, 'base', gx, f, Z - 3.9);                                                               // semantron: the board that calls to prayer
+      on('wood', B(.06, .22, 1.5, 0, 1.5)); for (const s of [-.6, .6]) on('dark', C(.012, .012, .8, 0, 1.7, s, 6));
+    }
+    // inside: coloured tiles, a low marble screen, the altar table, lamps
+    box(P, 'floorTiles', 'base', xw + .3, f - .1, zN + .3, X - r, f, zS - .3); box(P, 'floorTiles', 'base', X - r, f - .1, Z - 3, X + r, f, Z + 3); box(P, 'floorTiles', 'base', X + r, f - .1, Z - r, X + 3, f, Z + r);
+    for (const [dx, dz] of [[0, -1], [0, 1], [1, 0]]) put(P, 'floorTiles', 'base', new THREE.CylinderGeometry(r, r, .1, 32).translate(X + dx * 3 - XC, f - .052, Z + dz * 3 - ZC));
+    { const sx = X + r + .1;
+      for (const s of [-1, 1]) { box(P, 'marble', 'base', sx - .06, f, Z + s * .95 - .5, sx + .06, f + .95, Z + s * .95 + .5); for (const d of [.42, 1.42]) column(P, 'marble', sx, f, Z + s * d, 2.1, .07); }
+      box(P, 'marble', 'base', sx - .1, f + 2.1, Z - 1.5, sx + .1, f + 2.28, Z + 1.5);
+      const on = at(P, 'base', X + 3.3, f, Z); on('marble', C(.2, .28, .85)); on('marble', B(.8, .1, 1.3, 0, .85)); on('red', B(.84, .015, .7, 0, .95)); closedBook(on, 0, .97, 0, .28, .36, .09);
+      for (const s of [-1, 1]) { on('bronze', C(.03, .05, .3, 0, .96, s * .5)); on('page', C(.02, .02, .2, 0, 1.26, s * .5)); }
+      const l = at(P, 'vault', X, hs - 2.6, Z); l('bronze', new THREE.TorusGeometry(.7, .025, 6, 32).rotateX(Math.PI / 2)); for (let i = 0; i < 8; i++) l('bronze', C(.05, .02, .09, .7 * Math.cos(i * Math.PI / 4), .02, .7 * Math.sin(i * Math.PI / 4), 8)); l('iron', C(.012, .012, 2.6, 0, 0, 0, 6)); for (const a of [0, 1]) l('iron', B(a ? .03 : 1.4, .03, a ? 1.4 : .03, 0, -.01)); }
+  }
+  return outline;
+}

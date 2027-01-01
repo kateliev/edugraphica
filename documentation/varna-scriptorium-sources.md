@@ -19,6 +19,8 @@ knee height is a reconstruction; see "Guesses in the model".
 | [National Geographic Bulgaria, 25 Aug 2009](https://www.nationalgeographic.bg/?article=2552&cid=120) | Nearly 40 bronze clasps; parchment fragments; seal of the protospatharios Antony; "active 9th–12th c." |
 | dveri.bg, article 6602, after Popkonstantinov. **Read only as a search extract** (the site refuses robots) | 40 × 10 m; rooms about 3 × 2.40 m without doors; corridor 5 m wide with the tables |
 | chernomore.bg (2008); varnahistory (blog of a participant in the 2012 dig) | 13 rooms; bath and latrine; tables along the corridor walls, scribes in pairs |
+| [K. Popkonstantinov, R. Kostova, "Medieval monasteries on the West Black Sea coast"](http://blacksea.ehw.gr/Forms/fLemmaBodyExtended.aspx?lemmaID=10647), Encyclopaedia of the Hellenic World, Black Sea, 2008. By the excavators, read in full | The church, the two long buildings, the terraces, the surrounding wall, the end of the monastery |
+| [Varna Heritage: Bulgarian Medieval Monastery](https://www.varnaheritage.com/en/archeological/bulgarski-srednovekoven-manastir) | Tower with a chapel; church of the "Athonite" type in the middle of a large yard; porticoes in two rows; altar table, forge |
 | Trakiyski, [journals.mu-varna.bg](https://journals.mu-varna.bg/) no. 5829 | Other date for the end: 12th c. |
 | [The Met: The Art of the Book in the Middle Ages](https://www.metmuseum.org/essays/the-art-of-the-book-in-the-middle-ages); [Fordham: paleography glossary](https://origin-rh.web.fordham.edu/halsall/byz/paleoggloss.asp) | How books were made |
 | Wikipedia: [Preslav Literary School](https://en.wikipedia.org/wiki/Preslav_Literary_School), Council of Preslav | Dates 886, 889, 893 |
@@ -70,6 +72,20 @@ The button "What is left" shows low walls on the plan of the model, with the rec
 
 In the model: back wall of the hall 1.6–2.7 m, front walls 0.5–1 m, west wing 0.6–1.7 m.
 To get it right: a few photos with a person or a scale, and which wall is which; or the heights from the excavation reports.
+
+## The other buildings at full height
+
+Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the walls below knee height show is known; the rest is not.
+
+### Church
+- **Known** (Popkonstantinov and Kostova 2008): like the Athonite triconch, with one apse and an apse-like curve in the western arm; L-shaped, curved
+  supports of the dome (only parallel in medieval Bulgaria: Patleina, Preslav); mixed masonry; a stone platform; a U-shaped gallery;
+  marble, coloured floor tiles, wall paintings. Nearest relatives: Veljusa near Strumica (1080), Panagia Kamariotissa on Chalki (11th c.).
+  Over 5,000 pieces of paintings (press; 12,000 in one extract). The paintings may be of the 11th–12th c. (the same article).
+- **From the sketch**: three round arms, a round or square space under the dome, a western part with two rooms; about 15 m long.
+- **Left out**: the curve inside the western arm (we have no plan of it); the reported size 31 × 28 m (one extract; perhaps with the gallery and platform).
+- **Guesses**: all heights (walls 5–7 m, dome 11.8 m), windows, roofs, the line of the gallery and its columns, the altar screen, the pattern of
+  the tiles and paintings, the lamp, the semantron.
 
 ## Licence of the plan
 

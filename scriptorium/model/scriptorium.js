@@ -14,7 +14,8 @@ import { mergeBufferGeometries, toCreasedNormals } from 'three/addons/utils/Buff
 import { V3, rnd, gridGeo, smooth } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise, addSurfacePattern, addCutCap } from '../../assets/js/explorer/surface.js';
 import { DRAWING } from '../../assets/js/explorer/drawn.js';
-import { toPlan, WALLS, PILASTERS, ROUNDS } from './monastery.js';
+import { toPlan, WALLS, PILASTERS, ROUNDS, BUILDINGS } from './monastery.js';
+import { createBuildings, INSIDE, CHURCH_INSIDE } from './buildings.js';
 
 const XC = 5, ZC = 5.6;
 const T = .7;                          // outer walls
@@ -31,13 +32,15 @@ const groundAt = (x, z) => -.12 + 3.4 * smooth(-1.5, -12, z) + Math.max(0, -z - 
 
 const LINES = `
 float egLine(float v, float step, float w) { float d = abs(fract(v / step + .5) - .5) * step, a = fwidth(v); return (1.0 - smoothstep(w * .5, w * .5 + a, d)) * (1.0 - smoothstep(.12, .4, a / step)); }`;
-// Mixed masonry: 4 courses of squared limestone, then 3 courses of brick (sources: 4–5 and 3–4). Plastered inside (a guess).
-const masonry = plaster => `${LINES}
+// Mixed masonry: 4 courses of squared limestone, then 3 courses of brick (sources: 4–5 and 3–4).
+// inside: the rooms, up to height y, as plan boxes [y, x0, x1, z0, z1] or circles [y, x, z, radius]; finish: what their walls get (GLSL; default: plain plaster, a guess).
+const F = v => v.toFixed(2);
+const masonry = (inside = [], finish = 'return;') => `${LINES}
 bool egIn(vec3 q, float x0, float x1, float z0, float z1) { return q.x > x0 && q.x < x1 && q.z > z0 && q.z < z1; }
 void egPattern(inout vec3 col, vec3 p, vec3 n) {
   if (abs(n.y) > .5) return;
-  ${plaster ? '' : '//'}vec3 q = p + n * .2 + vec3(${XC.toFixed(1)}, 0., ${ZC.toFixed(1)});
-  ${plaster ? '' : '//'}if (q.y > -.05 && (egIn(q, .6, ${(LEN - .6).toFixed(1)}, .6, ${(DEP - .6).toFixed(1)}) || egIn(q, ${(A.x0 + .6).toFixed(1)}, .1, ${(A.z0 + .6).toFixed(1)}, ${(A.z1 - .6).toFixed(1)}))) return;
+  vec3 q = p + n * .2 + vec3(${F(XC)}, 0., ${F(ZC)});
+  if (q.y > -.05 && (${inside.map(([y, ...r]) => `q.y < ${F(y)} && ${r.length === 4 ? `egIn(q, ${r.map(F).join(', ')})` : `length(q.xz - vec2(${F(r[0])}, ${F(r[1])})) < ${F(r[2])}`}`).join(' || ') || 'false'})) { ${finish} }
   float v = p.y + 1.2, u = abs(n.x) > abs(n.z) ? p.z : p.x, f = mod(v, 1.32), a = fwidth(v);
   float brick = smoothstep(1.08 - a, 1.08 + a, f) * (1.0 - smoothstep(1.32 - a, 1.32, f)) * (1.0 - smoothstep(.5, 1.4, a / .24));
   float row = floor(v / .27);
@@ -46,22 +49,37 @@ void egPattern(inout vec3 col, vec3 p, vec3 n) {
   col = mix(col, vec3(.62, .30, .19), brick * .55);
   col *= 1.0 - .3 * joint;
 }`;
+// the church was painted inside: a red band at the foot, a pale field with frames, blue above (the scheme is a guess)
+const PAINTED = `float h = q.y - .3, e = smoothstep(.03, .0, abs(h - 1.25)) + smoothstep(.03, .0, abs(h - 3.3));
+    col = h < 1.25 ? vec3(.62, .27, .2) : h < 3.3 ? vec3(.86, .72, .45) : vec3(.36, .5, .62);
+    col = mix(col, vec3(.93, .86, .7), min(e, 1.)); return;`;
 const TILES = `${LINES}
 void egPattern(inout vec3 col, vec3 p, vec3 n) {
   if (n.y < .5) return;
-  float rib = egLine(p.x, .42, .12);
-  col *= 1.0 + .14 * rib - .34 * max(egLine(p.x - .08, .42, .03), egLine(p.x + .08, .42, .03)) - .22 * egLine(p.z, .5, .03) * (1.0 - rib);
+  float u = abs(n.x) > abs(n.z) ? p.z : p.x, v = abs(n.x) > abs(n.z) ? p.x : p.z, rib = egLine(u, .42, .12);   // the rows run down the slope
+  col *= 1.0 + .14 * rib - .34 * max(egLine(u - .08, .42, .03), egLine(u + .08, .42, .03)) - .22 * egLine(v, .5, .03) * (1.0 - rib);
+}`;
+const TILES_ROUND = `${LINES}
+void egPattern(inout vec3 col, vec3 p, vec3 n) { if (n.y < .15) return; col *= 1.0 - .3 * egLine(atan(n.z, n.x) / 6.28318 * 30., 1., .1) - .2 * egLine(p.y, .3, .03); }`;
+const FLOOR_TILES = `${LINES}
+void egPattern(inout vec3 col, vec3 p, vec3 n) {   // small tiles of several colours; the pattern is a guess
+  if (n.y < .5) return;
+  vec2 c = floor(vec2(p.x + p.z, p.x - p.z) / .5); float k = mod(c.x + c.y, 2.), m = mod(c.x, 3.);
+  vec3 t = k < .5 ? vec3(.92, .87, .76) : m < .5 ? vec3(.66, .32, .22) : m < 1.5 ? vec3(.38, .5, .36) : vec3(.83, .62, .3);
+  col = mix(col, t, 1. - smoothstep(.1, .5, fwidth(p.x) / .5)) * (1. - .25 * max(egLine(p.x + p.z, .5, .03), egLine(p.x - p.z, .5, .03)));
 }`;
 const PLANKS = `${LINES}
 void egPattern(inout vec3 col, vec3 p, vec3 n) { if (n.y > .5) col *= 1.0 - .22 * egLine(p.z, .28, .02); }`;
 
 export function createScriptorium({ registry, M, t }) {
   THREE.ColorManagement.legacyMode = false;   // colours below are sRGB values (see thermae.js)
-  const root = new THREE.Group();
+  const root = new THREE.Group(), CUT = '#b39478';   // CUT: the colour of cut faces
 
   /* ============================== MATERIALS ============================== */
-  const std = (color, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .9, clipShadows: true, ...o }); m.userData = { cut: 'sec' }; return m; };
   const noisy = m => addSurfaceNoise(m, { mottle: .6, color: .05, rough: .06, wave: 0, peel: 0 });
+  // two sets: the scriptorium is cut by the floors and the section ('sec'), the other buildings only by the floors ('low')
+  const makeMats = cut => {
+  const std = (color, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: .9, clipShadows: true, ...o }); m.userData = { cut }; return m; };
   const MAT = {
     wall: noisy(std('#e6d8bd')),                                         // soft white limestone; plaster inside
     vaultIn: std('#f2ebe0', { roughness: .95, side: THREE.DoubleSide }),
@@ -75,9 +93,15 @@ export function createScriptorium({ registry, M, t }) {
     leather: std('#7a3f2a'), clay: std('#bd7a55'), skin: std('#e9dcbc', { side: THREE.DoubleSide }), wax: std('#3c332c', { roughness: .5 }),
     iron: std('#5b5e63', { roughness: .45, metalness: .5 }), bronze: std('#a98243', { roughness: .4, metalness: .6 }),
   };
-  addSurfacePattern(MAT.wall, { key: 'scr-wall', glsl: masonry(true) }); addSurfacePattern(MAT.tile, { key: 'scr-tile', glsl: TILES }); addSurfacePattern(MAT.plank, { key: 'scr-plank', glsl: PLANKS });
-  const CUT = '#b39478';
+  MAT.tileRound = noisy(std('#b65f43', { roughness: .85, side: THREE.DoubleSide })); MAT.floorTiles = noisy(std('#d9cdb8', { roughness: .6 }));
+  MAT.marble = noisy(std('#eeebe4', { roughness: .55 })); MAT.wallPainted = noisy(std('#e6d8bd')); MAT.water = std('#6f9db3', { roughness: .15 }); MAT.straw = std('#d8bb74');
+  addSurfacePattern(MAT.tileRound, { key: 'scr-tile-round', glsl: TILES_ROUND }); addSurfacePattern(MAT.floorTiles, { key: 'scr-floor-tiles', glsl: FLOOR_TILES });
+  if (cut === 'low') addSurfacePattern(MAT.wallPainted, { key: 'scr-painted', glsl: masonry(CHURCH_INSIDE, PAINTED) });
+  addSurfacePattern(MAT.wall, { key: `scr-wall-${cut}`, glsl: masonry(cut === 'low' ? INSIDE : [[99, .6, LEN - .6, .6, DEP - .6], [99, A.x0 + .6, .1, A.z0 + .6, A.z1 - .6]]) }); addSurfacePattern(MAT.tile, { key: 'scr-tile', glsl: TILES }); addSurfacePattern(MAT.plank, { key: 'scr-plank', glsl: PLANKS });
   addCutCap(MAT.vaultIn, CUT); addCutCap(MAT.vaultOut, CUT);
+  return MAT;
+  };
+  const MATS = { sec: makeMats('sec'), low: makeMats('low') };
 
   /* ============================== BUCKETS ==============================
      Every piece goes into (part, material, role); one merged mesh each. Roles are taken off from the top down:
@@ -89,7 +113,9 @@ export function createScriptorium({ registry, M, t }) {
     if (!h.attributes.normal) h.computeVertexNormals();
     return h;
   };
-  const put = (part, mat, role, g) => { const k = `${part}|${mat}|${role}`; (buckets.get(k) || buckets.set(k, []).get(k)).push(prep(g)); };
+  let frame = null;   // a turned building: everything made inside inFrame() is moved by this matrix
+  const inFrame = (x, y, z, yaw, fn) => { frame = new THREE.Matrix4().makeTranslation(x - XC, y, z - ZC).multiply(new THREE.Matrix4().makeRotationY(yaw)).multiply(new THREE.Matrix4().makeTranslation(XC, 0, ZC)); fn(); frame = null; };
+  const put = (part, mat, role, g) => { if (frame) g.applyMatrix4(frame); const k = `${part}|${mat}|${role}`; (buckets.get(k) || buckets.set(k, []).get(k)).push(prep(g)); };
   // box between two plan corners
   const box = (part, mat, role, x0, y0, z0, x1, y1, z1) => put(part, mat, role, new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).translate((x0 + x1) / 2 - XC, (y0 + y1) / 2, (z0 + z1) / 2 - ZC));
   // things made round their own origin, turned by yaw and put at plan (x, y, z)
@@ -307,44 +333,48 @@ export function createScriptorium({ registry, M, t }) {
   /* ============================== MESHES, PARTS ============================== */
   const layers = { roof: [], upper: [], vault: [], base: [] }, groups = new Map(), solids = {};
   const OPEN = ['vaultIn', 'vaultOut', 'clay', 'text'];   // not closed solids (or too small): no cut faces
+  const otherOutlines = createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFrame, closedBook, openBook, stool, groundAt });
+  const solidsOut = {};   // the closed solids of the other buildings: cut by the floors only
   for (const [k, geos] of buckets) {
-    const [part, mat, role] = k.split('|'), gk = `${part}|${role}`;
+    const [part, mat, role] = k.split('|'), gk = `${part}|${role}`, out = BUILDINGS.includes(part);
     if (!groups.has(gk)) groups.set(gk, new THREE.Group());
-    groups.get(gk).add(new THREE.Mesh(mergeBufferGeometries(geos), MAT[mat]));
-    if (!OPEN.includes(mat)) (solids[role] ||= []).push(...geos);
+    groups.get(gk).add(new THREE.Mesh(mergeBufferGeometries(geos), MATS[out ? 'low' : 'sec'][mat]));
+    if (!OPEN.includes(mat)) ((out ? solidsOut : solids)[role] ||= []).push(...geos);
   }
   for (const [gk, g] of groups) { const [part, role] = gk.split('|'); registry.add(root, part, g, { shadow: true }); layers[role].push(g); }
 
-  // the rest of the monastery: low walls, as on a plan (not cut by the floors or the section)
-  const grounds = new THREE.Group();
-  {
-    const geos = [], h = .55;
-    const low = (g, x, z) => geos.push(prep(g.translate(x - XC, groundAt(x, z) + h / 2 - .1, z - ZC)));
-    for (const [th, pts] of WALLS) for (let i = 0; i < pts.length - 1; i++) {
+  // the other buildings: low walls on the plan lines, for "What is left" (a building that is not built yet always shows them)
+  const ruinParts = [], lowWalls = h => id => {
+    const geos = [], low = (g, x, z) => geos.push(prep(g.translate(x - XC, groundAt(x, z) + h / 2 - .1, z - ZC)));
+    for (const [th, pts] of WALLS[id]) for (let i = 0; i < pts.length - 1; i++) {
       const [ax, az] = toPlan(pts[i]), [bx, bz] = toPlan(pts[i + 1]), L = Math.hypot(bx - ax, bz - az);
       low(new THREE.BoxGeometry(L + th * .98, h + .2, th).rotateY(Math.atan2(az - bz, bx - ax)), (ax + bx) / 2, (az + bz) / 2);
     }
-    for (const p of PILASTERS) { const [x, z] = toPlan(p); low(new THREE.BoxGeometry(.6, h + .18, .7), x, z); }
+    for (const p of PILASTERS[id] || []) { const [x, z] = toPlan(p); low(new THREE.BoxGeometry(.6, h + .18, .7), x, z); }
     const K = 1.055 / 18.8, turn = Math.atan2(.160, .987);
-    for (const [c, r, a0, a1] of ROUNDS) {
+    for (const [c, r, a0, a1] of ROUNDS[id] || []) {
       const [cx, cz] = toPlan(c), R = r * K, s = new THREE.Shape(), A0 = a0 * Math.PI / 180 - turn, A1 = a1 * Math.PI / 180 - turn;
       if (a1 - a0 === 360) { s.absarc(0, 0, R + .45, 0, Math.PI * 2); s.holes.push(new THREE.Path().absarc(0, 0, R - .45, 0, Math.PI * 2, true)); }
       else { s.absarc(0, 0, R + .45, A0, A1, false); s.absarc(0, 0, R - .45, A1, A0, true); }
       const g = new THREE.ExtrudeGeometry(s, { depth: h + .16, bevelEnabled: false, curveSegments: 32 }).rotateX(Math.PI / 2).translate(0, (h + .16) / 2, 0);   // shape y → world +z
       low(toCreasedNormals(g, Math.PI / 6), cx, cz);
     }
-    const m = noisy(new THREE.MeshStandardMaterial({ color: '#ddd0b4', roughness: .92 }));
-    grounds.add(new THREE.Mesh(mergeBufferGeometries(geos), m));
-    registry.add(root, 'monastery', grounds, { shadow: true });
+    return geos;
+  };
+  const grounds = new THREE.Group();
+  {
+    const m = noisy(new THREE.MeshStandardMaterial({ color: '#ddd0b4', roughness: .92 })), built = id => groups.has(`${id}|base`), rest = BUILDINGS.filter(id => !built(id));
+    for (const id of BUILDINGS.filter(built)) { const g = new THREE.Group(); g.add(new THREE.Mesh(mergeBufferGeometries(lowWalls(.55)(id)), m)); registry.add(root, id, g, { shadow: true }); ruinParts.push(g); }
+    if (rest.length) { grounds.add(new THREE.Mesh(mergeBufferGeometries(rest.flatMap(lowWalls(.55))), m)); registry.add(root, 'monastery', grounds, { shadow: true }); }
   }
 
   /* ============================== WHAT IS LEFT: the ruins, and the building over them as an outline ==============================
      Heights are estimates: the reports say "up to about 3 m"; photos of the site (Wikimedia Commons, 2019) show low walls
      at the front, higher ones against the hill and cross walls that step down between them. */
-  const ruinParts = [], outline = new THREE.Group();
+  const outline = new THREE.Group();
   {
     const keep = (part, ...meshes) => { const g = new THREE.Group(); g.add(...meshes); registry.add(root, part, g, { shadow: true }); ruinParts.push(g); };
-    const wall = addSurfacePattern(noisy(new THREE.MeshStandardMaterial({ color: '#e0d2b6', roughness: .95 })), { key: 'scr-ruin', glsl: masonry(false) });
+    const wall = addSurfacePattern(noisy(new THREE.MeshStandardMaterial({ color: '#e0d2b6', roughness: .95 })), { key: 'scr-ruin', glsl: masonry() });
     const earth = noisy(new THREE.MeshStandardMaterial({ color: '#b9b184', roughness: 1 })), geos = [], ROW = .27, mix = (a, b, k) => a + (b - a) * k;
     // a wall from a to b, h0 → h1 high; the top is broken, in whole rows of stone
     const R = (ax, az, bx, bz, h0, h1, th = T) => {
@@ -378,6 +408,7 @@ export function createScriptorium({ registry, M, t }) {
     line([0, up, 0], [LEN, up, 0], [LEN, up, DEP], [0, up, DEP], [0, up, 0]);   // the upper floor
     const arc = (x, y, w, h) => line([x - w / 2, y + h, DEP], [x - w / 2, y, DEP], [x + w / 2, y, DEP], ...[...Array(9)].map((_, i) => [x + w / 2 * Math.cos(Math.PI * i / 8), y + h + w / 2 * Math.sin(Math.PI * i / 8), DEP]));
     for (const x of bays) { arc(x, 1, 1, 1); arc(x, up + .9, .9, 1.1); }
+    for (const P of otherOutlines) line(...P);
     const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
     outline.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#8a4a30', transparent: true, opacity: .85, depthWrite: false })));
     root.add(outline);
@@ -386,7 +417,7 @@ export function createScriptorium({ registry, M, t }) {
   /* ============================== CUT FACES (stencil caps, explained in thermae.js) ============================== */
   // cuts: [section along the corridor (keeps the half away from the camera), floor cut (keeps y ≤ constant)]; 1e5 = keep everything
   const cutPlanes = [new THREE.Plane(new V3(0, 0, -1), 1e5), new THREE.Plane(new V3(0, -1, 0), 1e5)];
-  const roleGeo = Object.fromEntries(Object.entries(solids).map(([r, l]) => [r, mergeBufferGeometries(l)]));
+  const merged = o => Object.fromEntries(Object.entries(o).map(([r, l]) => [r, mergeBufferGeometries(l)])), roleGeo = merged(solids), outGeo = merged(solidsOut);
   const caps = cutPlanes.map((plane, i) => {
     const g = new THREE.Group(); g.visible = false; root.add(g);
     const pass = (side, op) => new THREE.MeshBasicMaterial({ side, colorWrite: false, depthWrite: false, depthTest: false,
@@ -394,13 +425,13 @@ export function createScriptorium({ registry, M, t }) {
     const back = pass(THREE.BackSide, THREE.IncrementWrapStencilOp), front = pass(THREE.FrontSide, THREE.DecrementWrapStencilOp), sets = {};
     for (const role in roleGeo) {
       const set = sets[role] = new THREE.Group();
-      for (const m of [back, front]) { const o = new THREE.Mesh(roleGeo[role], m); o.renderOrder = 1 + i; set.add(o); }
+      for (const geo of [roleGeo[role], i && outGeo[role]]) if (geo) for (const m of [back, front]) { const o = new THREE.Mesh(geo, m); o.renderOrder = 1 + i; set.add(o); }
       g.add(set);
     }
     const capMat = addSurfaceNoise(new THREE.MeshStandardMaterial({ color: CUT, roughness: .95, side: THREE.DoubleSide, clippingPlanes: [cutPlanes[1 - i]],
       stencilWrite: true, stencilRef: 0, stencilFunc: THREE.NotEqualStencilFunc,
       stencilFail: THREE.ReplaceStencilOp, stencilZFail: THREE.ReplaceStencilOp, stencilZPass: THREE.ReplaceStencilOp }), { mottle: .6, color: .07, rough: .05, wave: 0, peel: 0 });
-    const face = new THREE.Mesh(i ? new THREE.PlaneGeometry(90, 60).rotateX(-Math.PI / 2) : new THREE.PlaneGeometry(90, 40), capMat);
+    const face = new THREE.Mesh(i ? new THREE.PlaneGeometry(130, 90).rotateX(-Math.PI / 2).translate(25, 0, 10) : new THREE.PlaneGeometry(90, 40), capMat);
     face.renderOrder = 1.1 + i; face.receiveShadow = true; face.onAfterRender = r => r.clearStencil();
     g.add(face);
     return { g, sets, face, plane };
@@ -450,14 +481,14 @@ export function createScriptorium({ registry, M, t }) {
   }
 
   /* ============================== CONTROLS, LABELS, API ============================== */
-  registry.setCut({ sec: cutPlanes });
+  registry.setCut({ sec: cutPlanes, low: [cutPlanes[1]] });
   const capPale = new THREE.Color(CUT).lerp(new THREE.Color('#efe9de'), .6);
   registry.setGhost('#efe9de', on => { for (const { face } of caps) if (on) face.material.color.copy(capPale); else face.material.color.set(CUT); });
   const onSlider = v => LEVELS.length - 1 - v;   // slider up = whole building, each step down takes a layer away (as in the thermae)
   let ui = null, camera = null, own = null, auto = false;
   // parts inside open the building where they can be seen; the visitor's own level comes back afterwards
   const SEEN_AT = { hall: 3, bays: 3, antechamber: 3, westRoom: 3, tables: 3, parchment: 3, styli: 3, inks: 3, binding: 3, books: 3, benches: 3, upper: 1, vaults: 2, roof: 0 };
-  const IN_RUINS = ['hall', 'bays', 'antechamber', 'westRoom', 'walls', 'monastery'];   // the parts that are still there
+  const IN_RUINS = ['hall', 'bays', 'antechamber', 'westRoom', 'walls', 'monastery', ...BUILDINGS];   // the parts that are still there
   let chosen = null;
   function onSelect(id) {
     chosen = id;
@@ -470,6 +501,7 @@ export function createScriptorium({ registry, M, t }) {
   }
   const [b1, b3] = [bays[1], bays[3]];
   const VIEW = {   // [plan x, y, plan z] of the eye and of the target
+    church: [[22, 15, 41], [42, 3.6, 17.5]],
     hall: [[38, 13, 15], [11, 0, 5.6]], bays: [[24, 15, 20], [12.5, 0, 5]], antechamber: [[-11, 12, 17], [-4.4, .8, 4.4]], westRoom: [[-18, 10, 15], [-11.8, .3, 4.4]], upper: [[30, 21, 30], [11, 4, 5.6]],
     parchment: [[b1 + 1.2, 3.3, 7], [b1, .8, 1.6]], styli: [[b1 + .7, 2.5, 7.2], [b1, .75, 9.3]], inks: [[b3 + .6, 2.5, 7.3], [b3, .75, 9.3]], tables: [[pierX(1) + 2.4, 2.9, 7.1], [pierX(1), .8, 3.6]],
     binding: [[b3 + .6, 2.6, 4.6], [b3, .8, 1.9]], books: [[bays[4] - 1.6, 2.8, 6.2], [bays[4], .8, 1.2]], vaults: [[27, 11, 27], [12, 2.4, 6]], benches: [[bays[2] + 2, 4, 7.4], [bays[2], .2, 1.6]], monastery: [[62, 46, 66], [27, 0, 12]],
@@ -502,6 +534,7 @@ export function createScriptorium({ registry, M, t }) {
   ];
   // label spots: [plan x, height, plan z]
   const SPOT = {
+    church: [43.2, 11.2, 17.9],
     hall: [23, .4, ZC], bays: [bays[2], .8, 9.3], antechamber: [-4, 1, 5], westRoom: [-11.8, 1, 4.4], upper: [12.5, 5, ZC], parchment: [b1, 1.7, 1.6], styli: [b1, 1, 9.4], inks: [b3, 1, 9.4],
     tables: [pierX(1), 1.1, 3.5], binding: [b3, 1.1, 1.9], books: [bays[4], 1.8, 1.2], walls: [LEN, 3.4, DEP], vaults: [bays[2], 3.9, 9.2], benches: [bays[2], .7, 1.4], roof: [12.5, 10.3, ZC], monastery: [41, 1, 5],
   };
@@ -525,7 +558,7 @@ export function createScriptorium({ registry, M, t }) {
     explode: false,   // the Floors control takes the building apart instead
     controls, update() {}, onSelect, viewOf,
     overviewKey: () => ruins ? 'overviewRuins' : 'overview',
-    labelHidden: id => !(ruins ? IN_RUINS : LABELS[level]).includes(id) || (id === 'monastery' && !grounds.visible),   // the studio shows the building alone
+    labelHidden: id => !(ruins ? IN_RUINS : [...LABELS[level], ...BUILDINGS]).includes(id) || (id === 'monastery' && !grounds.visible),   // the studio shows the building alone
     anchor(id, out) { const p = SPOT[id]; if (!p) return false; out.set(p[0] - XC, ruins ? 1 : p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
     attach(stage) { camera = stage.camera; stage.scenery.add(createSite(stage)); },
     onMode: m => { outdoors.visible = grounds.visible = m !== 'studio'; },

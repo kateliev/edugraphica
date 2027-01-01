@@ -39,7 +39,7 @@
     "rooms": "Rooms",
     "book": "Making a book",
     "structure": "Structure",
-    "place": "Around it"
+    "place": "The monastery"
   },
   "controls": {
     "floors": "Floors",
@@ -150,6 +150,17 @@
       "name": "Roof",
       "text": "A simple roof with two slopes, covered with clay tiles and held up by wooden frames. Books and water do not mix, so a good roof was important.",
       "note": "No source describes the roof. The model shows a usual tiled roof of the time."
+    },
+    "church": {
+      "name": "Church",
+      "text": "The heart of the monastery. Three rounded arms open from the square under the dome, so the monks’ singing came from all sides. The church stood on a stone platform, because the ground here is sandy and slides. Inside there were marble, floor tiles in several colours and paintings on the walls. A gallery with columns ran around it on three sides.",
+      "spec": [
+        ["Shape", "Three round arms and a dome"],
+        ["Length on the plan", "≈ 15 m"],
+        ["Pieces of wall paintings", "Over 5,000"]
+      ],
+      "fact": "The supports of the dome have curved corners. In medieval Bulgaria only one other church like that is known, at Patleina near Preslav.",
+      "note": "The plan, the platform, the gallery, the marble, the tiles and the paintings come from the archaeologists. The height, the dome’s shape, the windows, the roofs, the painted pattern and the exact place of the gallery are a guess."
     },
     "monastery": {
       "name": "The monastery",
