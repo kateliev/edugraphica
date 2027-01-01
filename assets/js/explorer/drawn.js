@@ -68,7 +68,8 @@ export const DRAWN_PRESETS = {
 const VERT = `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }`;
 const FRAG = `
 precision highp float;
-uniform sampler2D tColor, tDepth;
+uniform sampler2D tColor;
+uniform highp sampler2D tDepth;   // highp is needed: samplers default to lowp, and phones then read depth in steps of metres (false lines)
 uniform vec2 uRes;            // drawing buffer, device px
 uniform float uNear, uFar, uDpr, uPa;   // uPa: view angle of one device px (radians)
 uniform vec3 uInk, uPaper;
