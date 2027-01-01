@@ -61,6 +61,13 @@ export const MICROSITES = [
     ],
   },
   {
+    id: 'scriptorium', path: 'scriptorium/', ready: true, card: 'scriptorium/card.jpg',
+    pages: [
+      { id: 'model', path: '' },
+      { id: 'story', path: 'story/' },
+    ],
+  },
+  {
     id: 'anatomy', path: 'anatomy/', ready: false, card: null,   // retired 2026-12-31, half finished; set ready: true to bring it back
     pages: [
       { id: 'body', path: '' },

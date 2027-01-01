@@ -1,0 +1,28 @@
+/* Varna Scriptorium — microsite theme.
+   Loaded by every page of this microsite, after the site-wide tokens.css, base.css and the
+   layout file. Change the look of the whole microsite here by overriding the design tokens;
+   never restyle shared components and never edit assets/css/ for one microsite. */
+
+:root {
+  --accent: #b0472a; --accent-ink: #ffffff;   /* brick, as the roof tiles in the drawing */
+  --sea: #9a4b2f;                 /* links: a Roman terracotta */
+  --stage: #1f1c19;               /* the Underground view of the painted model: dark, a warm grey pool under the building */
+  --loading: #d6d3c8;             /* behind the waiting picture, until it is there: the paper in it */
+}
+body.article { --stage: #ded6c8; }   /* text pages lie on paper */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --accent: #ec8a5e; --accent-ink: #2a1208; --sea: #e39b7c; --stage: #1f1c19;
+  }
+  :root:not([data-theme="light"]) body.article { --stage: #1a1613; }
+}
+:root[data-theme="dark"] {
+  --accent: #ec8a5e; --accent-ink: #2a1208; --sea: #e39b7c; --stage: #1f1c19;
+}
+:root[data-theme="dark"] body.article { --stage: #1a1613; }
+
+/* story figures: the numbered key under a drawing */
+.route-stops { columns: 2; column-gap: 24px; margin: 10px 0 0; padding-left: 22px; font-size: var(--fs-body); line-height: 1.45; }
+.route-stops li { break-inside: avoid; margin: 0 0 3px; }
+.route-stops li::marker { font-weight: 700; color: var(--accent); }
+@media (max-width: 560px) { .route-stops { columns: 1; } }

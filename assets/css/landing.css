@@ -3,6 +3,7 @@
    and a grid of microsite cards (from MICROSITES in assets/js/core/config.js).
    The first card is wide on large screens, so a single topic still looks deliberate. */
 
+html:has(body.landing), body.landing { height: auto; }   /* one background for the whole page, however many cards there are */
 body.landing {
   min-height: 100%;
   background:

@@ -1,0 +1,146 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "_sources": "documentation/varna-scriptorium-sources.md",
+  "pageTitle": "Varna Scriptorium",
+  "title": "Scriptorium",
+  "overview": {
+    "chip": "Overview",
+    "badge": "9th–10th century",
+    "heading": "The scriptorium near Varna",
+    "text": "A scriptorium is a place where books are written by hand. This one belonged to a large monastery in the hills above Varna, at a place called Karaach Teke. It was built in the late 9th or early 10th century, when Bulgaria was filling with books in its own language. Only the lower walls are left, up to about 3 metres high. The plan of the model follows a sketch of the ruins and the archaeologists’ numbers. The upper floor, the roof and the furniture are a reconstruction. That is why it looks like a drawing.",
+    "spec": [
+      ["Built", "End of the 9th – start of the 10th c."],
+      ["Length", "≈ 40 m"],
+      ["Width", "≈ 10 m"],
+      ["Rooms", "12 or 13 (sources differ)"],
+      ["Floors", "2 (the upper one is lost)"],
+      ["Found inside", "Over 30 styluses, nearly 40 book clasps"]
+    ],
+    "fact": "The archaeologists call it the largest known scriptorium of its time in Bulgaria and the Byzantine world.",
+    "hint": "Click any part of the building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors down to take off the roof, then the upper floor, then the vaults. Section cuts the building along its length. The small round buttons switch between the drawing and the painted model.",
+    "link": { "label": "How a book was made →", "href": "scriptorium/story/" }
+  },
+  "groups": {
+    "rooms": "Rooms",
+    "book": "Making a book",
+    "structure": "Structure",
+    "place": "Around it"
+  },
+  "controls": {
+    "floors": "Floors",
+    "section": "Section",
+    "sectionTitle": "Take away the half in front of you",
+    "people": "People",
+    "peopleTitle": "Show people for scale (1.70 m tall)"
+  },
+  "looks": { "drawn": "Drawing", "painted": "Painted model" },
+  "levels": {
+    "whole": "Whole building",
+    "upper": "Without the roof",
+    "vaults": "Without the upper floor",
+    "writing": "Writing floor"
+  },
+  "parts": {
+    "hall": {
+      "name": "Writing hall",
+      "text": "A wide corridor runs through the whole hall, with open rooms on both sides. This was the workplace. According to the head of the excavation, the tables for writing stood here, in the corridor.",
+      "spec": [["Width of the corridor", "5 m"], ["Length of the hall", "≈ 25 m"]],
+      "note": "The places of the doors follow the sketch plan. The door at the eastern end leads out to the yard."
+    },
+    "bays": {
+      "name": "Side rooms",
+      "text": "Small rooms open onto the corridor. They have no doors, so a scribe could fetch a book or a fresh sheet in a few steps. Short walls divide the rooms and also carry the vaults.",
+      "spec": [["In the hall", "5 + 5 on the plan"], ["Depth", "≈ 2.4 m"], ["Doors", "None"]],
+      "note": "The excavator gives rooms of about 3 × 2.40 m. On the sketch plan they are wider, about 4 m, and the model follows the plan. What each room was used for is a guess."
+    },
+    "antechamber": {
+      "name": "Antechamber",
+      "text": "The room before the writing hall, in the west wing. Archaeologists measured it in 2005, together with its western entrance. In the model wooden stairs climb from here to the upper floor.",
+      "spec": [["Size", "8.70 × 5 m"], ["Western entrance", "1.40 m wide"]],
+      "note": "No stairs have been described. We put them here because the upper floor needs some way up."
+    },
+    "westRoom": {
+      "name": "West room",
+      "text": "The last room of the west wing, behind the antechamber. The sketch plan calls it a store of the scriptorium. Parchment, tools and finished books needed a dry, safe place.",
+      "spec": [["Size in the model", "≈ 5 × 5 m"]],
+      "note": "The chests and jars are a guess."
+    },
+    "upper": {
+      "name": "Upper floor",
+      "text": "The walls are so thick that archaeologists expected a second floor. In 2005 they uncovered fallen vaults, and that supported the idea. The library and the school of the monastery were in this building too. In the model there are books and reading tables upstairs.",
+      "spec": [["Evidence", "Thick walls, fallen vaults"]],
+      "note": "Nothing of the upper floor still stands. Its height, windows and use here are a guess."
+    },
+    "parchment": {
+      "name": "Parchment",
+      "text": "Medieval books were not written on paper but on parchment: specially prepared animal skin. The skin was soaked in lime, stretched on a frame and scraped thin with a curved knife while it dried. Then it was cut into sheets.",
+      "spec": [["Made from", "Sheep, goat or calf skin"], ["Found here", "Small pieces of parchment (2009 report)"]],
+      "fact": "Parchment was so valuable that people sometimes scraped the writing off an old book and used it again. Such a book is called a palimpsest.",
+      "note": "The frames are a reconstruction. The dirty part of the work was probably done outside."
+    },
+    "styli": {
+      "name": "Styluses and wax tablets",
+      "text": "A stylus is a small metal rod for writing without ink. With the sharp end you scratch letters into a wooden tablet covered with wax. With the flat end you smooth the wax and start again. Pupils could practise like this without wasting parchment.",
+      "spec": [["Found here", "Over 30 iron styluses"], ["Ends", "One sharp, one flat"]],
+      "fact": "So many styluses in one place are a strong sign that people were learning to write here.",
+      "note": "The styluses are real finds. The wax tablets are reconstructed: wood and wax rarely survive in the ground."
+    },
+    "inks": {
+      "name": "Inks and colours",
+      "text": "Scribes used prepared ink: black or brown for the text and red for the titles. Black ink was made from soot, or from oak galls and iron salts. Colours were ground to powder on a stone and mixed with a binder such as gum or egg.",
+      "spec": [["Text", "Black or brown"], ["Titles", "Red"]],
+      "fact": "In Bulgarian a new paragraph still begins on a “red line” (червен ред).",
+      "note": "The pots and colours show how medieval workshops worked in general. They are not finds from this building."
+    },
+    "tables": {
+      "name": "Writing tables",
+      "text": "Scribes worked at wooden tables along the corridor. In the model they sit in pairs, and the book they copy from lies open between them. A sloping board holds the sheet. A scribe did not hurry: one mistake in a holy book was a serious matter.",
+      "spec": [["Place", "In the 5 m wide corridor"]],
+      "note": "The tables have not survived. Their place comes from descriptions by people who worked on the excavation. Their shape and number are a guess."
+    },
+    "binding": {
+      "name": "Binding and clasps",
+      "text": "When all the sheets were ready, they were sewn together and put between two wooden boards covered with leather. Parchment bends when the air is damp. Bronze clasps kept the book pressed shut and its pages flat.",
+      "spec": [["Found here", "Nearly 40 clasps (2009 report)"], ["Material", "Bronze"]],
+      "fact": "Parchment and leather rot in the soil here. Often a bronze clasp is all that is left of a whole book.",
+      "note": "The sewing frame and the table are a reconstruction."
+    },
+    "books": {
+      "name": "Books",
+      "text": "Every book was copied by hand, letter by letter. In this age books were written in two Slavonic alphabets, Glagolitic and Cyrillic, and many were translated from Greek. In the model the books lie flat on the shelves, as was usual in the Middle Ages.",
+      "spec": [["Alphabets", "Glagolitic, Cyrillic, Greek"]],
+      "note": "We do not know which surviving books, if any, were written here. The shelves are a guess."
+    },
+    "walls": {
+      "name": "Walls",
+      "text": "Four or five rows of white limestone, then three or four rows of brick, and again from the beginning. This “mixed masonry” was known from Roman times. It was also used in the Great Basilica of Pliska, the first Bulgarian capital.",
+      "spec": [["Stone", "Soft limestone"], ["Highest ruins", "≈ 3 m"]],
+      "note": "The thickness of the walls is measured on the sketch plan. The windows and the white plaster inside are a guess."
+    },
+    "vaults": {
+      "name": "Vaults",
+      "text": "A vault is a curved ceiling of brick or stone. Each side room here has its own small vault, resting on the short walls between the rooms. Together they carry the upper floor.",
+      "spec": [["Found", "Fallen vaults, 2005"]],
+      "note": "The model shows brick vaults over the rooms and wooden beams over the corridor. How the corridor was really covered is not known."
+    },
+    "benches": {
+      "name": "Stone benches",
+      "text": "Archaeologists found low stone benches in the west wing. They end before the antechamber. People could sit on them, or keep things off the cold floor.",
+      "spec": [["Found", "In the west wing"]],
+      "note": "The benches in the big hall are our guess, and so is their exact size."
+    },
+    "roof": {
+      "name": "Roof",
+      "text": "A simple roof with two slopes, covered with clay tiles and held up by wooden frames. Books and water do not mix, so a good roof was important.",
+      "note": "No source describes the roof. The model shows a usual tiled roof of the time."
+    },
+    "monastery": {
+      "name": "The monastery",
+      "text": "The scriptorium was part of a large monastery. Around it stood a church with three rounded arms, a tower, houses for the monks, stores and a holy spring. Here they are shown only as low walls, like a plan drawn on the ground.",
+      "spec": [["Area", "≈ 10,000 m²"], ["Dedicated to", "The Mother of God (probably)"]],
+      "fact": "A lead seal of Prince Boris I, who made Bulgaria Christian, was found at this place. Many scholars think he founded the monastery.",
+      "note": "The layout follows a sketch by “Cherno More” on Wikimedia Commons (CC BY-SA 4.0). It is not an exact survey, and a large part of the monastery is not excavated yet."
+    }
+  }
+}

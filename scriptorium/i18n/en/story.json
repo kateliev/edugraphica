@@ -1,0 +1,124 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "_sources": "documentation/varna-scriptorium-sources.md — the craft is described as it was done in medieval workshops in general, and the text says so",
+  "pageTitle": "How a book was made",
+  "chip": "Near Varna, about AD 900",
+  "title": "How a book was made",
+  "lead": "Today a printer makes a page in a second. Around the year 900 a single book could take months. Let us follow one from the animal skin to the bronze clasp. The building is real: its ruins lie in the hills above Varna. The styluses and the clasps are real too. The rest of our story shows how books were made in the medieval world in general.",
+  "sections": [
+    {
+      "heading": "A house for books",
+      "paragraphs": [
+        "In 864 or 865 Prince Boris I was baptised, and Bulgaria became a Christian country. Churches needed books, and at first the books were in Greek. In 886 pupils of Cyril and Methodius came to Bulgaria. They brought something new: books in a language that people here could understand.",
+        "Soon books were being translated and copied in several places. One of them was the monastery above Varna. It had a building about 40 metres long where people wrote: a scriptorium."
+      ],
+      "figure": "plan"
+    },
+    {
+      "heading": "From skin to page",
+      "paragraphs": [
+        "It starts with the skin of a sheep, a goat or a calf. The skin lies in lime water until the hair comes off. Then it is stretched on a wooden frame and scraped with a curved knife until it is thin and smooth. This is parchment.",
+        "One animal gives only a few sheets. A thick book could need a whole flock. That is why books were treasures."
+      ]
+    },
+    {
+      "heading": "Practice on wax",
+      "paragraphs": [
+        "Nobody lets a beginner write on a sheet like that. Pupils practised on wooden tablets covered with wax. They scratched the letters with the sharp end of a stylus and rubbed out their mistakes with the flat end.",
+        "Archaeologists found more than 30 iron styluses in the building. They think that it held not only the scriptorium but also a school and a library."
+      ],
+      "fact": "A tablet could be used again and again. That makes it a little like a tablet today."
+    },
+    {
+      "heading": "Black and red",
+      "paragraphs": [
+        "Ink had to be made too. One recipe used soot. Another used oak galls, the small round balls that grow on oak trees when an insect lays its eggs there, mixed with iron salts. Such ink turns darker as it dries and bites into the parchment.",
+        "Red was for titles and for the first letters. Sometimes painters added ornaments in other colours."
+      ]
+    },
+    {
+      "heading": "At the table",
+      "paragraphs": [
+        "First the scribe draws thin lines with a hard point, so that the rows stay straight. Then the work begins: dip the pen, write a few letters, dip again. An older book lies open beside the sheet, and the scribe copies it.",
+        "The tables probably stood in the wide corridor, and the small rooms on both sides held what was needed. The work was hard for the eyes, the back and the fingers. In many old books scribes left a note at the end and asked readers to forgive their mistakes."
+      ],
+      "fact": "Two alphabets were in use at the time: Glagolitic, created by St. Cyril, and the newer Cyrillic, which took most of its letters from Greek."
+    },
+    {
+      "heading": "Sewn and closed",
+      "paragraphs": [
+        "The sheets are folded in half and put one inside the other, usually four at a time. Such a bundle is called a quire. The quires are sewn together, and wooden boards covered with leather protect them.",
+        "Last come the clasps. Parchment remembers that it was once a skin: in damp air it curls. Bronze clasps hold the book shut. Nearly 40 of them were found here."
+      ],
+      "figure": "quire"
+    },
+    {
+      "heading": "The hill moves",
+      "paragraphs": [
+        "The monastery flourished for about a century. Towards the end of the 10th century life here changed. At first archaeologists thought of war. Later they found signs of a landslide: the hill itself had moved. Sources do not agree on the date, and some put the end as late as the 12th century.",
+        "People later built small houses among the ruins. The books were gone, and nobody remembered the scribes."
+      ]
+    },
+    {
+      "heading": "Found again",
+      "paragraphs": [
+        "The archaeologist Karel Škorpil studied the place at the beginning of the 20th century, after a lead seal of Prince Boris I turned up in a vineyard. Large excavations started in 1995, led by Kazimir Popkonstantinov with Rosina Kostova and Valentin Pletnyov.",
+        "Less than half of the monastery has been uncovered. Perhaps the next clasp, or the answer to who founded the monastery, still lies under the grass."
+      ]
+    }
+  ],
+  "figureText": {
+    "plan": {
+      "caption": "The writing floor in our model. The walls follow a sketch plan of the ruins; the use of the rooms is a guess.",
+      "aria": "Plan of the scriptorium: a long hall with a corridor and five rooms on each side, and a west wing with an antechamber and a store. Numbers mark the places of the work.",
+      "antechamber": "antechamber",
+      "store": "store",
+      "yard": "yard",
+      "north": "N",
+      "stops": ["Parchment", "Wax tablets for practice", "Inks and colours", "The writing tables", "Binding", "Finished books"]
+    },
+    "quire": {
+      "caption": "From a sheet to a book.",
+      "aria": "Four steps: a sheet with a fold line, four folded sheets one inside the other, bundles sewn together on three bands, a closed book with two clasps.",
+      "stops": ["A sheet: 2 leaves, 4 pages", "Four folded sheets make a quire: 8 leaves, 16 pages", "The quires are sewn together", "Boards, leather and bronze clasps"]
+    }
+  },
+  "facts": {
+    "heading": "The scriptorium in numbers",
+    "spec": [["Built", "about AD 900"], ["Length", "≈ 40 m"], ["Width", "≈ 10 m"], ["Corridor", "5 m wide"], ["Styluses found", "over 30"], ["Clasps found", "nearly 40"]]
+  },
+  "timeline": {
+    "heading": "From baptism to excavation",
+    "items": [
+      ["864–865", "Prince Boris I is baptised."],
+      ["886", "Pupils of Cyril and Methodius come to Bulgaria."],
+      ["889", "Boris gives up the throne and enters a monastery."],
+      ["893", "Simeon becomes ruler."],
+      ["≈ 900", "The scriptorium above Varna is at work."],
+      ["≈ 1000", "The monastery declines; a landslide damages it."],
+      ["20th c.", "Early in the century Karel Škorpil studies the place."],
+      ["1995", "Large excavations begin."],
+      ["2005", "Fallen vaults are found in the scriptorium."]
+    ]
+  },
+  "cta": {
+    "heading": "Look inside",
+    "text": "Take off the roof and walk between the tables in the 3D model.",
+    "label": "Open the 3D model",
+    "href": "scriptorium/"
+  },
+  "sources": {
+    "heading": "Sources",
+    "items": [
+      ["FastiOnline: excavations at Karaach Teke (K. Popkonstantinov, V. Pletnyov, R. Kostova)", "https://www.fastionline.org/s/excavation/item/27991"],
+      ["Archaeology in Bulgaria, 2016: the monastery with the scriptorium near Varna", "https://archaeologyinbulgaria.com/2016/01/03/bulgarias-varna-to-turn-major-9th-century-monastery-with-scriptorium-from-first-bulgarian-empire-into-cultural-tourism-site/"],
+      ["N. Ovcharov, Trud, 2019: Скрипториите на княз Борис-Михаил", "https://trud.bg/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80%D0%B8%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BA%D0%BD%D1%8F%D0%B7-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D0%BC%D0%B8%D1%85%D0%B0%D0%B8%D0%BB/"],
+      ["National Geographic Bulgaria, 2009: a lead seal and book clasps", "https://www.nationalgeographic.bg/?article=2552&cid=120"],
+      ["Sketch plan of the monastery: Cherno More, Wikimedia Commons, CC BY-SA 4.0", "https://commons.wikimedia.org/wiki/File:Zarski_Manastir_-_EN.svg"],
+      ["Wikipedia: Preslav Literary School", "https://en.wikipedia.org/wiki/Preslav_Literary_School"],
+      ["The Metropolitan Museum: The Art of the Book in the Middle Ages", "https://www.metmuseum.org/essays/the-art-of-the-book-in-the-middle-ages"],
+      ["Fordham University: Glossary of Terms Used in Paleography", "https://origin-rh.web.fordham.edu/halsall/byz/paleoggloss.asp"]
+    ]
+  }
+}

@@ -18,6 +18,9 @@ turn, take apart and explore part by part, plus the story around it. For young p
   building found in Bulgaria. A 3D model shown as an ink-and-wash drawing, because everything above the ruins
   is a reconstruction: 16 parts, a switch between AD 200 and today (the ruins and the church of St. Atanas), four floors from the vaults down to the furnaces, and a section. A story page
   follows an afternoon at the baths.
+- **[Varna Scriptorium](scriptorium/)** — the building in the monastery at Karaach Teke, above Varna, where monks wrote
+  books about AD 900. Also a drawing-like reconstruction: 16 parts, floors that lift off down to the writing hall,
+  and a section. A story page shows how a book was made, from the skin to the clasp.
 
 ## How it is built
 
@@ -25,8 +28,9 @@ A static site with no build step, served by GitHub Pages from `main`. 3D runs on
 [three.js](https://threejs.org), loaded from a CDN. The interface and the 3D explorer come from
 [youngsails.org](https://youngsails.org). Shared styles and code live in `assets/`; each microsite has
 its own folder with its model, texts and theme. See [documentation/README.md](documentation/README.md)
-for the structure and how to add a topic, and [documentation/drazki-sources.md](documentation/drazki-sources.md)
-and [documentation/varna-thermae-sources.md](documentation/varna-thermae-sources.md) for the sources of the models.
+for the structure and how to add a topic, and [documentation/drazki-sources.md](documentation/drazki-sources.md),
+[documentation/varna-thermae-sources.md](documentation/varna-thermae-sources.md)
+and [documentation/varna-scriptorium-sources.md](documentation/varna-scriptorium-sources.md) for the sources of the models.
 
 Run it locally:
 

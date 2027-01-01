@@ -1,0 +1,74 @@
+# The Varna scriptorium (Karaach Teke) — sources and research notes
+
+Research for the microsite `scriptorium/`: a 3D model of the medieval scriptorium in the monastery at
+Karaach Teke, Varna, built the same way as the Thermae, and a story page about how a book was made.
+Status: first version, 2027-01-01, English and Bulgarian.
+
+**The excavation reports themselves have not been read yet** (see "To get"). The model rests on a sketch plan
+from Wikimedia Commons and on numbers in short reports and press articles. Most of what stands above
+knee height is a reconstruction; see "Guesses in the model".
+
+## Sources
+
+| Source | Used for |
+|---|---|
+| [FastiOnline, Karaach Teke (AIAC_637)](https://www.fastionline.org/s/excavation/item/27991), K. Popkonstantinov, V. Pletnyov, R. Kostova; seasons 2005, 2007, 2008. **Read only as search extracts**: the site checks for robots | Antechamber 8.70 × 5 m; west entrance 1.40 m; stone benches in the western wing; the building to the south-west (1.50 m from the antechamber, entrance 1.20 m, six pairs of pilasters) |
+| [Sketch plan by "Cherno More"](https://commons.wikimedia.org/wiki/File:Zarski_Manastir_-_EN.svg), Wikimedia Commons, 28 Feb 2022, **CC BY-SA 4.0**; photos "Царски Манастир Варна 01–45" in the same place | The plan of all the walls; which building is which; the look of the masonry |
+| [Archaeology in Bulgaria, 3 Jan 2016](https://archaeologyinbulgaria.com/2016/01/03/bulgarias-varna-to-turn-major-9th-century-monastery-with-scriptorium-from-first-bulgarian-empire-into-cultural-tourism-site/) | 12 rooms; finds; history of the digs |
+| [N. Ovcharov, Trud, 2019](https://trud.bg/%D1%81%D0%BA%D1%80%D0%B8%D0%BF%D1%82%D0%BE%D1%80%D0%B8%D0%B8%D1%82%D0%B5-%D0%BD%D0%B0-%D0%BA%D0%BD%D1%8F%D0%B7-%D0%B1%D0%BE%D1%80%D0%B8%D1%81-%D0%BC%D0%B8%D1%85%D0%B0%D0%B8%D0%BB/) | 35 × 10 m; 12 rooms |
+| [National Geographic Bulgaria, 25 Aug 2009](https://www.nationalgeographic.bg/?article=2552&cid=120) | Nearly 40 bronze clasps; parchment fragments; seal of the protospatharios Antony; "active 9th–12th c." |
+| dveri.bg, article 6602, after Popkonstantinov. **Read only as a search extract** (the site refuses robots) | 40 × 10 m; rooms about 3 × 2.40 m without doors; corridor 5 m wide with the tables |
+| chernomore.bg (2008); varnahistory (blog of a participant in the 2012 dig) | 13 rooms; bath and latrine; tables along the corridor walls, scribes in pairs |
+| Trakiyski, [journals.mu-varna.bg](https://journals.mu-varna.bg/) no. 5829 | Other date for the end: 12th c. |
+| [The Met: The Art of the Book in the Middle Ages](https://www.metmuseum.org/essays/the-art-of-the-book-in-the-middle-ages); [Fordham: paleography glossary](https://origin-rh.web.fordham.edu/halsall/byz/paleoggloss.asp) | How books were made |
+| Wikipedia: [Preslav Literary School](https://en.wikipedia.org/wiki/Preslav_Literary_School), Council of Preslav | Dates 886, 889, 893 |
+
+## Facts
+
+- **Place**: Karaach Teke, on the Frangen plateau, 43°14′25″ N 27°53′43″ E. About 10 decares; less than half is excavated.
+- **Date**: built at the end of the 9th or the start of the 10th c. Lead seals of Boris, Simeon and Peter. That Boris I founded it is a hypothesis.
+- **Scriptorium**: a hall with a 5 m corridor and open side rooms on both sides; a western wing with an antechamber.
+- **Masonry**: 3–4 courses of brick, then 4–5 courses of limestone, as in the Great Basilica of Pliska. The ruins stand up to about 3 m.
+- **Upper floor**: inferred by the archaeologists from the massive walls and from two fallen vaults found in 2005.
+- **Finds**: over 30 iron styluses, nearly 40 bronze book clasps, parchment fragments.
+- **Digs**: K. Škorpil (early 20th c.), Pokrovsky (1940s), Mirchev, and the main campaign from 1995 (Popkonstantinov, Kostova, Pletnyov).
+
+## Where the sources disagree
+
+| Question | Versions | In the model and texts |
+|---|---|---|
+| Length | 40 × 10 m (most, after Popkonstantinov) / 35 × 10 m (Ovcharov) | 40 × 10 m |
+| Rooms | 12 / 13 | 12 built (10 side rooms, antechamber, west room); the text gives both |
+| Width of a side room | about 3 m reported / about 4.2 m on the sketch | The sketch; said in the text |
+| End | late 10th – early 11th c., landslide / 12th c. | "about 1000"; the story gives both |
+| Discovery | 1899 / 1921 | "early in the 20th century" |
+| Scale of the sketch | its two scale bars differ: 18.8 / 21.7 px per metre | 18.8, because the antechamber then measures 8.8 × 5.3 m, as reported |
+
+## Guesses in the model
+
+No source for these; they are plausible, not known: windows and their places; height and form of the upper
+floor; the roofs; plaster inside; the stairs in the antechamber; the barrel vaults over each side room; timber
+over the corridor; benches inside the hall; the work done in each room; all the furniture; people; trees and the
+slope. The other buildings are shown only as low walls, since their heights are unknown. The identity of each building
+(school, abbot's house …) is the sketch author's.
+
+From general knowledge of the craft, not from the sources above: the lime bath, the stretching frame, the
+quire of eight leaves (kola), sewing on a frame, boards and leather. Nothing shows that
+parchment was prepared inside this building.
+
+## Licence of the plan
+
+The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story
+page. The site's own content is CC BY-NC-SA 4.0. To avoid any doubt about the share-alike condition, ask the author
+or replace it with the published excavation plan.
+
+## Bulgarian terms to check
+
+скрипторий · стилус (писало) · кола (quire) · преддверие (antechamber) · хранилище (west room) ·
+закопчалки (clasps) · шикалки (oak galls) · пергамент
+
+## To get
+
+- Yearly reports in *Археологически открития и разкопки* (Popkonstantinov, Kostova, Pletnyov; 1995–2012) with the excavator's plan.
+- K. Popkonstantinov and R. Kostova on the scriptorium; R. Kostova on the monasteries of early medieval Bulgaria.
+- The Regional Museum of History, Varna: plan, section of the vaults, photos of the styluses and clasps with a scale.
