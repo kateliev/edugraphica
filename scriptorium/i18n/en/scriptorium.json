@@ -162,6 +162,23 @@
       "fact": "The supports of the dome have curved corners. In medieval Bulgaria only one other church like that is known, at Patleina near Preslav.",
       "note": "The plan, the platform, the gallery, the marble, the tiles and the paintings come from the archaeologists. The height, the dome’s shape, the windows, the roofs, the painted pattern and the exact place of the gallery are a guess."
     },
+    "tower": {
+      "name": "Tower",
+      "text": "A strong round tower stood beside the scriptorium. Monks could watch the road and the sea from it, and hide there with their books and treasures if danger came. Archaeologists write that it also had a chapel. In the model the chapel is on the ground floor. The wall next to the tower runs north to the scriptorium and divides the yard.",
+      "spec": [
+        ["Outside width on the plan", "≈ 5 m"],
+        ["Height in the model", "≈ 15 m, a guess"]
+      ],
+      "note": "The ring of walls is on both sketches of the ruins: in one it is closed, in the other it opens to the south. The number of floors, the windows, the roof and the place of the chapel are a guess. What the tower was used for is our guess too."
+    },
+    "well": {
+      "name": "Holy well",
+      "text": "A spring that people believe to be holy is called an “ayazmo” in Bulgarian. This one had its own small building, turned at an angle to all the others. Water was one of the reasons for building a monastery here: the spring on this terrace was already known in Roman times.",
+      "spec": [
+        ["Size on the plan", "≈ 3 × 3 m"]
+      ],
+      "note": "The small square building and the wall beside it are on the sketch plan. The arches, the basin, the roof and the stone channel are a guess."
+    },
     "monastery": {
       "name": "The monastery",
       "text": "The scriptorium was part of a large monastery. Around it stood a church with three rounded arms, a tower, houses for the monks, stores and a holy spring. Here they are shown only as low walls, like a plan drawn on the ground.",

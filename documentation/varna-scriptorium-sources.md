@@ -87,6 +87,13 @@ Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the w
 - **Guesses**: all heights (walls 5–7 m, dome 11.8 m), windows, roofs, the line of the gallery and its columns, the altar screen, the pattern of
   the tiles and paintings, the lamp, the semantron.
 
+### Tower and holy well
+- **Known**: "a huge tower with a chapel" (Varna Heritage); the spring was used already in Roman times (Popkonstantinov and Kostova 2008).
+- **From the sketches**: a ring about 5 m wide, closed on the 2022 sketch, open to the south (a horseshoe) on the 2019 one; a wall from it to the
+  scriptorium with a small space between; a tilted square building about 3 × 3 m with a wall to the north.
+- **Guesses**: height of the tower (12 m to the roof, 15 m with it), floors, windows, roof, purpose; the chapel on the ground floor; arches, basin, roof
+  and water channel of the well. The chapel may have been on top, as in the much later tower at Rila.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story

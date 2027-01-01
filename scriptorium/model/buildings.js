@@ -10,7 +10,8 @@ import * as THREE from 'three';
 import { V3 } from '../../assets/js/explorer/geometry.js';
 
 // rooms with plastered walls, up to height y: boxes [y, x0, x1, z0, z1] or circles [y, x, z, radius]; a little larger than the room
-export const INSIDE = [];
+const TW = { x: 10.1, z: 20, r: 2.25 }, WELL = { x: 8.5, z: 28.9, yaw: .46 };   // tower; holy well
+export const INSIDE = [[12, TW.x, TW.z, 1.95]];
 const CH = { x: 43.2, z: 17.9, r: 2.1, f: .3 };   // church: middle of the dome, half the square under it, floor
 export const CHURCH_INSIDE = [[4.9, 34.9, 41.3, 14.6, 21.2], [7.3, CH.x - 2.2, CH.x + 2.2, CH.z - 2.2, CH.z + 2.2], [10, CH.x, CH.z, 1.95], [5.3, CH.x, CH.z - 3, 1.95], [5.3, CH.x, CH.z + 3, 1.95], [5.3, CH.x + 3, CH.z, 1.95]];
 
@@ -154,6 +155,55 @@ export function createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFr
       const on = at(P, 'base', X + 3.3, f, Z); on('marble', C(.2, .28, .85)); on('marble', B(.8, .1, 1.3, 0, .85)); on('red', B(.84, .015, .7, 0, .95)); closedBook(on, 0, .97, 0, .28, .36, .09);
       for (const s of [-1, 1]) { on('bronze', C(.03, .05, .3, 0, .96, s * .5)); on('page', C(.02, .02, .2, 0, 1.26, s * .5)); }
       const l = at(P, 'vault', X, hs - 2.6, Z); l('bronze', new THREE.TorusGeometry(.7, .025, 6, 32).rotateX(Math.PI / 2)); for (let i = 0; i < 8; i++) l('bronze', C(.05, .02, .09, .7 * Math.cos(i * Math.PI / 4), .02, .7 * Math.sin(i * Math.PI / 4), 8)); l('iron', C(.012, .012, 2.6, 0, 0, 0, 6)); for (const a of [0, 1]) l('iron', B(a ? .03 : 1.4, .03, a ? 1.4 : .03, 0, -.01)); }
+  }
+
+  /* ============================== THE TOWER ==============================
+     A ring on the sketch, "a huge tower with a chapel" in the reports; the wall beside it runs to the scriptorium. */
+  {
+    const P = 'tower', { x: X, z: Z, r } = TW, t = .9, top = 12.2, o = { part: P, y0: -.9 }, floors = [3.9, 7.1, 10.1];
+    const slits = [...[-30, 100].map(a => ({ a, w: .45, y: 1.3, h: .9 }))];
+    roundWall(P, 'wall', 'base', X, Z, r, t, -90, 270, -.9, 3.4, [...slits, { a: 180, w: .95, y: .02, h: 1.75 }]);
+    roundWall(P, 'wall', 'base', X, Z, r, t, -90, 270, 3.4, 9.6, [20, 110, 200].map((a, i) => ({ a, w: .4, y: 5 + i * .9, h: 1 })));
+    roundWall(P, 'wall', 'base', X, Z, r, t, -90, 270, 9.6, top, [-45, 0, 45, 90, 135, 180, 225].map(a => ({ a, w: .75, y: 10.5, h: .75 })));
+    for (const y of [9.5, top - .1]) sector(P, 'stone', 'roof', X, Z, r + .4, r + .62, 0, 360, y, y + .16);
+    lathe(P, 'tileRound', 'roof', X, top, Z, [[r + .85, 0], [r + .85, .16], [1.2, 1.9], [0, 2.9]], 40);
+    { const on = at(P, 'roof', X, top + 2.8, Z); on('iron', C(.05, .07, .3)); on('iron', B(.06, .7, .06, 0, .2)); on('iron', B(.06, .06, .44, 0, .6)); }
+    put(P, 'floor', 'base', new THREE.CylinderGeometry(r - .2, r - .2, .8, 32).translate(X - XC, -.39, Z - ZC));
+    for (const y of floors) { put(P, 'plank', 'upper', new THREE.CylinderGeometry(r - t / 2 - .02, r - t / 2 - .02, .08, 32).translate(X - XC, y - .04, Z - ZC)); for (const k of [-.9, 0, .9]) { const h = Math.sqrt(1.75 ** 2 - k * k); box(P, 'wood', 'upper', X - h, y - .26, Z + k - .09, X + h, y - .08, Z + k + .09); } }
+    // the chapel, here on the ground floor: a small altar, an icon, candles (on which floor it was we do not know)
+    { const on = at(P, 'base', X + .95, .01, Z); on('marble', C(.16, .22, .85)); on('marble', B(.5, .08, .9, 0, .85)); on('red', B(.52, .012, .5, 0, .93)); closedBook(on, 0, .945, 0, .2, .26, .07);
+      on('wood', B(.05, .62, .46, .62, 1.25)); on('ochre', B(.02, .52, .36, .59, 1.3)); on('blue', B(.01, .24, .2, .578, 1.32)); on('skin', new THREE.SphereGeometry(.05, 10, 8).scale(.3, 1, 1).translate(.575, 1.63, 0));
+      for (const s of [-1, 1]) { on('bronze', C(.02, .09, 1, -.15, 0, s * .78)); on('page', C(.02, .02, .22, -.15, 1, s * .78)); } }
+    // the yard wall and the small stair room between it and the tower
+    const wx = 6.25, h = 2.7;
+    W(wx, 11.25, wx, 21.75, .7, h, [{ at: 14.2, w: 1.5, y: -.1, h: 1.5, arch: true }], o);
+    for (const [a, b] of [[11.25, 21.75]]) { slab(P, 'tile', 'roof', [[wx, h + .32, a], [wx, h + .32, b], [wx - .55, h + .08, b], [wx - .55, h + .08, a]], .1); slab(P, 'tile', 'roof', [[wx, h + .32, a], [wx, h + .32, b], [wx + .55, h + .08, b], [wx + .55, h + .08, a]], .1); }
+    W(wx + .35, 18.5, X - 1.9, 18.5, .6, 4.6, [], o); W(wx + .35, 21.4, X - 1.9, 21.4, .6, 4.6, [{ at: 7.35, w: .8, y: .02, h: 1.7, arch: true }], o);
+    W(wx, 18.2, wx, 21.7, .7, 4.6, [], { ...o, y0: h });
+    slab(P, 'tile', 'roof', [[wx - .6, 4.55, 17.95], [wx - .6, 4.55, 21.95], [X - 1.9, 5.65, 21.95], [X - 1.9, 5.65, 17.95]]);
+    { const on = at(P, 'base', X - .6, 0, Z + 1.05), a = (m, g) => on(m, g.rotateX(-.2).translate(0, 0, .2)); for (const s of [-.22, .22]) a('wood', B(.06, 4.5, .06, s)); for (let i = 1; i < 15; i++) a('wood', B(.44, .04, .04, 0, i * .3)); }   // a ladder
+    ring(X, Z, r + t / 2, 0); ring(X, Z, r + t / 2, top); for (const a of [0, 90, 180, 270]) { const u = (r + t / 2) * Math.cos(a * RAD), v = (r + t / 2) * Math.sin(a * RAD); line([X + u, 0, Z + v], [X + u, top, Z + v], [X, top + 2.9, Z]); }
+    line([wx, 0, 11.3], [wx, h, 11.3], [wx, h, 21.7], [wx, 0, 21.7]);
+  }
+
+  /* ============================== THE HOLY WELL ============================== a small square building, turned against the others */
+  {
+    const P = 'well', { x: X, z: Z, yaw } = WELL, y = groundAt(X, Z) + .12, k = 1.35, t = .6;
+    inFrame(X, y, Z, yaw, () => {
+      const o = { part: P, y0: -.9 }, arch = [{ at: 0, w: 1.15, h: 1.35, arch: true }];
+      box(P, 'stone', 'base', -k - .6, -.9, -k - .6, k + .6, 0, k + .6);
+      for (const s of [-1, 1]) { W(-k - t / 2, s * k, k + t / 2, s * k, t, 2.7, arch, o); W(s * k, -k + t / 2, s * k, k - t / 2, t, 2.7, arch, o); }
+      // the basin: a low marble edge, water, a spout in the shape of a shell
+      for (const s of [-1, 1]) { box(P, 'marble', 'base', -.72, 0, s * .62 - .1, .72, .5, s * .62 + .1); box(P, 'marble', 'base', s * .62 - .1, 0, -.52, s * .62 + .1, .5, .52); }
+      box(P, 'water', 'base', -.52, 0, -.52, .52, .36, .52);
+      const on = at(P, 'base', .78, .5, -.78); on('clay', C(.1, .07, .22)); on('wood', C(.14, .12, .22, -.4, -.5, 1.55));
+      put(P, 'tile', 'roof', new THREE.CylinderGeometry(.06, (k + t / 2 + .35) * Math.SQRT2, 1.5, 4, 1).rotateY(Math.PI / 4).toNonIndexed().translate(-XC, 2.7 + .75, -ZC));
+      const c = at(P, 'roof', 0, 4.1, 0); c('iron', B(.05, .5, .05)); c('iron', B(.05, .05, .3, 0, .28));
+    });
+    // the channel that brings the water from the hill
+    box(P, 'stone', 'base', 6.1, -.9, 24.6, 6.3, .28, 28.1); box(P, 'stone', 'base', 6.6, -.9, 24.6, 6.8, .28, 28.1); box(P, 'water', 'base', 6.3, -.9, 24.65, 6.6, .16, 28.1); box(P, 'stone', 'base', 6.1, -.9, 24.4, 6.8, .28, 24.65);
+    { const q = k + t / 2, p = [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([u, v]) => [X + u * Math.cos(yaw) + v * Math.sin(yaw), Z - u * Math.sin(yaw) + v * Math.cos(yaw)]);
+      line(...p.map(([a, b]) => [a, y, b])); line(...p.map(([a, b]) => [a, y + 2.7, b])); for (const [a, b] of p.slice(1)) line([a, y, b], [a, y + 2.7, b], [X, y + 4.2, Z]); }
   }
   return outline;
 }
