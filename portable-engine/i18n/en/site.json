@@ -1,0 +1,14 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "name": "Portable steam engine",
+  "tagline": "The engine that went to the work",
+  "card": "A 3D model of the kind of steam engine that helped to build Varna harbour: follow the way from the fire to the flywheel, cut it open and see what the steam does.",
+  "nav": {
+    "model": "The engine",
+    "thresher": "Thresher",
+    "crusher": "Stone breaker",
+    "mixer": "Concrete",
+    "pump": "Pump"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete — to be read by the owner",
+  "name": "Паролокомобил",
+  "tagline": "Машината, която отива при работата",
+  "card": "3D модел на парна машина като тази, с която е строено Варненското пристанище: проследете пътя от огъня до маховика, отворете разреза и вижте какво върши парата.",
+  "nav": {
+    "model": "Машината",
+    "thresher": "Вършачка",
+    "crusher": "Каменотрошачка",
+    "mixer": "Бетон",
+    "pump": "Помпа"
+  }
+}

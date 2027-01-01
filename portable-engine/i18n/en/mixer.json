@@ -1,0 +1,104 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "pageTitle": "Concrete mixer · Portable steam engine",
+  "title": "Concrete",
+  "overview": {
+    "chip": "Overview",
+    "badge": "At the harbour",
+    "heading": "Work at the harbour: mixing concrete",
+    "text": "Harbour walls stand in water all their life, so they need a stone that can be made to measure: concrete. Broken stone, sand, cement and water go into the iron drum, the steam engine turns it, and the mixture falls into a wagon. From there it goes into wooden moulds. When it has set, each mould gives one large block for the quay or the breakwater.",
+    "spec": [
+      [
+        "Work",
+        "Mixes concrete for blocks"
+      ],
+      [
+        "Driven by",
+        "A belt, then two gear wheels"
+      ],
+      [
+        "Size of one load",
+        "≈ 0.6 m³ (¾ cubic yard)"
+      ],
+      [
+        "Turns",
+        "About 1 for every 2 of the engine"
+      ]
+    ],
+    "fact": "For Varna harbour the government itself supplied the special hydraulic lime and the cement. Hydraulic means that it sets under water too.",
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Change the speed and watch the belt carry it over to the other machine. The drum follows a drawing in a British building handbook of the time, which says that a similar mixer was used at Dover harbour. We do not know if such a machine stood in Varna."
+  },
+  "groups": {
+    "power": "Power",
+    "machine": "The machine",
+    "goods": "The work"
+  },
+  "controls": {
+    "speed": "Speed",
+    "speedFmt": {
+      "one": "{n} turn a minute",
+      "other": "{n} turns a minute"
+    },
+    "stopped": "stopped",
+    "place": "Place",
+    "field": "In the field",
+    "sea": "By the sea"
+  },
+  "looks": {
+    "day": "Day",
+    "dawn": "Dawn"
+  },
+  "colours": {
+    "graphite": "Graphite, like the museum model",
+    "green": "Green",
+    "red": "Dark red"
+  },
+  "parts": {
+    "engine": {
+      "name": "Portable steam engine",
+      "text": "The engine stands still and gives the power. Its flywheel turns the belt, and the belt turns the other machine. When the work here is finished, horses pull the engine to the next place. Its own parts are explained in the chapter “The engine”."
+    },
+    "belt": {
+      "name": "Driving belt",
+      "text": "It carries the turning from the engine to the mixer. If the mixer jams, the belt slips, and nothing breaks."
+    },
+    "pulley": {
+      "name": "Belt pulley",
+      "text": "It is half as large as the flywheel of the engine, so it turns twice as fast. That is too fast for mixing, so the gear wheels come next."
+    },
+    "gears": {
+      "name": "Gear wheels",
+      "text": "A small wheel with 13 teeth turns a large one with 56. The drum turns about four times more slowly than the pulley, but with about four times more force."
+    },
+    "drum": {
+      "name": "Mixing drum",
+      "text": "A closed iron cylinder, set askew on its shaft. With every turn it throws the load from side to side and from end to end. So all the stones get a coat of cement.",
+      "fact": "People with shovels can mix small amounts just as well. For a harbour, a machine is faster and the concrete is more even."
+    },
+    "stand": {
+      "name": "Timber stand",
+      "text": "It holds the drum high above the rails, so a wagon can stop right under it. The platform behind is for the people who fill it."
+    },
+    "wagon": {
+      "name": "Wagon on rails",
+      "text": "The fresh concrete falls into it. Concrete must not wait: after an hour or so it starts to set. The rails take it quickly to the moulds."
+    },
+    "cement": {
+      "name": "Cement in barrels",
+      "text": "A fine grey powder, which came in wooden barrels. With water it turns to stone. It has to stay dry until then."
+    },
+    "gravel": {
+      "name": "Broken stone and sand",
+      "text": "Stone fills most of the room, sand fills the gaps between the stones, and the cement glues it all together."
+    },
+    "mould": {
+      "name": "Mould",
+      "text": "A strong box of planks without a lid. The concrete is rammed into it and left to harden. Then the planks are taken off and used again."
+    },
+    "blocks": {
+      "name": "Finished blocks",
+      "text": "Each weighs nearly two tonnes. Rings are left in the top, so that a crane can lift the block and set it in its place."
+    }
+  }
+}

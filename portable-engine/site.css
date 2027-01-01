@@ -1,0 +1,22 @@
+/* Portable steam engine — microsite theme.
+   Loaded by every page of this microsite, after the site-wide tokens.css, base.css and the
+   layout file. Change the look of the whole microsite here by overriding the design tokens;
+   never restyle shared components and never edit assets/css/ for one microsite. */
+
+:root {
+  --sea: #1f5d82;                 /* links: as on the Drazki pages */
+  --loading: #c3cfae;             /* behind the waiting picture, until it is there: the glade in it */
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --sea: #6cb4dc; }
+}
+:root[data-theme="dark"] { --sea: #6cb4dc; }
+
+/* Five chapters do not fit on one row of the narrow column: there the tabs take two rows.
+   On phones they stay on one row and scroll sideways, as everywhere. */
+@media (min-width: 821px) {
+  .rail-nav > #siteNav { height: auto; min-height: var(--head-h); }
+  .rail-nav .site-tabs { flex-wrap: wrap; border-radius: 18px; }
+}
+/* browsers that can, cross-fade from chapter to chapter: the engine stays where it is, the other machine changes */
+@view-transition { navigation: auto; }

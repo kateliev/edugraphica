@@ -170,7 +170,12 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     liftStep(dt);
     if (!tween) return;
     tween.t += dt / tween.dur; const k = ease(Math.min(1, tween.t));
-    camera.position.lerpVectors(tween.p0, tween.p1, k); controls.target.lerpVectors(tween.t0, tween.t1, k);
+    controls.target.lerpVectors(tween.t0, tween.t1, k);
+    if (model.walkRound) {   // turn about the target instead of a straight line, which could lead through the model
+      const a = new THREE.Spherical().setFromVector3(tween.p0.clone().sub(tween.t0)), b = new THREE.Spherical().setFromVector3(tween.p1.clone().sub(tween.t1));
+      const turn = Math.atan2(Math.sin(b.theta - a.theta), Math.cos(b.theta - a.theta)), mix = THREE.MathUtils.lerp;
+      camera.position.setFromSphericalCoords(mix(a.radius, b.radius, k), mix(a.phi, b.phi, k), a.theta + turn * k).add(controls.target);
+    } else camera.position.lerpVectors(tween.p0, tween.p1, k);
     if (tween.t >= 1) tween = null;
   }
 
@@ -225,12 +230,13 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   $('spin').onclick = e => { controls.autoRotate = !controls.autoRotate; press(e.currentTarget, controls.autoRotate); };
   $('reset').onclick = resetView;
   function setMode(m) {
-    state.mode = m; press($('sceneWater'), m === 'water'); press($('sceneStudio'), m === 'studio');
+    state.mode = m; if (!$('sceneWater')) return;   // a page without the two buttons: the model has scenes of its own (portable-engine)
+    press($('sceneWater'), m === 'water'); press($('sceneStudio'), m === 'studio');
     stage.setMode(m, getComputedStyle(document.documentElement).getPropertyValue('--stage').trim());
     if (m === 'studio') { model.root.position.set(0, 0, 0); model.root.rotation.set(0, 0, 0); }
     model.onMode?.(m);
   }
-  $('sceneWater').onclick = () => setMode('water'); $('sceneStudio').onclick = () => setMode('studio');
+  if ($('sceneWater')) { $('sceneWater').onclick = () => setMode('water'); $('sceneStudio').onclick = () => setMode('studio'); }
   const themeWatch = () => { if (state.mode === 'studio') setMode('studio'); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeWatch);
   new MutationObserver(themeWatch).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -254,7 +260,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
       b.onclick = () => { stage.setPalette(p.key); lk.querySelectorAll('button').forEach(x => press(x, x === b)); };
       lk.appendChild(b);
     }
-    document.querySelector('.toolbar .seg').after(lk);
+    const seg = document.querySelector('.toolbar .seg'); if (seg) seg.after(lk); else toolbarEl.prepend(lk);
   }
 
   /* ---------------- 3D labels ---------------- */

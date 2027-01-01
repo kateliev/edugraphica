@@ -61,6 +61,16 @@ export const MICROSITES = [
     ],
   },
   {
+    id: 'portable-engine', path: 'portable-engine/', ready: true, card: 'portable-engine/card.jpg',
+    pages: [
+      { id: 'model', path: '' },
+      { id: 'thresher', path: 'thresher/' },
+      { id: 'crusher', path: 'crusher/' },
+      { id: 'mixer', path: 'mixer/' },
+      { id: 'pump', path: 'pump/' },
+    ],
+  },
+  {
     id: 'anatomy', path: 'anatomy/', ready: false, card: null,   // retired 2026-12-31, half finished; set ready: true to bring it back
     pages: [
       { id: 'body', path: '' },

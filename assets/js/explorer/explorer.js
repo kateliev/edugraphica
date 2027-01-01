@@ -18,6 +18,7 @@
 //   stage:     options for createStage (scale, view, shadowMap …) — see stage.js.
 //   motion:    gentle motion on the water { heave (m), pitch, roll (rad) }; defaults suit a dinghy.
 //   shadowSize (optional): half-size in metres of the sun's shadow box (default 4).
+//   walkRound (optional): true — the camera turns round the model on its way to a view, never straight through it.
 //   home.tallDrop (optional): how far the camera target drops on tall (phone) screens (default 0.75 m).
 import * as THREE from 'three';
 import { pickLang, pickGloss, loadStrings, loadRaw, t } from '../core/i18n.js';

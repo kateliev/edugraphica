@@ -1,0 +1,89 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "pageTitle": "Pump · Portable steam engine",
+  "title": "Pump",
+  "overview": {
+    "chip": "Overview",
+    "badge": "At the harbour",
+    "heading": "Work at the harbour: pumping water",
+    "text": "Anyone who digs next to the sea soon stands in water. Foundations cannot be built like that, so the pit has to be kept dry day and night. Here the steam engine turns a pump, the pump lifts the water out of the pit, and a wooden channel leads it away.",
+    "spec": [
+      [
+        "Work",
+        "Keeps a building pit dry"
+      ],
+      [
+        "Driven by",
+        "A belt from the flywheel"
+      ],
+      [
+        "Kind",
+        "Centrifugal pump"
+      ],
+      [
+        "Turns",
+        "≈ 3.8 for each turn of the engine"
+      ]
+    ],
+    "fact": "Centrifugal pumps driven by steam were already on show at the London exhibition of 1862.",
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Change the speed and watch the belt carry it over to the other machine. If the engine turns too slowly, no water comes: the pump needs speed. We do not know if this engine worked a pump in Varna; it is usual work on such sites. The sizes are estimates."
+  },
+  "groups": {
+    "power": "Power",
+    "machine": "The machine",
+    "goods": "The work"
+  },
+  "controls": {
+    "speed": "Speed",
+    "speedFmt": {
+      "one": "{n} turn a minute",
+      "other": "{n} turns a minute"
+    },
+    "stopped": "stopped",
+    "place": "Place",
+    "field": "In the field",
+    "sea": "By the sea"
+  },
+  "looks": {
+    "day": "Day",
+    "dawn": "Dawn"
+  },
+  "colours": {
+    "graphite": "Graphite, like the museum model",
+    "green": "Green",
+    "red": "Dark red"
+  },
+  "parts": {
+    "engine": {
+      "name": "Portable steam engine",
+      "text": "The engine stands still and gives the power. Its flywheel turns the belt, and the belt turns the other machine. When the work here is finished, horses pull the engine to the next place. Its own parts are explained in the chapter “The engine”."
+    },
+    "belt": {
+      "name": "Driving belt",
+      "text": "It joins the large flywheel to the small pulley of the pump. The long distance keeps the heavy engine away from the soft edge of the pit."
+    },
+    "pulley": {
+      "name": "Belt pulley",
+      "text": "It is almost four times smaller than the flywheel, so the pump turns almost four times faster than the engine."
+    },
+    "pump": {
+      "name": "Pump",
+      "text": "Inside the round iron case a wheel with blades spins very fast. It throws the water outwards, as a wet dog shakes off water, and the snail-shaped case leads it into the pipe.",
+      "fact": "Before the start, the pump is filled with water through the small funnel on top. It cannot suck when it is full of air."
+    },
+    "suction": {
+      "name": "Suction pipe",
+      "text": "It reaches down into the water. At its end there is an iron basket that keeps stones and mud out.",
+      "fact": "No pump can suck water up from deeper than about 10 metres, because it is the air outside that pushes the water up the pipe."
+    },
+    "channel": {
+      "name": "Pipe and channel",
+      "text": "The lifted water falls into a wooden channel and runs away by its own weight."
+    },
+    "pit": {
+      "name": "Building pit",
+      "text": "A hole for the foundations, lined with planks so that the sides do not fall in. Water keeps coming in, so the pump may not stop for long."
+    }
+  }
+}

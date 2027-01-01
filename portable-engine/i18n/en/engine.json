@@ -1,0 +1,284 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "pageTitle": "Portable steam engine",
+  "title": "Portable engine",
+  "overview": {
+    "chip": "Overview",
+    "badge": "1895–1906",
+    "heading": "Portable steam engine",
+    "text": "It looks like a railway engine, but it has no rails and cannot drive itself. Horses or oxen pulled it to a field, a mill or a building site. There it stood still, and its flywheel drove other machines with a long belt: pumps, stone crushers, saws, threshing machines. It was a power source on wheels from the time before electricity. An engine like this worked on the building of Varna harbour between 1895 and 1906; a scale model of it stands in the Museum of the History of Varna.",
+    "spec": [
+      [
+        "What it is",
+        "Steam engine on wheels"
+      ],
+      [
+        "Used in Varna",
+        "Building the harbour, 1895–1906"
+      ],
+      [
+        "Length of the boiler",
+        "≈ 3 m"
+      ],
+      [
+        "Height with the chimney",
+        "≈ 4.4 m"
+      ],
+      [
+        "Flywheel",
+        "≈ 1.5 m"
+      ],
+      [
+        "Power",
+        "≈ 16 hp"
+      ],
+      [
+        "Speed",
+        "≈ 130 turns a minute"
+      ],
+      [
+        "Fuel",
+        "Coal, wood, straw"
+      ]
+    ],
+    "fact": "From fire to work in five steps: the fire heats the water, the water becomes steam, the steam pushes the piston, the piston turns the crankshaft, and the flywheel passes the turning on.",
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Set the speed, open the cutaway to see the fire and the steam, or fold the chimney for the road. Choose the place: in the field or by the sea. Choose the place: in the field or by the sea. The sizes are estimates from a drawing of 1872. Both places are imagined: we do not know what exactly this engine drove at the harbour. The other chapters show the usual work of such engines."
+  },
+  "groups": {
+    "boiler": "Boiler and fire",
+    "engine": "The steam engine",
+    "control": "Control and safety",
+    "chassis": "Wheels and towing"
+  },
+  "controls": {
+    "speed": "Speed",
+    "speedFmt": {
+      "one": "{n} turn a minute",
+      "other": "{n} turns a minute"
+    },
+    "stopped": "stopped",
+    "cutaway": "Cutaway",
+    "cutawayTitle": "Opens the boiler and the cylinder to show the fire, the water and the steam",
+    "road": "On the road",
+    "roadTitle": "Stops the engine and folds the chimney, ready for towing",
+    "place": "Place",
+    "field": "In the field",
+    "sea": "By the sea"
+  },
+  "looks": {
+    "day": "Day",
+    "dawn": "Dawn"
+  },
+  "colours": {
+    "graphite": "Graphite, like the museum model",
+    "green": "Green",
+    "red": "Dark red"
+  },
+  "parts": {
+    "fire": {
+      "name": "Fire and grate",
+      "text": "Everything starts here. Coal or wood burns on a grate of iron bars. Air comes up between the bars and the ash falls down between them. The fire does one job: it heats the water around it.",
+      "fact": "Engines like this could burn what the place had: coal, wood, straw, even the dry stalks of sugar cane."
+    },
+    "firebox": {
+      "name": "Firebox",
+      "text": "A metal box inside the boiler, with the fire in it. Water stands around its sides and over its top, so the heat has nowhere to go but into the water. The many short bolts hold its flat walls against the pressure of the steam.",
+      "fact": "The water must always cover the top of the firebox. Without water the hot plate becomes soft, and the boiler can burst."
+    },
+    "tubes": {
+      "name": "Fire tubes",
+      "text": "The hot smoke does not go straight to the chimney. It passes through dozens of thin tubes with water all around them. Many thin tubes touch far more water than one wide pipe, so the water boils sooner and less fuel is wasted.",
+      "fact": "Railway locomotives use the same idea. This kind of boiler is called a fire-tube boiler.",
+      "note": "The number of tubes in the model is typical for the size, not counted on a real engine."
+    },
+    "water": {
+      "name": "Water and steam",
+      "text": "Water fills the boiler to a little above the firebox. When it boils it turns into steam, which needs far more room than the water did. The boiler gives it no room, so the steam presses on the walls. That pressure is the power of the engine.",
+      "fact": "At ordinary air pressure, one litre of water makes about 1,700 litres of steam."
+    },
+    "barrel": {
+      "name": "Boiler",
+      "text": "The big iron drum that holds water and steam. It is made of bent plates joined with rivets: a red-hot pin goes through both plates and its end is hammered flat. As the rivet cools, it shrinks and pulls the plates together. The boiler is also the frame of the machine: everything else is bolted to it.",
+      "spec": [
+        [
+          "Diameter",
+          "≈ 0.86 m"
+        ],
+        [
+          "Length with the smokebox",
+          "≈ 3 m"
+        ]
+      ]
+    },
+    "smokebox": {
+      "name": "Smokebox",
+      "text": "The smoke from all the tubes meets here before it goes up the chimney. Soot and ash collect at the bottom. The round door in front opens for cleaning the smokebox and for brushing the soot out of the tubes."
+    },
+    "chimney": {
+      "name": "Chimney",
+      "text": "A tall chimney pulls well: hot smoke is light and rises, and fresh air is drawn into the fire behind it. For the road the chimney folds back on a hinge and lies in an iron fork. Press “On the road” to see it.",
+      "spec": [
+        [
+          "Top above the ground",
+          "≈ 4.4 m"
+        ]
+      ]
+    },
+    "firedoor": {
+      "name": "Fire door",
+      "text": "The engine man feeds the fire through this door. He opens it for a moment, throws in a little coal and shuts it again, because cold air through the open door cools the fire."
+    },
+    "ashpan": {
+      "name": "Ash pan",
+      "text": "Catches the ash and the hot cinders that fall through the grate, so they do not set the dry field on fire. The flap at the back lets air in: open it more and the fire burns harder."
+    },
+    "handhole": {
+      "name": "Cleaning hole",
+      "text": "Water leaves mud and lime in the boiler, like the lime in a kettle. When the boiler is cold and empty, this lid comes off and the dirt is washed out. Two clamps hold the lid; the museum model has them too."
+    },
+    "cylinder": {
+      "name": "Cylinder",
+      "text": "Here heat becomes movement. Steam enters the cylinder first on one side of the piston, then on the other, and pushes it to and fro. Open the cutaway: orange steam has just come from the boiler, yellow steam is shut in and still pushing as it expands, blue steam has done its work and is leaving.",
+      "spec": [
+        [
+          "Bore",
+          "≈ 23 cm (9 in)"
+        ],
+        [
+          "Stroke",
+          "≈ 30 cm (12 in)"
+        ],
+        [
+          "Power of an engine this size",
+          "≈ 16 hp"
+        ]
+      ],
+      "fact": "The cylinder sits on top of the boiler, close to the hottest steam. That way the steam has a short way to go and cools less.",
+      "note": "On the museum model the cover seems to read “Ruston, Proctor & Co, Lincoln”, an English maker. To be confirmed with a clear photo."
+    },
+    "valve": {
+      "name": "Slide valve",
+      "text": "The traffic policeman of the steam. This small sliding box uncovers one steam port and then the other. While it lets fresh steam into one end of the cylinder, its hollow underside leads the used steam out of the other end.",
+      "fact": "The valve closes before the piston reaches the end. The steam already inside goes on expanding and pushing for free, and fuel is saved."
+    },
+    "piston": {
+      "name": "Piston",
+      "text": "A round iron disc that fits closely in the cylinder. Steam pushes it from both sides in turn, so every stroke does work. Springy rings round its edge keep the steam from slipping past.",
+      "fact": "In one turn of the flywheel the piston makes two strokes. That is why the engine puffs twice."
+    },
+    "exhaust": {
+      "name": "Exhaust pipe",
+      "text": "The used steam goes to the smokebox and shoots up the chimney through a narrow nozzle. It drags the smoke with it, and new air rushes through the fire. The harder the engine works, the stronger the fire burns: the machine regulates itself.",
+      "fact": "This is where the “puff-puff” comes from: each puff is the steam of one stroke.",
+      "note": "The pipe is drawn inside the boiler because neither the museum model nor the drawing of 1872 shows one outside. Its exact way is a guess."
+    },
+    "crosshead": {
+      "name": "Crosshead and slide bars",
+      "text": "The piston moves in a straight line, but the connecting rod swings up and down. The crosshead joins them. It slides between two straight steel bars, so the swinging rod cannot bend the piston rod.",
+      "note": "The crosshead and the bars need oil all the time."
+    },
+    "conrod": {
+      "name": "Connecting rod",
+      "text": "The long steel rod between the crosshead and the crank. At one end it moves to and fro, at the other it goes round. Your leg does the same when you ride a bicycle: the knee goes up and down, the pedal goes round.",
+      "spec": [
+        [
+          "Length",
+          "≈ 1.2 m"
+        ]
+      ]
+    },
+    "crankshaft": {
+      "name": "Crankshaft",
+      "text": "A shaft with a bend in it, the crank. The connecting rod pushes the bend round, and the whole shaft turns. Here the to-and-fro of the piston becomes the turning that other machines need.",
+      "spec": [
+        [
+          "Speed at work",
+          "≈ 130 turns a minute"
+        ]
+      ],
+      "fact": "Twice in each turn the rod and the crank stand in one line, and the steam cannot turn the shaft. These places are called dead centres. The flywheel carries the engine over them."
+    },
+    "eccentric": {
+      "name": "Eccentric",
+      "text": "A disc fixed on the shaft, but not through its middle, so it wobbles as it turns. A ring round it passes the wobble to a thin rod, and the rod moves the slide valve. So the engine opens and shuts its own steam, always at the right moment."
+    },
+    "bearings": {
+      "name": "Crankshaft bearings",
+      "text": "Two strong brackets on a saddle riveted to the boiler. The shaft turns in brass shells inside them. The little cups on top hold oil: without oil the metal would grow hot and seize."
+    },
+    "flywheel": {
+      "name": "Flywheel",
+      "text": "A heavy iron wheel that is hard to start and hard to stop. It takes in the pushes of the piston and gives them back as smooth turning. It is also the way out for the power: a long leather belt went round its rim to the machine that had to be driven.",
+      "spec": [
+        [
+          "Diameter",
+          "≈ 1.5 m (5 ft)"
+        ]
+      ],
+      "fact": "At 130 turns a minute, the rim runs at about 37 km/h."
+    },
+    "regulator": {
+      "name": "Steam valve",
+      "text": "The tap of the engine. Turn the hand wheel and steam goes from the boiler to the cylinder; close it and the engine stops. It is at the same end as the fire door, so one person can watch the fire and the speed.",
+      "note": "The place of the valve follows the museum model; the pipe to the cylinder is a guess."
+    },
+    "governor": {
+      "name": "Governor",
+      "text": "Keeps the speed steady without a person. A small belt spins two balls. If the engine runs too fast, the balls fly outwards and pull a lever that lets less steam through. If it slows down, they drop and let more through. Move the speed and watch them.",
+      "fact": "This is one of the first automatic controls. The thermostat in an oven works on the same idea: measure, compare, correct."
+    },
+    "safetyValve": {
+      "name": "Safety valve",
+      "text": "If the pressure rises too high, this valve opens by itself and lets steam out with a loud hiss. It is the most important part for the life of the people around the engine."
+    },
+    "gauge": {
+      "name": "Pressure gauge",
+      "text": "Shows how hard the steam presses on the boiler. The engine man looks at it all day: too little, and the engine has no strength; too much, and it is dangerous.",
+      "note": "The dial in the model is in bar. In those days it showed atmospheres or pounds per square inch."
+    },
+    "waterGlass": {
+      "name": "Water glass",
+      "text": "A glass tube joined to the boiler at the top and at the bottom. The water in it stands as high as in the boiler, so you can see how much is left without opening anything."
+    },
+    "pump": {
+      "name": "Feed pump",
+      "text": "The boiler loses water with every puff. This small pump, driven by the end of the crankshaft, draws water from the tub and presses it into the boiler. It must push harder than the steam inside."
+    },
+    "tub": {
+      "name": "Water tub",
+      "text": "The engine is always thirsty, so a tub of water stands beside it. Someone had to keep it full all day, often with a horse and a cart.",
+      "fact": "Many engines blew a little used steam into the tub. The warm water then took less fuel to boil."
+    },
+    "rearWheels": {
+      "name": "Rear wheels",
+      "text": "Big iron wheels carry the heavy firebox end. They are not joined to the engine: the steam does not turn them. The machine cannot drive itself, it has to be pulled.",
+      "spec": [
+        [
+          "Diameter",
+          "≈ 1.3 m"
+        ]
+      ],
+      "fact": "A machine like this that learned to drive its own wheels became the traction engine, an ancestor of the tractor."
+    },
+    "frontWheels": {
+      "name": "Front wheels",
+      "text": "Smaller than the rear ones, so that they can turn under the boiler without hitting it when the engine goes round a corner.",
+      "spec": [
+        [
+          "Diameter",
+          "≈ 1.05 m"
+        ]
+      ]
+    },
+    "forecarriage": {
+      "name": "Axles and turntable",
+      "text": "The front axle turns on a round plate under the boiler, as on a horse cart. The rear wheels run on short axles fixed to the sides of the firebox. There are no springs."
+    },
+    "drawbar": {
+      "name": "Drawbar",
+      "text": "Here the horses or the oxen were hitched. They pulled the engine to the place of work and were free until it had to move again.",
+      "fact": "The engineer Thomas Aveling called it absurd that four horses should pull an engine ten times as strong as they are. He built engines that drove themselves."
+    }
+  }
+}

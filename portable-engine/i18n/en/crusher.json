@@ -1,0 +1,96 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "pageTitle": "Stone breaker · Portable steam engine",
+  "title": "Stone breaker",
+  "overview": {
+    "chip": "Overview",
+    "badge": "At the harbour",
+    "heading": "Work at the harbour: breaking stone",
+    "text": "A harbour needs mountains of stone: large blocks for the breakwater, and small broken stone for concrete and roads. Before such machines, people broke it by hand with hammers. Here the steam engine turns two heavy wheels, and an iron jaw chews the stones to pieces. A turning drum with holes then sorts them by size.",
+    "spec": [
+      [
+        "Work",
+        "Breaks and sorts stone"
+      ],
+      [
+        "Driven by",
+        "A belt from the flywheel"
+      ],
+      [
+        "Kind",
+        "Jaw breaker, patented by E. W. Blake in 1858"
+      ],
+      [
+        "Turns",
+        "≈ 1.6 for each turn of the engine"
+      ]
+    ],
+    "fact": "The stone breaker of Eli Whitney Blake was patented in 1858. Breakers with jaws are still at work in quarries today.",
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Change the speed and watch the belt carry it over to the other machine. We know that an engine of this kind worked on the building of Varna harbour, but not what it drove there. The breaker shows usual work on such sites; it is not a copy of one machine."
+  },
+  "groups": {
+    "power": "Power",
+    "machine": "The machine",
+    "goods": "The work"
+  },
+  "controls": {
+    "speed": "Speed",
+    "speedFmt": {
+      "one": "{n} turn a minute",
+      "other": "{n} turns a minute"
+    },
+    "stopped": "stopped",
+    "place": "Place",
+    "field": "In the field",
+    "sea": "By the sea"
+  },
+  "looks": {
+    "day": "Day",
+    "dawn": "Dawn"
+  },
+  "colours": {
+    "graphite": "Graphite, like the museum model",
+    "green": "Green",
+    "red": "Dark red"
+  },
+  "parts": {
+    "engine": {
+      "name": "Portable steam engine",
+      "text": "The engine stands still and gives the power. Its flywheel turns the belt, and the belt turns the other machine. When the work here is finished, horses pull the engine to the next place. Its own parts are explained in the chapter “The engine”."
+    },
+    "belt": {
+      "name": "Driving belt",
+      "text": "It brings the turning from the large flywheel of the engine to the smaller wheel of the breaker. Here it is not crossed, so both turn the same way."
+    },
+    "wheels": {
+      "name": "Flywheels",
+      "text": "Two heavy wheels on one shaft. Breaking a stone takes a short, strong push. The wheels store the turning and give it back in that moment, so the engine is not stopped by a hard stone."
+    },
+    "jaws": {
+      "name": "Jaws",
+      "text": "Two ribbed iron plates, closer together at the bottom. One stands still, the other rocks a little to and fro. A stone falls between them, cracks, slides down and cracks again, until it is small enough to fall out.",
+      "fact": "The moving jaw travels only a centimetre or two. It is not the distance that breaks the stone, but the force."
+    },
+    "frame": {
+      "name": "Iron frame",
+      "text": "Every push on the stone also pushes the two ends of the machine apart. The thick cast-iron sides hold them together."
+    },
+    "stand": {
+      "name": "Timber stand",
+      "text": "It lifts the breaker, so that the broken stone runs down by itself. Workers bring the large stones up the ramp to the platform."
+    },
+    "drum": {
+      "name": "Sorting drum",
+      "text": "A slowly turning drum with a slight slope. The holes in its first part are small, in the next part larger, in the last part largest. Each stone falls out where it fits."
+    },
+    "rawStone": {
+      "name": "Stone from the quarry",
+      "text": "Rough stones as they come from the quarry. People throw them into the breaker one by one."
+    },
+    "gravel": {
+      "name": "Broken stone",
+      "text": "Three heaps, from fine to coarse. Mixed with cement, sand and water it becomes concrete; the coarse stone goes under roads and quays."
+    }
+  }
+}

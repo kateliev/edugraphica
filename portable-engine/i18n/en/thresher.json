@@ -1,0 +1,103 @@
+{
+  "_license": "CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/) · © 2026 Vassil Kateliev · edugraphica.org",
+  "_status": "complete",
+  "pageTitle": "Threshing machine · Portable steam engine",
+  "title": "Thresher",
+  "overview": {
+    "chip": "Overview",
+    "badge": "In the field",
+    "heading": "Work in the field: threshing",
+    "text": "The best-known work of the portable steam engine. After the harvest it went from farm to farm together with a threshing machine. The engine gave the power; the big wooden box did the work of many people with sticks and animals: it took in the sheaves and gave back clean grain in sacks, straw and chaff. The two machines stand far apart, because one of them has a fire in it and the other is full of dry straw.",
+    "spec": [
+      [
+        "Work",
+        "Beats the grain out of the ears"
+      ],
+      [
+        "Driven by",
+        "A crossed belt from the flywheel"
+      ],
+      [
+        "Length",
+        "≈ 5.5 m"
+      ],
+      [
+        "By hand, with a flail",
+        "≈ 8 bushels (290 litres) of wheat a day"
+      ],
+      [
+        "By machine",
+        "Up to 16 quarters (4,600 litres) of oats an hour"
+      ]
+    ],
+    "fact": "The long belt has a second use: it keeps the fire of the engine well away from the straw.",
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Change the speed and watch the belt carry it over to the other machine. The outside follows a drawing of a Ruston, Proctor threshing machine in an encyclopaedia of 1911; its size is an estimate."
+  },
+  "groups": {
+    "power": "Power",
+    "machine": "The machine",
+    "goods": "The work"
+  },
+  "controls": {
+    "speed": "Speed",
+    "speedFmt": {
+      "one": "{n} turn a minute",
+      "other": "{n} turns a minute"
+    },
+    "stopped": "stopped"
+  },
+  "looks": {
+    "day": "Day",
+    "dawn": "Dawn"
+  },
+  "colours": {
+    "graphite": "Graphite, like the museum model",
+    "green": "Green",
+    "red": "Dark red"
+  },
+  "parts": {
+    "engine": {
+      "name": "Portable steam engine",
+      "text": "The engine stands still and gives the power. Its flywheel turns the belt, and the belt turns the other machine. When the work here is finished, horses pull the engine to the next place. Its own parts are explained in the chapter “The engine”."
+    },
+    "belt": {
+      "name": "Driving belt",
+      "text": "A long flat leather belt joins the flywheel of the engine to the small pulley of the thresher. It is crossed like a figure eight, so the thresher turns the other way, and the crossing helps the belt to grip.",
+      "fact": "A belt needs no exact distance: if it is slack, the engine is pulled back a little."
+    },
+    "pulley": {
+      "name": "Belt pulley",
+      "text": "The small wheel that takes the power. It is about seven times smaller than the flywheel, so it turns about seven times faster: some 900 turns for 130 of the engine. It is drawn slower here, or the eye could not follow it.",
+      "fact": "All the other moving parts of the thresher get their movement from this one shaft."
+    },
+    "feeder": {
+      "name": "Feed mouth",
+      "text": "A man on the roof cuts the band of the sheaf and lets the corn slide in, a little at a time. Below the opening a heavy drum with iron bars spins and knocks the grain out of the ears.",
+      "fact": "It was a dangerous place. In 1878 a law in Britain demanded a guard over the opening."
+    },
+    "body": {
+      "name": "Body",
+      "text": "A wooden box on wheels. Inside it the straw is shaken, the grain falls through sieves and a fan blows the chaff away. How each of these works is a story for another time."
+    },
+    "wheels": {
+      "name": "Wheels",
+      "text": "Like the engine, the thresher goes from place to place behind horses. At work its wheels are blocked, so the belt cannot pull it along."
+    },
+    "sheaves": {
+      "name": "Sheaves",
+      "text": "Bundles of cut wheat, tied in the field. People hand them up to the roof with forks."
+    },
+    "sacks": {
+      "name": "Sacks",
+      "text": "The clean grain runs out here, straight into sacks. When one is full, it is changed for an empty one."
+    },
+    "strawHeap": {
+      "name": "Straw",
+      "text": "The empty stalks come out at the far end. They are used for bedding, for roofs and for feed. Some steam engines could even burn straw."
+    },
+    "chaffHeap": {
+      "name": "Chaff",
+      "text": "Husks and broken bits of straw that the sieves and the wind have taken out of the grain fall under the machine."
+    }
+  }
+}
