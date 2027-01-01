@@ -22,7 +22,8 @@ assets/                    SHARED by every page — the single source of truth f
   js/core/i18n.js          language choice, string loading with English fallback, t(), applyDom()
   js/core/sitenav.js       navigation bar (site mark, microsite tabs, language menu) and the footer; loads the visitor
                            counter (GoatCounter, `SITE.goatcounter`) on edugraphica.org only
-  js/explorer/             reusable 3D explorer: stage.js, registry.js, ui.js, geometry.js, explorer.js, surface.js, drawn.js, devtools.js
+  js/explorer/             reusable 3D explorer: stage.js, registry.js, ui.js, geometry.js, explorer.js, surface.js, drawn.js,
+                           loader.js (waiting picture), devtools.js, posters.js (developer panel)
   js/pages/article.js      story page renderer;  js/pages/landing.js  landing cards
   icons/, fonts/, img/     shared files
 i18n/<lang>/common.json    site-wide interface words (buttons, footer, errors)
@@ -33,6 +34,7 @@ i18n/<lang>/common.json    site-wide interface words (buttons, footer, errors)
   card.jpg                 picture on the landing page
   share.jpg                picture for social networks (1200 × 630), named in the og: tags of the pages' <head>;
                            the landing page has assets/img/share.jpg
+  poster/                  pictures of the opening view, shown while the model loads (see "The waiting picture")
   model/                   3D model (parts.js = part list, <name>.js = geometry)
   i18n/<lang>/site.json    microsite name, tagline, landing-card text, tab labels
   i18n/<lang>/<ns>.json    one file per page (ship.json, history.json, story.json …)
@@ -184,9 +186,20 @@ Drazki hides everything below decks outside the cutaway (parts with `inside: tru
 the hull plating). To test a first visit, make every shader new: add a random comment to
 `THREE.ShaderChunk.common` before the model starts (the browser keeps compiled shaders between visits).
 
+**The waiting picture.** While the model loads, `loader.js` shows a picture of the opening view that starts
+very blurred and gets sharper; then the real view takes its place at the same size. The page needs
+`<div id="loading" data-poster="poster/">` and the `loader.js` script tag in front of its own script. Building the model blocks the
+page for seconds, so the picture is not blurred live: `poster/` has the sharp picture and three blurred steps
+of it, for wide and tall screens (8 .webp files), and only their opacity is animated. The pace follows the last load on
+this computer (localStorage `eg.load.<microsite>`; 10 s on a first visit). The token `--loading` in `site.css` is the
+colour shown before the picture arrives.
+**Make the pictures again when the model, its start look or its `home` view changes:** open the page with `?dev`, reload,
+Info → Loading pictures → Download, and put the 8 files in `<microsite>/poster/`.
+
 ## Adding a microsite
 
-1. Create `<id>/` with `index.html` (copy `drazki/index.html`; change the imports, `site` and `ns`), `site.css`, `card.jpg`.
+1. Create `<id>/` with `index.html` (copy `drazki/index.html`; change the imports, `site` and `ns`), `site.css`, `card.jpg`,
+   and the pictures in `poster/` once the model is ready.
 2. Add `<id>/i18n/en/site.json` (name, tagline, card, nav) and one JSON per page; then the Bulgarian files.
 3. Add the microsite to `MICROSITES` in `assets/js/core/config.js` with its pages. The landing page and the tabs update by themselves.
 4. Run `python tools/i18n_check.py` and test through `python tools/serve.py`.

@@ -9,6 +9,7 @@ import * as THREE from 'three';
 import { t, applyDom } from '../core/i18n.js';
 import { siteHref } from '../core/sitenav.js';
 import { clamp, deg } from './geometry.js';
+import { homeStep, FOLD_KEY } from './loader.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -62,7 +63,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   /* ---------------- folding the side panels (wide screens) ----------------
      Each panel folds into a slim row with its name; the browser remembers the choice. The info panel's row
      names the selected part, so a click on the model still says what it is. */
-  const FOLD_KEY = 'eg.fold', folds = {};
+  const folds = {};
   let folded = []; try { folded = (localStorage.getItem(FOLD_KEY) || '').split(','); } catch {}
   for (const [id, el] of Object.entries(sheets)) {
     const b = document.createElement('button'); b.className = 'fold';
@@ -143,7 +144,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   // and on wide ones when the two columns leave less than half of the width free.
   function homeView() {
     const a = camera.aspect, rails = PHONE.matches ? 0 : 2 * Math.max(...Object.values(sheets).map(el => el.classList.contains('folded') ? 0 : el.offsetWidth));   // the model stands in the middle, so the wider side counts
-    const k = a < 1 ? clamp(.95 / a, 1, 2.3) : clamp(.52 / (1 - rails / canvas.clientWidth), 1, 1.4);
+    const k = homeStep(a, rails / canvas.clientWidth);   // in loader.js: the waiting picture is as large as this view
     const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the bars of a phone cover little
     return { pos: tg.clone().add(model.home.pos.clone().sub(model.home.target).multiplyScalar(k)), target: tg };
   }

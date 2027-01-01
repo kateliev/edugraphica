@@ -6,6 +6,7 @@
 
 :root {
   --sea: #1f5d82;                 /* links: a deeper naval blue */
+  --loading: #0f3040;             /* behind the waiting picture, until it is there: the sea in it */
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) { --sea: #6cb4dc; }

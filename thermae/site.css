@@ -7,6 +7,7 @@
   --accent: #b0472a; --accent-ink: #ffffff;   /* brick, as the roof tiles in the drawing */
   --sea: #9a4b2f;                 /* links: a Roman terracotta */
   --stage: #1f1c19;               /* the Underground view of the painted model: dark, a warm grey pool under the building */
+  --loading: #d6d3c8;             /* behind the waiting picture, until it is there: the paper in it */
 }
 body.article { --stage: #ded6c8; }   /* text pages lie on paper */
 @media (prefers-color-scheme: dark) {

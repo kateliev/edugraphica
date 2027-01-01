@@ -7,11 +7,13 @@
 //   Graphics — the look (stage palettes), presets of the drawn look, every drawn setting as a slider,
 //              light and surface. Its settings (the current look as a palette entry for the model, with
 //              every drawn setting) can be copied, saved, downloaded and loaded again (devpanel.js).
-//   Info     — frame rate, draw calls, shaders, the camera (Copy camera gives a home view).
+//   Info     — frame rate, draw calls, shaders, the camera (Copy camera gives a home view), and the
+//              pictures shown while the page loads (posters.js).
 // Changes are live; a reload starts again from the page's own looks (load a saved set to go back to it).
 import { createDevPanel } from '../core/devpanel.js';
 import { DRAWN, DRAWN_PRESETS } from './drawn.js';
 import { SURFACE_NOISE } from './surface.js';
+import { downloadPosters } from './posters.js';
 
 // Light keys a preset sets along with the drawn settings.
 const LIGHT = ['sunI', 'hemiI', 'exposure', 'envI', 'relief', 'farGround', 'stageColor'];
@@ -143,6 +145,9 @@ export function mountDevTools(E) {
       { type: 'readout', label: 'target', get: () => v3(controls.target) },
       { type: 'readout', label: 'distance', get: () => camera.position.distanceTo(controls.target).toFixed(1) },
       { type: 'slider', label: 'fov °', min: 10, max: 90, step: 1, get: () => camera.fov, set: v => { camera.fov = v; camera.updateProjectionMatrix(); } },
+      { type: 'heading', label: 'Loading pictures' },
+      { type: 'note', text: 'Make them again when the model, its start look or its home view changes. Reload the page first, then put the 8 files in <microsite>/poster/.' },
+      { type: 'buttons', items: [{ label: 'Download', title: 'wide and tall, sharp and in three blurred steps', run: () => downloadPosters(E) }] },
     ],
     // a home view for the model: home: { pos: new V3(…), target: new V3(…) }
     export: () => ({ home: { pos: camera.position.toArray().map(x => +x.toFixed(1)), target: controls.target.toArray().map(x => +x.toFixed(1)) }, fov: camera.fov }),

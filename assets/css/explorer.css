@@ -118,7 +118,18 @@ body.explorer { overflow: hidden; }
 .lbl { position: absolute; left: 0; top: 0; pointer-events: auto; cursor: pointer; display: flex; align-items: center; gap: 6px; white-space: nowrap; font-weight: 600; font-size: 13px; color: var(--ink); background: none; border: 0; padding: 0; }
 .lbl i { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--panel-solid); flex: none; }
 .lbl span { background: color-mix(in srgb, var(--panel-solid) 88%, transparent); padding: 1px 7px; border-radius: 6px; }
-#loading { position: absolute; inset: 0; display: grid; place-items: center; font-size: 17px; color: var(--ink-2); }
+/* the waiting picture (loader.js): blurred steps of one picture on top of each other; each clears to show a sharper one */
+#loading { position: absolute; inset: 0; overflow: hidden; display: grid; place-items: end center; padding-bottom: 64px; background: var(--loading, var(--stage)); transition: opacity .7s ease-out; }   /* the words stand where the toolbar will be */
+#loading > span { position: relative; padding: 12px 20px; font-size: 17px; font-weight: 600; }
+#loading.done { opacity: 0; pointer-events: none; }
+#loading.done > span { visibility: hidden; }
+.poster { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .25s; isolation: isolate; }
+.poster.on { opacity: 1; }
+.poster img { position: absolute; inset: 0; width: 100%; height: 100%; will-change: opacity; }
+@keyframes poster-clear { to { opacity: 0; } }
+/* until the model is there the panels are empty and the buttons do nothing: only the navigation and the title show */
+.sheet, .toolbar { transition: opacity .4s; }
+#app:has(#loading:not(.done)) :is(.sheet, .toolbar, .scene-credit) { visibility: hidden; opacity: 0; }
 #err { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); max-width: 420px; padding: var(--pad); z-index: 6; }
 
 /* laptops: a tighter toolbar, so the longest one (Drazki in Bulgarian) still fits in one row */

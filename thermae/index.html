@@ -42,6 +42,7 @@
 <link rel="modulepreload" href="../assets/js/core/config.js">
 <link rel="modulepreload" href="../assets/js/core/i18n.js">
 <link rel="modulepreload" href="../assets/js/core/sitenav.js">
+<link rel="modulepreload" href="../assets/js/explorer/loader.js">
 <link rel="modulepreload" href="../assets/js/explorer/explorer.js">
 <link rel="modulepreload" href="../assets/js/explorer/geometry.js">
 <link rel="modulepreload" href="../assets/js/explorer/surface.js">
@@ -59,7 +60,8 @@
   <canvas id="scene" tabindex="0" data-i18n-attr="aria-label:ui.canvasAria"></canvas>
   <div id="labels" aria-hidden="true"></div>
   <div id="tip"></div>
-  <div id="loading" data-i18n="ui.loading">Loading the model…</div>
+  <!-- the waiting picture: loader.js shows poster/*.webp here, blurred at first, sharper with time -->
+  <div id="loading" role="status" data-poster="poster/"><span class="panel" data-i18n="ui.loading">Loading the model…</span></div>
 
   <!-- right column: site navigation, parts list -->
   <div class="rail rail-nav">
@@ -108,6 +110,8 @@
   <footer id="siteFoot" class="site-foot"></footer>
 </div>
 
+<!-- on its own, so the picture does not wait for three.js and the model -->
+<script type="module" src="../assets/js/explorer/loader.js"></script>
 <script type="module">
   import { startExplorer } from '../assets/js/explorer/explorer.js';
   import { mountSiteNav } from '../assets/js/core/sitenav.js';

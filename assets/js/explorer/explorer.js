@@ -25,6 +25,7 @@ import { SITE } from '../core/config.js';
 import { createStage } from './stage.js';
 import { createRegistry } from './registry.js';
 import { createUI } from './ui.js';
+import { posterReady, posterDone } from './loader.js';
 import { displayFont } from './geometry.js';
 import { SURFACE_NOISE, SURFACE_RELIEF } from './surface.js';
 
@@ -36,6 +37,7 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
   const fontReady = Promise.race([document.fonts?.load(`700 40px ${displayFont()}`).catch(() => {}), new Promise(r => setTimeout(r, 1500))]);
   const [S, W, M, G] = await Promise.all([loadStrings('common', lang), loadStrings('site', lang, site), loadStrings(ns, lang, site), loadRaw(ns, glossLang, site), fontReady]);
   if (G) G._lang = glossLang;
+  await posterReady();   // the waiting picture is up; it sharpens by itself while the work below blocks the page
 
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const state = { explode: 0, explodeTarget: 0, selected: null, hover: null, ghost: true, mode: 'water', labels: false };
@@ -47,6 +49,7 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
   canvas.after(credit);
   const registry = createRegistry(parts, state);
   const model = createModel({ registry, M, t, lang });
+  await breathe();
   const stage = createStage(canvas, model.stage);
   const root = model.root;
   stage.scene.add(root);
@@ -84,9 +87,10 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
     ui.updateLabels();
     requestAnimationFrame(frame);
   }
+  await breathe();
   precompile(renderer, scene, camera, shown);   // what the first frame shows
-  document.getElementById('loading')?.remove();
   frame();
+  posterDone();
   // Then what is hidden now (studio floor, cutaway, people …), one hidden group at a time in idle moments
   // while the first view is on screen, so later switches do not stall and no single pause is long.
   // Groups that bring no new kind of material (the hidden smoke puffs) are skipped.
@@ -113,6 +117,9 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
     import('../core/devpanel.js').then(({ isDevMode }) => isDevMode('eg.dev') && import('./devtools.js')).then(m => m && m.mountDevTools(window.edugraphica));
   return window.edugraphica;
 }
+
+// Between the long steps of the start: lets the page answer clicks (the navigation) and show late pictures.
+const breathe = () => new Promise(r => setTimeout(r, 0));
 
 const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
 const under = (o, g) => { for (; o; o = o.parent) if (o === g) return true; return false; };
