@@ -59,6 +59,7 @@ We found no photo of a portable engine that drives a breaker or a mixer on a har
 - Everything inside: firebox, number and size of tubes, stays, water spaces, ports and slide valve follow usual practice of the time.
 - The way of the exhaust pipe (drawn inside the boiler), the pipe from the steam valve, the place of the feed pump's pipes.
 - The joints of the governor: two links, a bell crank and the rod to the steam chest follow the usual pattern of a Watt governor.
+- The place of the water tub and the way of its hose: the tub stands by the gap between the wheels, so that the hose goes above the front wheel and not through the spokes. Chosen by sense, no source found.
 - The wooden wedges at the wheels: usual practice, no source found yet.
 - The drive of the sorting drum (a small belt and two bevel gears), and how the mixer empties: the drum stops with its door down, held by a clutch that is not drawn.
 - The red and green paints. Graphite follows the museum model.

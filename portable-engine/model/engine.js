@@ -117,7 +117,7 @@ export function createEngine({ registry, M, t, machine }) {
   const cylY = (xa, y0, y1, z, r, seg, r2) => along(P(xa, y0, z), P(xa, y1, z), r, seg, r2);
   const cylZ = (xa, y, z0, z1, r, seg, r2) => along(P(xa, y, z0), P(xa, y, z1), r, seg, r2);
   const ball = (xa, y, z, r, a = 16, b = 12) => at(new THREE.SphereGeometry(r, a, b), X(xa), y, z);
-  const pipe = (pts, r, seg = 40) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => P(...p)), false, 'catmullrom', .25), seg, r, 12, false);
+  const pipe = (pts, r, seg = 40, bend = .25) => new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p => P(...p)), false, 'catmullrom', bend), seg, r, 12, false);
   // Hexagon bolt heads, pointing along axis.
   const bolts = (pts, r = .012, axis = 'x', h = .012) => pts.map(([xa, y, z]) => {
     const g = new THREE.CylinderGeometry(r, r, h, 6); if (axis === 'x') g.rotateZ(Math.PI / 2); if (axis === 'z') g.rotateX(Math.PI / 2);
@@ -512,11 +512,11 @@ export function createEngine({ registry, M, t, machine }) {
     pumpRod.add(mesh(merge(new THREE.CylinderGeometry(.01, .01, .36, 10).translate(0, -.18, 0), new THREE.CylinderGeometry(.028, .028, .03, 18).rotateX(Math.PI / 2)), MAT.steel));
     const feed = pipe([[CRX + .1, 1.2, PZ], [CRX + .2, 1.2, PZ + .01], [CRX + .28, 1.2, -.47], [CRX + .3, 1.2, -.42]], .014, 24);
     add(root, 'pump', near(group(mesh(body, MAT.iron), plunger, pumpRod, mesh(feed, MAT.copper))));
-    // the tub: staves and two iron hoops
-    const tx = .55, tz = -1.45, staves = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, g = new THREE.BoxGeometry(.094, .62, .026); g.rotateX(-.06); staves.push(at(g, X(tx) + .33 * Math.sin(a), .31, tz + .33 * Math.cos(a), 0, a, 0)); }
+    // the tub: staves and two iron hoops. It stands by the gap between the wheels; the hose runs back above the front wheel and comes down through the gap.
+    const tx = 1.66, tz = -1.34, staves = []; for (let i = 0; i < 22; i++) { const a = i / 22 * Math.PI * 2, g = new THREE.BoxGeometry(.094, .62, .026); g.rotateX(-.06); staves.push(at(g, X(tx) + .33 * Math.sin(a), .31, tz + .33 * Math.cos(a), 0, a, 0)); }
     const hoop = (y, r) => at(new THREE.CylinderGeometry(r, r, .035, 44, 1, true), X(tx), y, tz);
     const surf = at(new THREE.CircleGeometry(.31, 36).rotateX(-Math.PI / 2), X(tx), .5, tz);
-    const hose = pipe([[CRX, 1.13, PZ], [CRX, .95, PZ - .04], [CRX - .02, .82, -.95], [.7, .82, -1.25], [.62, .7, -1.38], [.6, .3, -1.42]], .02, 60);
+    const hose = pipe([[CRX, 1.15, PZ], [CRX + .03, 1.105, PZ + .01], [1.05, 1.1, -.5], [1.36, 1.09, -.5], [1.57, 1.03, -.6], [1.65, .92, -.82], [1.66, .8, -1.08], [1.66, .64, -1.24], [1.66, .3, -1.29]], .02, 90, .5);
     atWork.push(add(root, 'tub', group(mesh(merge(staves), MAT.wood), mesh(merge(hoop(.13, .347), hoop(.48, .363)), MAT.iron), mesh(surf, new THREE.MeshStandardMaterial({ color: '#2c5a6c', roughness: .08, metalness: .1 })), near(mesh(hose, MAT.leather)))));
   }
 
@@ -669,7 +669,7 @@ export function createEngine({ registry, M, t, machine }) {
   const anchors = {
     barrel: () => P(1.3, BY + .1, cutaway ? 0 : BR), water: () => P(1.9, .9, 0), tubes: () => P(1.1, 1.15, 0), firebox: () => P(2.67, 1.2, 0), fire: () => P(2.67, .62, 0), exhaust: () => P(1.3, 1.63, 0), smokebox: () => P(.1, 1.4, cutaway ? 0 : .45),
     chimney: () => stack.localToWorld(new V3(.21 - HINGE.x, 1.1, 0)).applyMatrix4(root.matrixWorld.clone().invert()), flywheel: () => P(CRX - .5, CY + .5, .68), crankshaft: () => P(CRX, CY, 0), conrod: () => P(1.35, CY, 0), eccentric: () => P(1.1, CY, VZ), crosshead: () => P(1.95, CY + .1, 0),
-    cylinder: () => P(2.5, cutaway ? CY - .1 : 2.1, .1), piston: () => P(2.5, CY + .05, 0), valve: () => P(2.54, CY, VZ), governor: () => P(GX, 2.2, GZ), rearWheels: () => P(REAR.x, REAR.r, REAR.z + .1), frontWheels: () => P(FRONT.x, FRONT.r, FRONT.z + .1), drawbar: () => P(-.6, .5, 0), tub: () => P(.55, .6, -1.45),
+    cylinder: () => P(2.5, cutaway ? CY - .1 : 2.1, .1), piston: () => P(2.5, CY + .05, 0), valve: () => P(2.54, CY, VZ), governor: () => P(GX, 2.2, GZ), rearWheels: () => P(REAR.x, REAR.r, REAR.z + .1), frontWheels: () => P(FRONT.x, FRONT.r, FRONT.z + .1), drawbar: () => P(-.6, .5, 0), tub: () => P(1.66, .6, -1.34),
   };
   const fixed = new Set(['chimney']);
   if (driven) { for (const id in anchors) delete anchors[id]; anchors.engine = () => P(1.6, 1.75, .3); for (const id in driven.anchors) anchors[id] = () => new V3(...driven.anchors[id]); }
