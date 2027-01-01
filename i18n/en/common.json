@@ -22,6 +22,8 @@
     "infoAria": "About the selected part",
     "close": "Close",
     "more": "More controls",
+    "fold": "Hide the panel",
+    "unfold": "Show the panel",
     "water": "Water", "site": "Site",
     "studio": "Studio",
     "scene": "Scene",

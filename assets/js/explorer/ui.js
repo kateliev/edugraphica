@@ -59,6 +59,27 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   // choosing a part (list, model, label): select it, and on phones show its card; a tap beside the model closes everything
   function choose(id, focus) { select(id, focus); if (PHONE.matches) openSheet(id ? 'cardPanel' : null); }
 
+  /* ---------------- folding the side panels (wide screens) ----------------
+     Each panel folds into a slim row with its name; the browser remembers the choice. The info panel's row
+     names the selected part, so a click on the model still says what it is. */
+  const FOLD_KEY = 'eg.fold', folds = {};
+  let folded = []; try { folded = (localStorage.getItem(FOLD_KEY) || '').split(','); } catch {}
+  for (const [id, el] of Object.entries(sheets)) {
+    const b = document.createElement('button'); b.className = 'fold';
+    b.innerHTML = '<span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';
+    const set = on => {
+      el.classList.toggle('folded', on); b.setAttribute('aria-expanded', String(!on));
+      b.title = t(S, on ? 'ui.unfold' : 'ui.fold'); b.setAttribute('aria-label', `${b.title}: ${t(S, id === 'parts' ? 'ui.parts' : 'ui.info')}`);
+    };
+    b.onclick = () => {
+      set(!el.classList.contains('folded'));
+      try { localStorage.setItem(FOLD_KEY, Object.keys(sheets).filter(k => sheets[k].classList.contains('folded')).join()); } catch {}
+      if (!userMoved) resetView();   // the opening view uses the free width
+    };
+    b.firstChild.textContent = t(S, id === 'parts' ? 'ui.parts' : 'ui.info');
+    set(folded.includes(id)); el.prepend(b); folds[id] = b;
+  }
+
   /* ---------------- info card ---------------- */
   const specHtml = (rows, cls = '') => rows?.length ? `<dl class="spec ${cls}">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '';
   const factHtml = f => f ? `<div class="callout"><div class="eyebrow-label">${esc(t(S, 'ui.didYouKnow'))}</div><p>${esc(f)}</p></div>` : '';
@@ -95,6 +116,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   function step(d) { const i = state.selected ? PART[state.selected].index : -1; select(parts[(i + d + parts.length) % parts.length].id, true); }
   function select(id, focus) {
     state.selected = id;
+    folds.cardPanel.firstChild.textContent = id ? name(id) : t(S, 'ui.info');
     for (const b of listEl.querySelectorAll('.pbtn')) b.setAttribute('aria-pressed', String(b.dataset.id === id));
     if (id) { model.onSelect?.(id); partCard(id); listEl.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' }); if (focus) focusOn(id); }
     else { model.onSelect?.(null); overviewCard(); }
@@ -120,7 +142,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   // Home view, pulled back on tall narrow screens so the whole model fits between the header and the toolbar,
   // and on wide ones when the two columns leave less than half of the width free.
   function homeView() {
-    const a = camera.aspect, rails = [...document.querySelectorAll('.rail')].reduce((s, el) => s + el.offsetWidth, 0);   // 0 on phones
+    const a = camera.aspect, rails = PHONE.matches ? 0 : 2 * Math.max(...Object.values(sheets).map(el => el.classList.contains('folded') ? 0 : el.offsetWidth));   // the model stands in the middle, so the wider side counts
     const k = a < 1 ? clamp(.95 / a, 1, 2.3) : clamp(.52 / (1 - rails / canvas.clientWidth), 1, 1.4);
     const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the bars of a phone cover little
     return { pos: tg.clone().add(model.home.pos.clone().sub(model.home.target).multiplyScalar(k)), target: tg };

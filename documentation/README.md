@@ -68,6 +68,7 @@ After the Apple Human Interface Guidelines, with our own accent (orange; brick o
 - The site mark is `edugraphica`, all lowercase; only the accent colour divides *edu* and *graphica*.
 - 3D pages: both columns have the same width (`--panel-w`) and the same height. The header row (site mark + title on
   the left, navigation on the right) is as wide as its column and `--head-h` high on both sides.
+- On wide screens each side panel folds into a slim row with its name (chevron in its corner; remembered in `localStorage`, key `eg.fold`).
 - Font: the visitor's system font; Bulgarian pages use Sofia Sans for its Bulgarian letterforms.
 - The UI tab of the developer panel, where other styles were tried (`devui.js`, `devstyles.js`), is retired: nothing loads it.
 

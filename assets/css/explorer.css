@@ -62,6 +62,26 @@ body.explorer { overflow: hidden; }
 .card .callout p { margin: 0; }
 .card .check { margin-top: 12px; }
 
+/* fold button of each side panel (ui.js): a chevron in the panel's corner. A folded panel is only this button,
+   a slim row with the panel's name. Phones have sheets instead. */
+.fold { display: none; }
+@media (min-width: 821px) and (min-height: 501px) {
+  .fold { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: absolute; top: 14px; right: 12px; z-index: 1;
+    border: 0; background: none; padding: 6px; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; text-align: left; }
+  .fold:hover { background: var(--chip); }
+  .fold span { display: none; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .fold svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--ink-2); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .card .eyebrow { padding-right: 32px; }
+  .card:not(.folded) .fold { background: var(--panel); }   /* the text scrolls under it */
+  .card:not(.folded) .fold:hover { background: var(--panel-solid); }
+  .parts header { padding-right: 52px; }
+  .sheet.folded { flex: none; }
+  .sheet.folded > :not(.fold) { display: none; }
+  .folded .fold { position: static; width: 100%; padding: 11px 18px 11px var(--pad); border-radius: var(--radius); }
+  .folded .fold span { display: block; }
+  .folded .fold svg { transform: rotate(180deg); }
+}
+
 /* toolbar */
 .toolbar { position: absolute; width: max-content; left: 50%; transform: translateX(-50%); bottom: var(--bar-bottom); z-index: 4; display: flex; align-items: center; gap: 14px; padding: var(--pad); max-width: calc(100% - 32px); overflow-x: auto; scrollbar-width: thin; }
 /* model controls (ui.js builds them from model.controls). A slider block has a fixed width:
