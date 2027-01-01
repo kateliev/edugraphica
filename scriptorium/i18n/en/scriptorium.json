@@ -190,6 +190,16 @@
       ],
       "note": "That this building was the school comes from the author of the sketch plan. The archaeologists describe its door and its pillars. The height, the windows, the roof, the door’s exact place and the benches are a guess. The southern end is not well known."
     },
+    "abbot": {
+      "name": "Abbot’s house",
+      "text": "The abbot is the head of a monastery. He received guests, settled quarrels and made sure that everybody worked and prayed. His house stood between the scriptorium and the monks’ rooms, close to everything. In the model there is a hall with a hearth on the ground floor and his own rooms above.",
+      "spec": [
+        ["Size on the plan", "≈ 13 × 6.5 m"],
+        ["Floors in the model", "2, a guess"]
+      ],
+      "fact": "A lead seal of Prince Boris I was found in this monastery. When he gave up the throne in 889 he became a monk. Some historians think that he lived here, but nobody has proved it.",
+      "note": "The walls are on the sketch plan, and so is the name of the building. We know of no report that confirms who lived in it. The floors, the windows, the roof and the furniture are a guess."
+    },
     "monastery": {
       "name": "The monastery",
       "text": "The scriptorium was part of a large monastery. Around it stood a church with three rounded arms, a tower, houses for the monks, stores and a holy spring. Here they are shown only as low walls, like a plan drawn on the ground.",

@@ -101,6 +101,11 @@ Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the w
 - **In the model**: the sketch's outline, six pairs of pilasters. Press articles put the school and the library in the scriptorium itself; the texts give both.
 - **Guesses**: one floor, height 4.4 m, windows, place of the door (east), roof with open trusses, benches, chests.
 
+### Abbot's house
+- **From the sketch**: about 13 × 6.6 m, 1.5 m east of the scriptorium, with four short pilasters inside. The name is the sketch author's
+  (Bulgarian sketch: игуменарница); no report confirms it. On the 2019 sketch the house is smaller.
+- **Guesses**: everything else: two floors, wooden walls inside, the wide window, hearth, stairs, furniture.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story
@@ -109,7 +114,7 @@ or replace it with the published excavation plan.
 
 ## Bulgarian terms to check
 
-скрипторий · стилус (писало) · кола (quire) · преддверие (antechamber) · хранилище (west room) ·
+игуменарница (abbot's house) · аязмо · клепало (semantron) · пиластри · скрипторий · стилус (писало) · кола (quire) · преддверие (antechamber) · хранилище (west room) ·
 закопчалки (clasps) · шикалки (oak galls) · пергамент
 
 ## To get
