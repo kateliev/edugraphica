@@ -7,7 +7,7 @@
     "chip": "Overview",
     "badge": "1895–1906",
     "heading": "Portable steam engine",
-    "text": "It looks like a railway engine, but it has no rails and cannot drive itself. Horses or oxen pulled it to a field, a mill or a building site. There it stood still, and its flywheel drove other machines with a long belt: pumps, stone crushers, saws, threshing machines. It was a power source on wheels from the time before electricity. An engine like this worked on the building of Varna harbour between 1895 and 1906; a scale model of it stands in the Museum of the History of Varna.",
+    "text": "It looks like a railway engine, but it has no rails and cannot drive itself. Horses or oxen pulled it to a field, a mill or a building site. There it stood still, and its flywheel drove other machines with a long belt: pumps, stone crushers, saws, threshing machines. It was a power source on wheels from the time before electricity. An engine like this worked on the building of Varna harbour between 1895 and 1906; a scale model of it stands in the Museum of the New History of Varna.",
     "spec": [
       [
         "What it is",
@@ -43,7 +43,7 @@
       ]
     ],
     "fact": "From fire to work in five steps: the fire heats the water, the water becomes steam, the steam pushes the piston, the piston turns the crankshaft, and the flywheel passes the turning on.",
-    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Set the speed, open the cutaway to see the fire and the steam, or fold the chimney for the road. Choose the place: in the field or by the sea. Choose the place: in the field or by the sea. The sizes are estimates from a drawing of 1872. Both places are imagined: we do not know what exactly this engine drove at the harbour. The other chapters show the usual work of such engines."
+    "hint": "Click a part, or choose one from the list. Drag to turn, scroll or pinch to zoom. Set the speed, open the cutaway to see the fire and the steam, or fold the chimney for the road. Choose the place: in the field or by the sea. The sizes are estimates from a drawing of 1872. Both places are imagined: we do not know what exactly this engine drove at the harbour. The other chapters show the usual work of such engines."
   },
   "groups": {
     "boiler": "Boiler and fire",
@@ -171,7 +171,7 @@
       "name": "Exhaust pipe",
       "text": "The used steam goes to the smokebox and shoots up the chimney through a narrow nozzle. It drags the smoke with it, and new air rushes through the fire. The harder the engine works, the stronger the fire burns: the machine regulates itself.",
       "fact": "This is where the “puff-puff” comes from: each puff is the steam of one stroke.",
-      "note": "The pipe is drawn inside the boiler because neither the museum model nor the drawing of 1872 shows one outside. Its exact way is a guess."
+      "note": "The pipe is drawn inside the boiler because neither the museum model nor the drawing of 1872 shows one outside. Its exact path is a guess."
     },
     "crosshead": {
       "name": "Crosshead and slide bars",
@@ -225,7 +225,7 @@
     },
     "governor": {
       "name": "Governor",
-      "text": "Keeps the speed steady without a person. A small belt spins two balls. If the engine runs too fast, the balls fly outwards and pull a lever that lets less steam through. If it slows down, they drop and let more through. Move the speed and watch them.",
+      "text": "Keeps the speed steady without a person. A small belt spins two balls. If the engine runs too fast, the balls fly outwards and pull a lever that lets less steam through. If it slows down, they drop and let more through. Change the speed and watch them.",
       "fact": "This is one of the first automatic controls. The thermostat in an oven works on the same idea: measure, compare, correct."
     },
     "safetyValve": {

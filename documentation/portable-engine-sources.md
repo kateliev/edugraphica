@@ -16,7 +16,7 @@ a concrete mixer and a pump (by the sea). They show the machines from outside an
 | Restoration of a *паролокомобил* is planned | [Varna tourism programme 2021–2030](https://varna.bg/upload/9151/programa_tourism_2021_2030.pdf); it is not clear if it is the same object |
 | Maker: Ruston, Proctor & Co, Lincoln | Read from the cylinder cover in a low-resolution photo. **Not confirmed** |
 
-The name of the museum differs: *Музей за история на Варна* (culturespace.bg, used on the page) and *Музей за нова история на Варна*.
+The name of the museum differs: *Музей за нова история на Варна* (museumvarna.com, used on the page) and *Музей за история на Варна* (culturespace.bg).
 
 ## Shape and size
 
@@ -74,5 +74,5 @@ The colours of the steam are a teaching aid: orange = fresh, yellow = shut in an
 
 ## Bulgarian terms to confirm with the owner
 
-паролокомобил / локомобил · огнище · димогарни тръби · димна камера · шибър · кръстоглава (крайцкопф) · мотовилка · ексцентрик · теглич ·
+паролокомобил / локомобил · огнище · димогарни тръби (огнетръбен котел) · димна камера · шибър · парен вентил · кръстоглава (крайцкопф) · мотовилка · ексцентрик · теглич ·
 ремъчна шайба · гърло за снопите · сортировъчен барабан · вагонетка · форма (кофраж) · смукателна тръба · улей · плява

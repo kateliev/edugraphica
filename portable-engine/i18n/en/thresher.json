@@ -7,7 +7,7 @@
     "chip": "Overview",
     "badge": "In the field",
     "heading": "Work in the field: threshing",
-    "text": "The best-known work of the portable steam engine. After the harvest it went from farm to farm together with a threshing machine. The engine gave the power; the big wooden box did the work of many people with sticks and animals: it took in the sheaves and gave back clean grain in sacks, straw and chaff. The two machines stand far apart, because one of them has a fire in it and the other is full of dry straw.",
+    "text": "The best-known work of the portable steam engine. After the harvest it went from farm to farm together with a threshing machine. The engine gave the power; the big wooden box did the work of many people and animals: it took in the sheaves and gave back clean grain in sacks, straw and chaff. The two machines stand far apart, because one of them has a fire in it and the other is full of dry straw.",
     "spec": [
       [
         "Work",
@@ -27,7 +27,7 @@
       ],
       [
         "By machine",
-        "Up to 16 quarters (4,600 litres) of oats an hour"
+        "Up to 16 quarters (4,650 litres) of oats an hour"
       ]
     ],
     "fact": "The long belt has a second use: it keeps the fire of the engine well away from the straw.",
@@ -72,7 +72,7 @@
     },
     "feeder": {
       "name": "Feed mouth",
-      "text": "A man on the roof cuts the band of the sheaf and lets the corn slide in, a little at a time. Below the opening a heavy drum with iron bars spins and knocks the grain out of the ears.",
+      "text": "A man on the top platform cuts the band of the sheaf and lets the stalks slide in, a little at a time. Below the opening a heavy drum with iron bars spins and knocks the grain out of the ears.",
       "fact": "It was a dangerous place. In 1878 a law in Britain demanded a guard over the opening."
     },
     "body": {
@@ -85,7 +85,7 @@
     },
     "sheaves": {
       "name": "Sheaves",
-      "text": "Bundles of cut wheat, tied in the field. People hand them up to the roof with forks."
+      "text": "Bundles of cut wheat, tied in the field. People hand them up to the top platform with forks."
     },
     "sacks": {
       "name": "Sacks",
