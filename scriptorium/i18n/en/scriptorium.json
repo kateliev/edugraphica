@@ -84,7 +84,7 @@
     },
     "upper": {
       "name": "Upper floor",
-      "text": "The walls are so thick that archaeologists expected a second floor. In 2005 they uncovered fallen vaults, and that supported the idea. The library and the school of the monastery were in this building too. In the model there are books and reading tables upstairs.",
+      "text": "The walls are so thick that archaeologists expected a second floor. In 2005 they uncovered fallen vaults, and that supported the idea. Archaeologists think that the library, and perhaps part of the school, was in this building too. In the model there are books and reading tables upstairs.",
       "spec": [["Evidence", "Thick walls, fallen vaults"]],
       "note": "Nothing of the upper floor still stands. Its height, windows and use here are a guess."
     },
@@ -178,6 +178,17 @@
         ["Size on the plan", "≈ 3 × 3 m"]
       ],
       "note": "The small square building and the wall beside it are on the sketch plan. The arches, the basin, the roof and the stone channel are a guess."
+    },
+    "school": {
+      "name": "School",
+      "text": "A long building with one big room, where the pupils of the monastery may have learned to read and write. They sat on benches and practised on wax tablets. Archaeologists believe that the monastery had a school. Most of the styluses, though, were found in the scriptorium, so some of the lessons may have been there.",
+      "spec": [
+        ["Length on the plan", "≈ 28 m"],
+        ["Width on the plan", "≈ 8 m"],
+        ["Door", "1.20 m wide"],
+        ["Pillars along the walls", "Six pairs"]
+      ],
+      "note": "That this building was the school comes from the author of the sketch plan. The archaeologists describe its door and its pillars. The height, the windows, the roof, the door’s exact place and the benches are a guess. The southern end is not well known."
     },
     "monastery": {
       "name": "The monastery",

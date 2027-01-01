@@ -94,6 +94,13 @@ Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the w
 - **Guesses**: height of the tower (12 m to the roof, 15 m with it), floors, windows, roof, purpose; the chapel on the ground floor; arches, basin, roof
   and water channel of the well. The chapel may have been on top, as in the much later tower at Rila.
 
+### School
+- **Known** (FastiOnline extracts): a building south-west, 1.50 m from the antechamber, a door 1.20 m wide, six pairs of pilasters. That the monastery
+  had a school is the archaeologists' opinion; most of the styluses come from the scriptorium.
+- **From the sketch**: about 28 × 8 m, a small room at the north end, four pairs of pilasters. The name "school" is the sketch author's.
+- **In the model**: the sketch's outline, six pairs of pilasters. Press articles put the school and the library in the scriptorium itself; the texts give both.
+- **Guesses**: one floor, height 4.4 m, windows, place of the door (east), roof with open trusses, benches, chests.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story

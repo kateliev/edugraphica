@@ -11,7 +11,8 @@ import { V3 } from '../../assets/js/explorer/geometry.js';
 
 // rooms with plastered walls, up to height y: boxes [y, x0, x1, z0, z1] or circles [y, x, z, radius]; a little larger than the room
 const TW = { x: 10.1, z: 20, r: 2.25 }, WELL = { x: 8.5, z: 28.9, yaw: .46 };   // tower; holy well
-export const INSIDE = [[12, TW.x, TW.z, 1.95]];
+const SCHOOL = { x0: -15.5, x1: -7.4, z0: 10.1, z1: 38.7, div: 14 };
+export const INSIDE = [[12, TW.x, TW.z, 1.95], [9, SCHOOL.x0 + .6, SCHOOL.x1 - .6, SCHOOL.z0 + .6, SCHOOL.z1 - .6]];
 const CH = { x: 43.2, z: 17.9, r: 2.1, f: .3 };   // church: middle of the dome, half the square under it, floor
 export const CHURCH_INSIDE = [[4.9, 34.9, 41.3, 14.6, 21.2], [7.3, CH.x - 2.2, CH.x + 2.2, CH.z - 2.2, CH.z + 2.2], [10, CH.x, CH.z, 1.95], [5.3, CH.x, CH.z - 3, 1.95], [5.3, CH.x, CH.z + 3, 1.95], [5.3, CH.x + 3, CH.z, 1.95]];
 
@@ -204,6 +205,39 @@ export function createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFr
     box(P, 'stone', 'base', 6.1, -.9, 24.6, 6.3, .28, 28.1); box(P, 'stone', 'base', 6.6, -.9, 24.6, 6.8, .28, 28.1); box(P, 'water', 'base', 6.3, -.9, 24.65, 6.6, .16, 28.1); box(P, 'stone', 'base', 6.1, -.9, 24.4, 6.8, .28, 24.65);
     { const q = k + t / 2, p = [[-q, -q], [q, -q], [q, q], [-q, q], [-q, -q]].map(([u, v]) => [X + u * Math.cos(yaw) + v * Math.sin(yaw), Z - u * Math.sin(yaw) + v * Math.cos(yaw)]);
       line(...p.map(([a, b]) => [a, y, b])); line(...p.map(([a, b]) => [a, y + 2.7, b])); for (const [a, b] of p.slice(1)) line([a, y, b], [a, y + 2.7, b], [X, y + 4.2, Z]); }
+  }
+
+  /* ============================== THE SCHOOL ==============================
+     A long building south of the antechamber (the sketch calls it the school); six pairs of pilasters and a door 1.20 m wide
+     are reported, the sketch draws four pairs. */
+  {
+    const P = 'school', { x0, x1, z0, z1, div } = SCHOOL, t = .8, top = 4.4, o = { part: P, y0: -3.2 }, xc = (x0 + x1) / 2, n = 6, sp = (z1 - div - .7) / (n + 1), pz = i => div + .35 + sp * (i + 1), mid = i => pz(i) - sp / 2;
+    const win = [...Array(n + 1)].map((_, i) => ({ at: mid(i), w: .8, y: 1.3, h: 1.1, arch: true }));
+    W(x0 + t / 2, z0 + t, x0 + t / 2, z1 - t, t, top, win, o);
+    W(x1 - t / 2, z0 + t, x1 - t / 2, z1 - t, t, top, [{ at: mid(1), w: 1.2, y: .02, h: 1.9, arch: true }, ...win.filter((_, i) => i !== 1)], o);
+    W(x0, z0 + t / 2, x1, z0 + t / 2, t, top, [{ at: xc, w: 1.2, y: .02, h: 1.9, arch: true }], o);
+    W(x0, z1 - t / 2, x1, z1 - t / 2, t, top, [-1.7, 1.7].map(k => ({ at: xc + k, w: .9, y: 1.3, h: 1.2, arch: true })), o);
+    W(x0 + t, div, x1 - t, div, .7, top, [{ at: xc + 1.5, w: 1.2, y: .02, h: 1.9, arch: true }], o);
+    for (let i = 0; i < n; i++) for (const s of [-1, 1]) { const x = s < 0 ? x0 + t : x1 - t; box(P, 'wall', 'base', Math.min(x, x - s * .55), -.5, pz(i) - .3, Math.max(x, x - s * .55), top - .35, pz(i) + .3); }
+    const yR = gable(P, 'z', z0 - .35, z1 + .35, xc, (x1 - x0) / 2, top);
+    for (const z of [z0, z1 - t]) gableEnd(P, 'wall', 'z', z, z + t, xc, (x1 - x0) / 2, top, yR);
+    for (let i = 0; i < n; i++) {   // trusses on the pilasters
+      const z = pz(i);
+      box(P, 'wood', 'roof', x0 + .3, top - .3, z - .11, x1 - .3, top - .04, z + .11); box(P, 'wood', 'roof', xc - .09, top - .04, z - .09, xc + .09, yR - .1, z + .09);
+      for (const s of [-1, 1]) prism(P, 'wood', 'roof', 'z', [[xc, yR - .2], [xc + s * 3.6, top - .02], [xc + s * 3.6, top + .14], [xc, yR - .03]], z - .09, z + .09);
+    }
+    box(P, 'floor', 'base', x0 + .3, -3.1, z0 + .3, x1 - .3, 0, z1 - .3);
+    for (let i = 1; i < 2; i++) box(P, 'stone', 'base', x1, -.5, mid(1) - .9, x1 + .5, -.02, mid(1) + .9);
+    // long benches and low tables in two rows, wax tablets on them; the teacher's chair and a stand with a book in front
+    for (const s of [-1, 1]) for (let i = 1; i < n; i++) {
+      const on = at(P, 'base', xc + s * 1.25, 0, mid(i) + .5, 0);
+      on('wood', B(1.9, .05, .5, 0, .62)); for (const a of [-1, 1]) on('wood', B(.07, .62, .4, a * .8)); on('wood', B(1.9, .05, .3, 0, .4, .6)); for (const a of [-1, 1]) on('wood', B(.06, .4, .24, a * .8, 0, .6));
+      for (let k = 0; k < 3; k++) { const X = -.62 + k * .62; if (rand() < .2) continue; on('wood', B(.3, .018, .22, X, .67, .04)); for (const q of [-1, 1]) on('wax', B(.12, .003, .18, X + q * .075, .688, .04)); on('iron', new THREE.CylinderGeometry(.005, .002, .15, 6).rotateZ(Math.PI / 2).rotateY(.4).translate(X + .06, .695, .19)); }
+    }
+    { const on = at(P, 'base', xc, 0, div + 1.7); on('wood', B(.07, 1.1, .07)); on('wood', B(.5, .04, .5)); openBook(on, 0, 1.12, 0, 1, .5);
+      on('wood', B(.6, .45, .5, -1.1, 0, -.7)); on('wood', B(.6, .7, .07, -1.1, .45, -.92)); }
+    for (const s of [-1, 1]) { const on = at(P, 'base', xc + s * 1.6, 0, z0 + 1.25); on('wood', B(1.3, .5, .55)); on('dark', B(1.34, .06, .59, 0, .5)); for (const a of [-.4, .4]) on('iron', B(.05, .575, .6, a)); }   // chests in the small north room
+    shell('z', z0, z1, xc, (x1 - x0) / 2, top, yR, -.2);
   }
   return outline;
 }
