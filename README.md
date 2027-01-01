@@ -20,7 +20,7 @@ turn, take apart and explore part by part, plus the story around it. For young p
   follows an afternoon at the baths.
 - **[Varna Scriptorium](scriptorium/)** — the building in the monastery at Karaach Teke, above Varna, where monks wrote
   books about AD 900. Also a drawing-like reconstruction: 16 parts, floors that lift off down to the writing hall,
-  and a section. A story page shows how a book was made, from the skin to the clasp.
+  a section, and a view of what is left today. A story page shows how a book was made, from the skin to the clasp.
 
 ## How it is built
 

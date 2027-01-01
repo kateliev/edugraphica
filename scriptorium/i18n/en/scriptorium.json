@@ -18,7 +18,21 @@
       ["Found inside", "Over 30 styluses, nearly 40 book clasps"]
     ],
     "fact": "The archaeologists call it the largest known scriptorium of its time in Bulgaria and the Byzantine world.",
-    "hint": "Click any part of the building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors down to take off the roof, then the upper floor, then the vaults. Section cuts the building along its length. The small round buttons switch between the drawing and the painted model.",
+    "hint": "Click any part of the building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors down to take off the roof, then the upper floor, then the vaults. Section cuts the building along its length. “What is left” shows the ruins. The small round buttons switch between the drawing and the painted model.",
+    "link": { "label": "How a book was made →", "href": "scriptorium/story/" }
+  },
+  "overviewRuins": {
+    "chip": "Overview",
+    "badge": "The ruins",
+    "heading": "What is left",
+    "text": "This is how much of the building still stands: the lower part of the walls. At the front they are often less than one metre high. At the back, against the hill, they are higher. The roof, the upper floor and the furniture are gone. The thin lines show the building of our model. Everything between the stones and the lines is a guess, although the fallen vaults found in 2005 tell us that there was something above.",
+    "spec": [
+      ["Highest ruins", "≈ 3 m"],
+      ["Front walls in the model", "≈ 0.5–1 m"],
+      ["Large excavations", "Since 1995"]
+    ],
+    "fact": "Less than half of the monastery has been excavated. The rest is still under the grass.",
+    "hint": "Press “What is left” again to build everything back up. The heights are estimated from photos of the ruins. The exact height of each wall is not known to us, and the people are 1.70 m tall for comparison.",
     "link": { "label": "How a book was made →", "href": "scriptorium/story/" }
   },
   "groups": {
@@ -29,6 +43,8 @@
   },
   "controls": {
     "floors": "Floors",
+    "ruins": "What is left",
+    "ruinsTitle": "Show only the walls that still stand, with the building as an outline",
     "section": "Section",
     "sectionTitle": "Take away the half in front of you",
     "people": "People",

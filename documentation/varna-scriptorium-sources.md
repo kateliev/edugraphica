@@ -56,6 +56,21 @@ From general knowledge of the craft, not from the sources above: the lime bath, 
 quire of eight leaves (kola), sewing on a frame, boards and leather. Nothing shows that
 parchment was prepared inside this building.
 
+## "What is left" (the ruins in the model)
+
+The button "What is left" shows low walls on the plan of the model, with the reconstructed building as an outline.
+
+- **Known**: the plan (from the sketch); "up to about 3 m" for the highest ruins.
+- **From photos**: the 41 photos "Царски Манастир Варна 01–41" on Wikimedia Commons (15 Sep 2019, CC BY-SA 4.0), looked at,
+  not copied. They show walls of limestone blocks with bands of brick (nos. 10, 11, 19), front walls a few rows high (8, 11),
+  higher walls against the hill (24, 26, 34), and cross walls that step down from the back wall to the front (28, 33).
+- **Estimated**: every single height. The rows of stone are about 0.27 m in the model. The photos have no captions, so we cannot say for
+  certain which building each one shows; the long wall with pilasters (24–34) is probably another building, further east.
+- **Guess**: that the west end of the back wall is the highest (2.7 m falling to 1.6 m); the shape of the broken tops; the fallen blocks.
+
+In the model: back wall of the hall 1.6–2.7 m, front walls 0.5–1 m, west wing 0.6–1.7 m.
+To get it right: a few photos with a person or a scale, and which wall is which; or the heights from the excavation reports.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story

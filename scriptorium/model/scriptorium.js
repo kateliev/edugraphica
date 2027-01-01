@@ -32,12 +32,12 @@ const groundAt = (x, z) => -.12 + 3.4 * smooth(-1.5, -12, z) + Math.max(0, -z - 
 const LINES = `
 float egLine(float v, float step, float w) { float d = abs(fract(v / step + .5) - .5) * step, a = fwidth(v); return (1.0 - smoothstep(w * .5, w * .5 + a, d)) * (1.0 - smoothstep(.12, .4, a / step)); }`;
 // Mixed masonry: 4 courses of squared limestone, then 3 courses of brick (sources: 4–5 and 3–4). Plastered inside (a guess).
-const MASONRY = `${LINES}
+const masonry = plaster => `${LINES}
 bool egIn(vec3 q, float x0, float x1, float z0, float z1) { return q.x > x0 && q.x < x1 && q.z > z0 && q.z < z1; }
 void egPattern(inout vec3 col, vec3 p, vec3 n) {
   if (abs(n.y) > .5) return;
-  vec3 q = p + n * .2 + vec3(${XC.toFixed(1)}, 0., ${ZC.toFixed(1)});
-  if (q.y > -.05 && (egIn(q, .6, ${(LEN - .6).toFixed(1)}, .6, ${(DEP - .6).toFixed(1)}) || egIn(q, ${(A.x0 + .6).toFixed(1)}, .1, ${(A.z0 + .6).toFixed(1)}, ${(A.z1 - .6).toFixed(1)}))) return;
+  ${plaster ? '' : '//'}vec3 q = p + n * .2 + vec3(${XC.toFixed(1)}, 0., ${ZC.toFixed(1)});
+  ${plaster ? '' : '//'}if (q.y > -.05 && (egIn(q, .6, ${(LEN - .6).toFixed(1)}, .6, ${(DEP - .6).toFixed(1)}) || egIn(q, ${(A.x0 + .6).toFixed(1)}, .1, ${(A.z0 + .6).toFixed(1)}, ${(A.z1 - .6).toFixed(1)}))) return;
   float v = p.y + 1.2, u = abs(n.x) > abs(n.z) ? p.z : p.x, f = mod(v, 1.32), a = fwidth(v);
   float brick = smoothstep(1.08 - a, 1.08 + a, f) * (1.0 - smoothstep(1.32 - a, 1.32, f)) * (1.0 - smoothstep(.5, 1.4, a / .24));
   float row = floor(v / .27);
@@ -75,7 +75,7 @@ export function createScriptorium({ registry, M, t }) {
     leather: std('#7a3f2a'), clay: std('#bd7a55'), skin: std('#e9dcbc', { side: THREE.DoubleSide }), wax: std('#3c332c', { roughness: .5 }),
     iron: std('#5b5e63', { roughness: .45, metalness: .5 }), bronze: std('#a98243', { roughness: .4, metalness: .6 }),
   };
-  addSurfacePattern(MAT.wall, { key: 'scr-wall', glsl: MASONRY }); addSurfacePattern(MAT.tile, { key: 'scr-tile', glsl: TILES }); addSurfacePattern(MAT.plank, { key: 'scr-plank', glsl: PLANKS });
+  addSurfacePattern(MAT.wall, { key: 'scr-wall', glsl: masonry(true) }); addSurfacePattern(MAT.tile, { key: 'scr-tile', glsl: TILES }); addSurfacePattern(MAT.plank, { key: 'scr-plank', glsl: PLANKS });
   const CUT = '#b39478';
   addCutCap(MAT.vaultIn, CUT); addCutCap(MAT.vaultOut, CUT);
 
@@ -338,6 +338,51 @@ export function createScriptorium({ registry, M, t }) {
     registry.add(root, 'monastery', grounds, { shadow: true });
   }
 
+  /* ============================== WHAT IS LEFT: the ruins, and the building over them as an outline ==============================
+     Heights are estimates: the reports say "up to about 3 m"; photos of the site (Wikimedia Commons, 2019) show low walls
+     at the front, higher ones against the hill and cross walls that step down between them. */
+  const ruinParts = [], outline = new THREE.Group();
+  {
+    const keep = (part, ...meshes) => { const g = new THREE.Group(); g.add(...meshes); registry.add(root, part, g, { shadow: true }); ruinParts.push(g); };
+    const wall = addSurfacePattern(noisy(new THREE.MeshStandardMaterial({ color: '#e0d2b6', roughness: .95 })), { key: 'scr-ruin', glsl: masonry(false) });
+    const earth = noisy(new THREE.MeshStandardMaterial({ color: '#b9b184', roughness: 1 })), geos = [], ROW = .27, mix = (a, b, k) => a + (b - a) * k;
+    // a wall from a to b, h0 → h1 high; the top is broken, in whole rows of stone
+    const R = (ax, az, bx, bz, h0, h1, th = T) => {
+      const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / .75)), pts = [[0, H.found], [L, H.found]];
+      for (let i = n; i > 0; i--) { const y = Math.max(1, Math.round(mix(h0, h1, (i - .5) / n) / ROW + (rnd() - .5) * 1.5)) * ROW; pts.push([L * i / n, y], [L * (i - 1) / n, y]); }
+      const g = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([u, y]) => new THREE.Vector2(u, y))), { depth: th, bevelEnabled: false });
+      geos.push(prep(g.translate(0, 0, -th / 2).rotateY(Math.atan2(az - bz, bx - ax)).translate(ax - XC, 0, az - ZC)));
+    };
+    const h = T / 2, n0 = 2.7, n1 = 1.6, back = x => mix(n0, n1, x / LEN);
+    R(0, h, LEN, h, n0, n1); R(0, DEP - h, LEN, DEP - h, .9, .7);                                                   // hall: north, south
+    R(h, T, h, 4.1, n0 - .4, 1.2); R(h, 5.9, h, DEP - T, 1, .8); R(LEN - h, T, LEN - h, 4.7, n1, .9); R(LEN - h, 6.5, LEN - h, DEP - T, .8, .6);   // its ends, with the doors
+    for (let i = 0; i < NB - 1; i++) { const x = pierX(i); R(x, T, x, Z1, back(x) - .3, .8, PIER); R(x, Z2, x, DEP - T, .7, .8, PIER); }
+    R(A.x0, az0, 0, az0, 1.1, 1.7); R(A.x0, az1, 0, az1, .6, .9); R(A.x0 + h, A.z0 + T, A.x0 + h, A.z1 - T, 1, .7);          // the west wing
+    R(A.div, A.z0 + T, A.div, 4.2, 1.1, .8); R(A.div, 5.6, A.div, A.z1 - T, .7, .7);
+    for (let i = 0; i < 46; i++) {   // fallen blocks
+      const x = rnd() * (LEN - 2) + 1, z = i % 3 ? Z1 * rnd() * .8 + T + .3 : DEP + .3 + rnd() * 1.6, k = .22 + rnd() * .2;
+      geos.push(prep(new THREE.BoxGeometry(k * 1.5, k, k).rotateZ(rnd() * .5 - .25).rotateY(rnd() * 3).translate(x - XC, (z > DEP ? groundAt(x, z) : .05) + k * .3, z - ZC)));
+    }
+    keep('walls', new THREE.Mesh(mergeBufferGeometries(geos), wall));
+    const ground = (x0, z0, x1, z1) => new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, .05 - H.found, z1 - z0).translate((x0 + x1) / 2 - XC, (.05 + H.found) / 2, (z0 + z1) / 2 - ZC), earth);
+    keep('hall', ground(.1, Z1, LEN - .1, Z2)); keep('bays', ground(.1, .1, LEN - .1, Z1), ground(.1, Z2, LEN - .1, DEP - .1));
+    keep('antechamber', ground(A.div, A.z0 + .1, .1, A.z1 - .1)); keep('westRoom', ground(A.x0 + .1, A.z0 + .1, A.div, A.z1 - .1));
+    // the outline: the edges of the reconstructed building
+    const seg = [], line = (...P) => { for (let i = 0; i < P.length - 1; i++) for (const [x, y, z] of [P[i], P[i + 1]]) seg.push(x - XC, y, z - ZC); };
+    const shell = (x0, x1, z0, z1, eave, top) => {
+      const zc = (z0 + z1) / 2;
+      for (const x of [x0, x1]) line([x, 0, z0], [x, eave, z0], [x, top, zc], [x, eave, z1], [x, 0, z1]);
+      for (const [y, z] of [[eave, z0], [eave, z1], [top, zc]]) line([x0, y, z], [x1, y, z]);
+    };
+    shell(0, LEN, 0, DEP, H.eave, ridge); shell(A.x0, 0, A.z0, A.z1, H.annex, r2);
+    line([0, up, 0], [LEN, up, 0], [LEN, up, DEP], [0, up, DEP], [0, up, 0]);   // the upper floor
+    const arc = (x, y, w, h) => line([x - w / 2, y + h, DEP], [x - w / 2, y, DEP], [x + w / 2, y, DEP], ...[...Array(9)].map((_, i) => [x + w / 2 * Math.cos(Math.PI * i / 8), y + h + w / 2 * Math.sin(Math.PI * i / 8), DEP]));
+    for (const x of bays) { arc(x, 1, 1, 1); arc(x, up + .9, .9, 1.1); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
+    outline.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: '#8a4a30', transparent: true, opacity: .85, depthWrite: false })));
+    root.add(outline);
+  }
+
   /* ============================== CUT FACES (stencil caps, explained in thermae.js) ============================== */
   // cuts: [section along the corridor (keeps the half away from the camera), floor cut (keeps y ≤ constant)]; 1e5 = keep everything
   const cutPlanes = [new THREE.Plane(new V3(0, 0, -1), 1e5), new THREE.Plane(new V3(0, -1, 0), 1e5)];
@@ -363,23 +408,25 @@ export function createScriptorium({ registry, M, t }) {
   const LEVELS = ['whole', 'upper', 'vaults', 'writing'];   // from the top down
   const CUT_Y = [1e5, 1e5, up - .32, 1.72];
   const SHOWS = { roof: 0, upper: 1, vault: 2, base: 3 };    // the last level that still has this layer
-  let level = 0;
+  let level = 0, ruins = false;
   function updateLayers() {
-    for (const r in layers) for (const g of layers[r]) g.visible = level <= SHOWS[r];
+    for (const r in layers) for (const g of layers[r]) g.visible = !ruins && level <= SHOWS[r];
+    for (const g of [...ruinParts, outline]) g.visible = ruins;
     caps.forEach(({ g, sets, face, plane }, i) => {
-      g.visible = plane.constant < 1e4;
+      g.visible = !ruins && plane.constant < 1e4;
       for (const r in sets) sets[r].visible = level <= SHOWS[r];
       if (i) face.position.y = plane.constant;
     });
   }
 
   /* ============================== PEOPLE: monks and pupils (1.70 m) ============================== */
-  const people = new THREE.Group(), upstairs = new THREE.Group(), outdoors = new THREE.Group(); root.add(people); people.add(upstairs, outdoors);
+  const people = new THREE.Group(), upstairs = new THREE.Group(), outdoors = new THREE.Group(), visitors = new THREE.Group(); root.add(people, visitors); people.add(upstairs, outdoors);
   {
-    const COLS = ['#4b4039', '#6b5846', '#8a7a62'], lists = [0, 1, 2].map(() => ({ skin: [], hair: [], cloth: COLS.map(() => []) }));
+    const COLS = ['#4b4039', '#6b5846', '#8a7a62', '#54718a', '#a5573c', '#3f4652'], lists = [0, 1, 2, 3].map(() => ({ skin: [], hair: [], cloth: COLS.map(() => []) }));
     const figure = (k, x, y, z, yaw, c, seated) => {
       const L = lists[k], add = (list, g) => list.push(prep(g.rotateY(yaw).translate(x - XC, y, z - ZC))), robe = L.cloth[c % COLS.length], d = seated ? -.42 : 0;   // faces −z
-      if (seated) { add(robe, B(.34, .17, .42, 0, .44, -.24)); add(robe, B(.36, .46, .16, 0, .02, -.37)); } else add(robe, C(.19, .28, .85, 0, .03, 0));
+      if (seated) { add(robe, B(.34, .17, .42, 0, .44, -.24)); add(robe, B(.36, .46, .16, 0, .02, -.37)); }
+      else if (k === 3) for (const s of [-1, 1]) add(L.cloth[5], C(.095, .075, .86, s * .1, .02, 0)); else add(robe, C(.19, .28, .85, 0, .03, 0));   // visitors of today wear trousers
       const lean = g => seated ? g.translate(0, -.5, 0).rotateX(-.18).translate(0, .5, 0) : g;
       add(robe, lean(C(.17, .2, .55, 0, .86 + d * .9, 0))); add(robe, lean(C(.07, .17, .1, 0, 1.38 + d * .9, 0)));
       add(L.skin, lean(new THREE.SphereGeometry(.105, 14, 10).translate(0, 1.6 + d * .9, 0))); add(L.hair, lean(new THREE.SphereGeometry(.113, 14, 8, 0, 6.3, 0, 1.5).rotateX(.35).translate(0, 1.61 + d * .9, .008)));
@@ -396,8 +443,9 @@ export function createScriptorium({ registry, M, t }) {
     for (const X of [-.8, 0, .8]) figure(0, bays[1] + X, 0, DEP - T - 1.2 + .1 - .68, Math.PI, 2, true);   // pupils at the wax tablets
     figure(1, 7.4, up, 4.1, -2.6, 0); figure(1, 17, up, 7.3, .4, 1);
     for (const [x, z, yaw, c] of [[29, 9, 1.2, 0], [30.1, 9.6, 1.8, 1], [9, 17, 2.4, 2], [3, 20, .5, 0], [-2, 13.5, -1, 1]]) figure(2, x, groundAt(x, z), z, yaw, c);
+    for (const [x, z, yaw, c] of [[10.5, 5.4, -.5, 3], [11.4, 5.9, .3, 4], [-4.6, 4.8, -2.2, 4]]) figure(3, x, .05, z, yaw, c);
     const planes = [cutPlanes[0], new THREE.Plane(new V3(0, -1, 0), 1e5)];   // people are never cut through the waist
-    lists.forEach((L, k) => { const to = [people, upstairs, outdoors][k]; for (const [l, c] of [[L.skin, '#c4946f'], [L.hair, '#4a3a2c'], ...L.cloth.map((l, i) => [l, COLS[i]])]) { if (!l.length) continue;
+    lists.forEach((L, k) => { const to = [people, upstairs, outdoors, visitors][k]; for (const [l, c] of [[L.skin, '#c4946f'], [L.hair, '#4a3a2c'], ...L.cloth.map((l, i) => [l, COLS[i]])]) { if (!l.length) continue;
       const m = new THREE.Mesh(mergeBufferGeometries(l), new THREE.MeshStandardMaterial({ color: c, roughness: .9, clippingPlanes: planes, clipShadows: true })); m.castShadow = m.receiveShadow = true; to.add(m); } });
   }
 
@@ -409,10 +457,16 @@ export function createScriptorium({ registry, M, t }) {
   let ui = null, camera = null, own = null, auto = false;
   // parts inside open the building where they can be seen; the visitor's own level comes back afterwards
   const SEEN_AT = { hall: 3, bays: 3, antechamber: 3, westRoom: 3, tables: 3, parchment: 3, styli: 3, inks: 3, binding: 3, books: 3, benches: 3, upper: 1, vaults: 2, roof: 0 };
+  const IN_RUINS = ['hall', 'bays', 'antechamber', 'westRoom', 'walls', 'monastery'];   // the parts that are still there
+  let chosen = null;
   function onSelect(id) {
-    const base = own ?? level, need = SEEN_AT[id] ?? base;
-    own = need !== base ? base : null;
-    if (need !== level) { auto = true; ui.controls.floors.set(onSlider(need)); auto = false; }
+    chosen = id;
+    const base = own || { level, ruins }, left = base.ruins && (!id || IN_RUINS.includes(id)), need = left ? base.level : SEEN_AT[id] ?? base.level;
+    own = need !== base.level || left !== base.ruins ? base : null;
+    auto = true;
+    if (left !== ruins) ui.controls.ruins.set(left);
+    if (need !== level) ui.controls.floors.set(onSlider(need));
+    auto = false;
   }
   const [b1, b3] = [bays[1], bays[3]];
   const VIEW = {   // [plan x, y, plan z] of the eye and of the target
@@ -428,13 +482,19 @@ export function createScriptorium({ registry, M, t }) {
     return { pos, target };
   }
   let peopleOn = true;
-  const showPeople = () => { people.visible = peopleOn; upstairs.visible = level < 2; };
+  const showPeople = () => { people.visible = peopleOn && !ruins; visitors.visible = peopleOn && ruins; upstairs.visible = level < 2; };
   const controls = [
     { id: 'floors', type: 'range', min: 0, max: LEVELS.length - 1, step: 1, value: onSlider(0), label: 'controls.floors', format: v => t(M, `levels.${LEVELS[onSlider(v)]}`), set: v => {
       level = onSlider(v); if (!auto) own = null;
       cutPlanes[1].constant = CUT_Y[level]; updateLayers(); showPeople();
     } },
-    { id: 'section', type: 'toggle', bar: true, label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
+    { id: 'ruins', type: 'toggle', bar: true, label: 'controls.ruins', title: 'controls.ruinsTitle', value: false, set: on => {
+      ruins = on;
+      if (!auto) { own = null; if (on && chosen && !IN_RUINS.includes(chosen)) ui.select(null); }
+      for (const k of ['floors', 'section']) ui.controls[k].el.hidden = on;   // nothing to take off a ruin
+      updateLayers(); showPeople(); ui.refreshOverview();
+    } },
+    { id: 'section', type: 'toggle', label: 'controls.section', title: 'controls.sectionTitle', value: false, set: on => {
       if (on && camera) cutPlanes[0].normal.z = camera.position.z < 0 ? 1 : -1;   // take away the half in front of the visitor
       cutPlanes[0].constant = on ? 0 : 1e5; updateLayers();
     } },
@@ -464,8 +524,9 @@ export function createScriptorium({ registry, M, t }) {
     motion: { heave: 0, roll: 0, pitch: 0 },
     explode: false,   // the Floors control takes the building apart instead
     controls, update() {}, onSelect, viewOf,
-    labelHidden: id => !LABELS[level].includes(id) || (id === 'monastery' && !grounds.visible),   // the studio shows the building alone
-    anchor(id, out) { const p = SPOT[id]; if (!p) return false; out.set(p[0] - XC, p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
+    overviewKey: () => ruins ? 'overviewRuins' : 'overview',
+    labelHidden: id => !(ruins ? IN_RUINS : LABELS[level]).includes(id) || (id === 'monastery' && !grounds.visible),   // the studio shows the building alone
+    anchor(id, out) { const p = SPOT[id]; if (!p) return false; out.set(p[0] - XC, ruins ? 1 : p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
     attach(stage) { camera = stage.camera; stage.scenery.add(createSite(stage)); },
     onMode: m => { outdoors.visible = grounds.visible = m !== 'studio'; },
     bindUI: api => { ui = api; updateLayers(); showPeople(); },
