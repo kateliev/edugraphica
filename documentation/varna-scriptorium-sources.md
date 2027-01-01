@@ -2,7 +2,7 @@
 
 Research for the microsite `scriptorium/`: a 3D model of the medieval scriptorium in the monastery at
 Karaach Teke, Varna, built the same way as the Thermae, and a story page about how a book was made.
-Status: first version, 2027-01-01, English and Bulgarian.
+Status: 2027-01-01, English and Bulgarian. The whole monastery is built, not only the scriptorium.
 
 **The excavation reports themselves have not been read yet** (see "To get"). The model rests on a sketch plan
 from Wikimedia Commons and on numbers in short reports and press articles. Most of what stands above
@@ -31,6 +31,8 @@ knee height is a reconstruction; see "Guesses in the model".
 - **Date**: built at the end of the 9th or the start of the 10th c. Lead seals of Boris, Simeon and Peter. That Boris I founded it is a hypothesis.
 - **Scriptorium**: a hall with a 5 m corridor and open side rooms on both sides; a western wing with an antechamber.
 - **Masonry**: 3–4 courses of brick, then 4–5 courses of limestone, as in the Great Basilica of Pliska. The ruins stand up to about 3 m.
+- **First use of the building**: it began as a dwelling with seven rooms opening to a corridor with an arcade, and was rebuilt with two rows of rooms and a large
+  vaulted corridor (Popkonstantinov and Kostova 2008). The model shows the rebuilt state.
 - **Upper floor**: inferred by the archaeologists from the massive walls and from two fallen vaults found in 2005.
 - **Finds**: over 30 iron styluses, nearly 40 bronze book clasps, parchment fragments.
 - **Digs**: K. Škorpil (early 20th c.), Pokrovsky (1940s), Mirchev, and the main campaign from 1995 (Popkonstantinov, Kostova, Pletnyov).
@@ -42,7 +44,7 @@ knee height is a reconstruction; see "Guesses in the model".
 | Length | 40 × 10 m (most, after Popkonstantinov) / 35 × 10 m (Ovcharov) | 40 × 10 m |
 | Rooms | 12 / 13 | 12 built (10 side rooms, antechamber, west room); the text gives both |
 | Width of a side room | about 3 m reported / about 4.2 m on the sketch | The sketch; said in the text |
-| End | late 10th – early 11th c., landslide / 12th c. | "about 1000"; the story gives both |
+| End | late 10th – early 11th c., landslide / middle of the 11th c. (Popkonstantinov and Kostova 2008) / 12th c. | "about 1000"; the story gives all three |
 | Discovery | 1899 / 1921 | "early in the 20th century" |
 | Scale of the sketch | its two scale bars differ: 18.8 / 21.7 px per metre | 18.8, because the antechamber then measures 8.8 × 5.3 m, as reported |
 
@@ -51,8 +53,8 @@ knee height is a reconstruction; see "Guesses in the model".
 No source for these; they are plausible, not known: windows and their places; height and form of the upper
 floor; the roofs; plaster inside; the stairs in the antechamber; the barrel vaults over each side room; timber
 over the corridor; benches inside the hall; the work done in each room; all the furniture; people; trees and the
-slope. The other buildings are shown only as low walls, since their heights are unknown. The identity of each building
-(school, abbot's house …) is the sketch author's.
+slope. The identity of each building (school, abbot's house …) is the sketch author's. For the other buildings see
+"The other buildings at full height".
 
 From general knowledge of the craft, not from the sources above: the lime bath, the stretching frame, the
 quire of eight leaves (kola), sewing on a frame, boards and leather. Nothing shows that

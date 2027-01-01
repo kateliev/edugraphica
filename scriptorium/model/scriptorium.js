@@ -541,9 +541,10 @@ export function createScriptorium({ registry, M, t }) {
   };
   const LABELS = [['walls', 'roof'], ['walls', 'upper'], ['walls', 'vaults'], ['hall', 'bays', 'antechamber', 'westRoom', 'parchment', 'styli', 'inks', 'tables', 'binding', 'books', 'benches']];
 
+  const far = () => !!camera && camera.position.length() > 75;
   return {
     root, waterline: { x0: 0, x1: 0, hb: [0, 0] }, floorY: H.found,
-    home: { pos: new V3(-50, 38, 72), target: new V3(-1, 1.5, 3), tallDrop: 5 },   // from the south-west: the south front and the west wing
+    home: { pos: new V3(-54, 65, 88), target: new V3(21, 0, 4), tallDrop: 5 },   // from the south-west: the scriptorium in front, the whole monastery round its yard
     stage: { scale: 6, ground: { y: -9.2 }, studioDisc: { color: '#a49e94', r: 6.2 }, paper: true, view: { minDistance: 1.2, maxDistance: 260 }, shadowMap: 4096, scenery: false,
       palette: { sunDir: [-5, 6.5, 5], sunI: 1.45, hemiI: .32, envI: .45, exposure: .92, horizon: '#d3d9d6', mid: '#a9c5d6', top: '#6b9cc6',
         hemiSky: '#e6e3da', hemiGround: '#6f6047', envGround: '#7d6d52', ground: '#d3d9d6' },
@@ -558,8 +559,10 @@ export function createScriptorium({ registry, M, t }) {
     explode: false,   // the Floors control takes the building apart instead
     controls, update() {}, onSelect, viewOf,
     overviewKey: () => ruins ? 'overviewRuins' : 'overview',
-    labelHidden: id => !(ruins ? IN_RUINS : [...LABELS[level], ...BUILDINGS]).includes(id),
-    anchor(id, out) { const p = SPOT[id]; if (!p) return false; out.set(p[0] - XC, ruins ? 1 : p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
+    // from far away one label stands for the whole scriptorium, so the names do not cover each other
+    labelHidden: id => far() ? id !== 'hall' && !BUILDINGS.includes(id) : !(ruins ? IN_RUINS : [...LABELS[level], ...BUILDINGS]).includes(id),
+    anchor(id, out) { const p = id === 'hall' && far() ? [17, 9.5, 2] : SPOT[id];   // clear of the tower
+      if (!p) return false; out.set(p[0] - XC, ruins ? 1 : p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
     attach(stage) {
       camera = stage.camera;
       // the sun's shadow box, fitted round the whole monastery and its trees (it is not centred on the scriptorium)

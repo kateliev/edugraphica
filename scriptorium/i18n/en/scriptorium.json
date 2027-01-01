@@ -7,25 +7,24 @@
   "overview": {
     "chip": "Overview",
     "badge": "9th–10th century",
-    "heading": "The scriptorium near Varna",
-    "text": "A scriptorium is a place where books are written by hand. This one belonged to a large monastery in the hills above Varna, at a place called Karaach Teke. It was built in the late 9th or early 10th century, when Bulgaria was filling with books in its own language. Only the lower walls are left, up to about 3 metres high. The plan of the model follows a sketch of the ruins and the archaeologists’ numbers. The upper floor, the roof and the furniture are a reconstruction. That is why it looks like a drawing.",
+    "heading": "The monastery near Varna",
+    "text": "About 1,100 years ago a large monastery stood in the hills above Varna, at a place called Karaach Teke. Its most famous building is the scriptorium, a place where books are written by hand. Around it there were a church, a tower, a school, houses for the monks, stores and a holy spring. Today only the lower walls are left, up to about 3 metres high. The plan of the model follows a sketch of the ruins and what the archaeologists wrote. The heights, the roofs and the furniture are a reconstruction. That is why it looks like a drawing.",
     "spec": [
       ["Built", "End of the 9th – start of the 10th c."],
-      ["Length", "≈ 40 m"],
-      ["Width", "≈ 10 m"],
-      ["Rooms", "12 or 13 (sources differ)"],
-      ["Floors", "2 (the upper one is lost)"],
-      ["Found inside", "Over 30 styluses, nearly 40 book clasps"]
+      ["Length of the monastery", "≈ 90 m"],
+      ["Scriptorium", "≈ 40 × 10 m, 12 or 13 rooms (sources differ)"],
+      ["Church", "≈ 15 m long on the plan"],
+      ["Found here", "Over 30 styluses, nearly 40 book clasps"]
     ],
-    "fact": "The archaeologists call it the largest known scriptorium of its time in Bulgaria and the Byzantine world.",
-    "hint": "Click any part of the building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors down to take off the roof, then the upper floor, then the vaults. Section cuts the building along its length. “What is left” shows the ruins. The small round buttons switch between the drawing and the painted model.",
+    "fact": "Archaeologists say that this is the largest known scriptorium of its time in Bulgaria and the Byzantine world.",
+    "hint": "Click any building or pick one from the list. Drag to look around, scroll or pinch to zoom. Move Floors down to take off the roofs, then the upper floors, then the vaults. Section opens the scriptorium along its length. “What is left” shows the ruins. The small round buttons switch between the drawing and the painted model.",
     "link": { "label": "How a book was made →", "href": "scriptorium/story/" }
   },
   "overviewRuins": {
     "chip": "Overview",
     "badge": "The ruins",
     "heading": "What is left",
-    "text": "This is how much of the building still stands: the lower part of the walls. At the front they are often less than one metre high. At the back, against the hill, they are higher. The roof, the upper floor and the furniture are gone. The thin lines show the building of our model. Everything between the stones and the lines is a guess, although the fallen vaults found in 2005 tell us that there was something above.",
+    "text": "This is how much of the monastery may still stand: the lower part of the walls. In the scriptorium the front walls are often less than one metre high, and the walls against the hill are higher. Of the other buildings we show only the plan, as low walls of one height. The thin lines show the buildings of our model. Everything between the stones and the lines is a guess, although the fallen vaults found in the scriptorium in 2005 tell us that there was something above.",
     "spec": [
       ["Highest ruins", "≈ 3 m"],
       ["Front walls in the model", "≈ 0.5–1 m"],
@@ -36,26 +35,26 @@
     "link": { "label": "How a book was made →", "href": "scriptorium/story/" }
   },
   "groups": {
-    "rooms": "Rooms",
+    "rooms": "The scriptorium",
     "book": "Making a book",
     "structure": "Structure",
-    "place": "The monastery"
+    "place": "The other buildings"
   },
   "controls": {
     "floors": "Floors",
     "ruins": "What is left",
-    "ruinsTitle": "Show only the walls that still stand, with the building as an outline",
+    "ruinsTitle": "Show only the walls that still stand, with the buildings as an outline",
     "section": "Section",
-    "sectionTitle": "Take away the half in front of you",
+    "sectionTitle": "Cut the scriptorium along its length",
     "people": "People",
     "peopleTitle": "Show people for scale (1.70 m tall)"
   },
   "looks": { "drawn": "Drawing", "painted": "Painted model" },
   "levels": {
-    "whole": "Whole building",
-    "upper": "Without the roof",
-    "vaults": "Without the upper floor",
-    "writing": "Writing floor"
+    "whole": "Everything",
+    "upper": "Without the roofs",
+    "vaults": "Without the upper floors",
+    "writing": "Ground floor"
   },
   "parts": {
     "hall": {

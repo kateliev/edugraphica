@@ -18,9 +18,10 @@ turn, take apart and explore part by part, plus the story around it. For young p
   building found in Bulgaria. A 3D model shown as an ink-and-wash drawing, because everything above the ruins
   is a reconstruction: 16 parts, a switch between AD 200 and today (the ruins and the church of St. Atanas), four floors from the vaults down to the furnaces, and a section. A story page
   follows an afternoon at the baths.
-- **[Varna Scriptorium](scriptorium/)** — the building in the monastery at Karaach Teke, above Varna, where monks wrote
-  books about AD 900. Also a drawing-like reconstruction: 16 parts, floors that lift off down to the writing hall,
-  a section, and a view of what is left today. A story page shows how a book was made, from the skin to the clasp.
+- **[Varna Scriptorium](scriptorium/)** — the monastery at Karaach Teke, above Varna, where monks wrote books about AD 900:
+  the scriptorium with its writing hall, and the church, tower, holy well, school, abbot's house, dwellings and stores
+  around it. Also a drawing-like reconstruction: 24 parts, floors that lift off, a section, and a view of what is left
+  today. A story page shows how a book was made, from the skin to the clasp.
 
 ## How it is built
 

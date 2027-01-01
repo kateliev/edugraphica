@@ -3,9 +3,9 @@
   "_status": "complete",
   "name": "Varna Scriptorium",
   "tagline": "A house for writing books",
-  "card": "A drawn 3D model of the medieval scriptorium in the hills above Varna. Lift off the roof, walk between the scribes’ tables and see how a book was made by hand more than 1,000 years ago.",
+  "card": "A drawn 3D model of the medieval monastery in the hills above Varna and of its scriptorium. Lift off the roofs, walk between the scribes’ tables and see how a book was made by hand more than 1,000 years ago.",
   "nav": {
-    "model": "The scriptorium",
+    "model": "The monastery",
     "story": "How a book was made"
   }
 }
