@@ -117,6 +117,14 @@ Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the w
 - The large stone stairs are not built: our ground is almost flat here, and their place is not known to us.
 - The antechamber now has a door on the south: the article mentions stairs at the south-western entrance of the scriptorium.
 
+### Storehouses and the surrounding wall
+- **Known**: a surrounding wall traced on the north and the east, not yet on the west and south; the south edge of the terrace was cut by a modern road
+  (Popkonstantinov and Kostova 2008). A forge, a bath and a latrine were found; their places are not on the sketches, so the bath and the
+  latrine are not built.
+- **From the sketch**: a room about 19 × 10 m with a small square room by its north wall, a short cross wall, and a wall with
+  pilasters running 13 m south (drawn as "≈ 15 m"); a dashed line on the north.
+- **Guesses**: the contents, the forge in this room, posts, roof; 3 m for the wall, its tiled top and the gate.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story

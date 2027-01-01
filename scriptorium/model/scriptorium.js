@@ -343,7 +343,7 @@ export function createScriptorium({ registry, M, t }) {
   }
   for (const [gk, g] of groups) { const [part, role] = gk.split('|'); registry.add(root, part, g, { shadow: true }); layers[role].push(g); }
 
-  // the other buildings: low walls on the plan lines, for "What is left" (a building that is not built yet always shows them)
+  // the other buildings: low walls on the plan lines, for "What is left"
   const ruinParts = [], lowWalls = h => id => {
     const geos = [], low = (g, x, z) => geos.push(prep(g.translate(x - XC, groundAt(x, z) + h / 2 - .1, z - ZC)));
     for (const [th, pts] of WALLS[id]) for (let i = 0; i < pts.length - 1; i++) {
@@ -361,11 +361,12 @@ export function createScriptorium({ registry, M, t }) {
     }
     return geos;
   };
-  const grounds = new THREE.Group();
   {
-    const m = noisy(new THREE.MeshStandardMaterial({ color: '#ddd0b4', roughness: .92 })), built = id => groups.has(`${id}|base`), rest = BUILDINGS.filter(id => !built(id));
-    for (const id of BUILDINGS.filter(built)) { const g = new THREE.Group(); g.add(new THREE.Mesh(mergeBufferGeometries(lowWalls(.55)(id)), m)); registry.add(root, id, g, { shadow: true }); ruinParts.push(g); }
-    if (rest.length) { grounds.add(new THREE.Mesh(mergeBufferGeometries(rest.flatMap(lowWalls(.55))), m)); registry.add(root, 'monastery', grounds, { shadow: true }); }
+    const m = noisy(new THREE.MeshStandardMaterial({ color: '#ddd0b4', roughness: .92 })), earth = noisy(new THREE.MeshStandardMaterial({ color: '#b9b184', roughness: 1 }));
+    for (const id of BUILDINGS) { const g = new THREE.Group(); g.add(new THREE.Mesh(mergeBufferGeometries(lowWalls(.55)(id)), m)); 
+      const f = FOOT[id]; if (f) g.add(new THREE.Mesh(new THREE.BoxGeometry(f.x1 - f.x0 - .04, 1.5, f.z1 - f.z0 - .04).translate((f.x0 + f.x1) / 2 - XC, -.68, (f.z0 + f.z1) / 2 - ZC), earth));
+      registry.add(root, id, g, { shadow: true }); ruinParts.push(g);
+    }
   }
 
   /* ============================== WHAT IS LEFT: the ruins, and the building over them as an outline ==============================
@@ -488,7 +489,7 @@ export function createScriptorium({ registry, M, t }) {
   let ui = null, camera = null, own = null, auto = false;
   // parts inside open the building where they can be seen; the visitor's own level comes back afterwards
   const SEEN_AT = { hall: 3, bays: 3, antechamber: 3, westRoom: 3, tables: 3, parchment: 3, styli: 3, inks: 3, binding: 3, books: 3, benches: 3, upper: 1, vaults: 2, roof: 0 };
-  const IN_RUINS = ['hall', 'bays', 'antechamber', 'westRoom', 'walls', 'monastery', ...BUILDINGS];   // the parts that are still there
+  const IN_RUINS = ['hall', 'bays', 'antechamber', 'westRoom', 'walls', ...BUILDINGS];   // the parts that are still there
   let chosen = null;
   function onSelect(id) {
     chosen = id;
@@ -501,10 +502,10 @@ export function createScriptorium({ registry, M, t }) {
   }
   const [b1, b3] = [bays[1], bays[3]];
   const VIEW = {   // [plan x, y, plan z] of the eye and of the target
-    dwellings: [[44, 17, 31], [51.5, 3, 2]], walk: [[24, 9, 24], [32.5, 1.5, 8]], abbot: [[22, 17, 27], [33, 3, 2]], school: [[-36, 20, 54], [-11.4, 1.5, 25]], church: [[22, 15, 41], [42, 3.6, 17.5]], tower: [[-6, 15, 42], [9.5, 5.5, 20]], well: [[1, 5.5, 39], [8.3, 1.2, 28.6]],
+    stores: [[58, 17, 33], [70, 2, 3]], enclosure: [[56, 22, 42], [74, 1, 10]], dwellings: [[44, 17, 31], [51.5, 3, 2]], walk: [[24, 9, 24], [32.5, 1.5, 8]], abbot: [[22, 17, 27], [33, 3, 2]], school: [[-36, 20, 54], [-11.4, 1.5, 25]], church: [[22, 15, 41], [42, 3.6, 17.5]], tower: [[-6, 15, 42], [9.5, 5.5, 20]], well: [[1, 5.5, 39], [8.3, 1.2, 28.6]],
     hall: [[38, 13, 15], [11, 0, 5.6]], bays: [[24, 15, 20], [12.5, 0, 5]], antechamber: [[-11, 12, 17], [-4.4, .8, 4.4]], westRoom: [[-18, 10, 15], [-11.8, .3, 4.4]], upper: [[30, 21, 30], [11, 4, 5.6]],
     parchment: [[b1 + 1.2, 3.3, 7], [b1, .8, 1.6]], styli: [[b1 + .7, 2.5, 7.2], [b1, .75, 9.3]], inks: [[b3 + .6, 2.5, 7.3], [b3, .75, 9.3]], tables: [[pierX(1) + 2.4, 2.9, 7.1], [pierX(1), .8, 3.6]],
-    binding: [[b3 + .6, 2.6, 4.6], [b3, .8, 1.9]], books: [[bays[4] - 1.6, 2.8, 6.2], [bays[4], .8, 1.2]], vaults: [[27, 11, 27], [12, 2.4, 6]], benches: [[bays[2] + 2, 4, 7.4], [bays[2], .2, 1.6]], monastery: [[62, 46, 66], [27, 0, 12]],
+    binding: [[b3 + .6, 2.6, 4.6], [b3, .8, 1.9]], books: [[bays[4] - 1.6, 2.8, 6.2], [bays[4], .8, 1.2]], vaults: [[27, 11, 27], [12, 2.4, 6]], benches: [[bays[2] + 2, 4, 7.4], [bays[2], .2, 1.6]],
   };
   const SMALL = new Set(['parchment', 'styli', 'inks', 'tables', 'binding', 'books', 'benches']);
   function viewOf(id) {
@@ -534,11 +535,11 @@ export function createScriptorium({ registry, M, t }) {
   ];
   // label spots: [plan x, height, plan z]
   const SPOT = {
-    church: [43.2, 11.2, 17.9], tower: [10.1, 12.6, 20], well: [8.5, 3.6, 28.9], abbot: [33, 8.6, 1.9], dwellings: [51, 8.4, .4], walk: [33, 3.2, 8.5], school: [-11.4, 6.4, 27],
+    church: [43.2, 11.2, 17.9], tower: [10.1, 12.6, 20], well: [8.5, 3.6, 28.9], abbot: [33, 8.6, 1.9], dwellings: [51, 8.4, .4], walk: [33, 3.2, 8.5], stores: [70, 6.9, 2], enclosure: [79.7, 3.6, 15], school: [-11.4, 6.4, 27],
     hall: [23, .4, ZC], bays: [bays[2], .8, 9.3], antechamber: [-4, 1, 5], westRoom: [-11.8, 1, 4.4], upper: [12.5, 5, ZC], parchment: [b1, 1.7, 1.6], styli: [b1, 1, 9.4], inks: [b3, 1, 9.4],
-    tables: [pierX(1), 1.1, 3.5], binding: [b3, 1.1, 1.9], books: [bays[4], 1.8, 1.2], walls: [LEN, 3.4, DEP], vaults: [bays[2], 3.9, 9.2], benches: [bays[2], .7, 1.4], roof: [12.5, 10.3, ZC], monastery: [41, 1, 5],
+    tables: [pierX(1), 1.1, 3.5], binding: [b3, 1.1, 1.9], books: [bays[4], 1.8, 1.2], walls: [LEN, 3.4, DEP], vaults: [bays[2], 3.9, 9.2], benches: [bays[2], .7, 1.4], roof: [12.5, 10.3, ZC],
   };
-  const LABELS = [['walls', 'roof', 'monastery'], ['walls', 'upper', 'monastery'], ['walls', 'vaults', 'monastery'], ['hall', 'bays', 'antechamber', 'westRoom', 'parchment', 'styli', 'inks', 'tables', 'binding', 'books', 'benches']];
+  const LABELS = [['walls', 'roof'], ['walls', 'upper'], ['walls', 'vaults'], ['hall', 'bays', 'antechamber', 'westRoom', 'parchment', 'styli', 'inks', 'tables', 'binding', 'books', 'benches']];
 
   return {
     root, waterline: { x0: 0, x1: 0, hb: [0, 0] }, floorY: H.found,
@@ -553,15 +554,20 @@ export function createScriptorium({ registry, M, t }) {
           swatch: `linear-gradient(135deg, ${PAPER} 45%, #3b2d23 47% 53%, ${PAPER} 55%)` },
         { key: 'painted', swatch: 'linear-gradient(180deg, #6b9cc6, #d3d9d6 54%, #d4a183 56%, #b65f43)' },
       ] },
-    shadowSize: 48,
     motion: { heave: 0, roll: 0, pitch: 0 },
     explode: false,   // the Floors control takes the building apart instead
     controls, update() {}, onSelect, viewOf,
     overviewKey: () => ruins ? 'overviewRuins' : 'overview',
-    labelHidden: id => !(ruins ? IN_RUINS : [...LABELS[level], ...BUILDINGS]).includes(id) || (id === 'monastery' && !grounds.visible),   // the studio shows the building alone
+    labelHidden: id => !(ruins ? IN_RUINS : [...LABELS[level], ...BUILDINGS]).includes(id),
     anchor(id, out) { const p = SPOT[id]; if (!p) return false; out.set(p[0] - XC, ruins ? 1 : p[1], p[2] - ZC).applyMatrix4(root.matrixWorld); return true; },
-    attach(stage) { camera = stage.camera; stage.scenery.add(createSite(stage)); },
-    onMode: m => { outdoors.visible = grounds.visible = m !== 'studio'; },
+    attach(stage) {
+      camera = stage.camera;
+      // the sun's shadow box, fitted round the whole monastery and its trees (it is not centred on the scriptorium)
+      const sun = stage.sun, c = sun.shadow.camera, d = sun.position.clone().normalize(), ex = new V3(0, 1, 0).cross(d).normalize(), ey = d.clone().cross(ex), box = { left: 1e9, right: -1e9, bottom: 1e9, top: -1e9 };
+      for (const x of [-38, 92]) for (const z of [-32, 42]) for (const y of [-2, 12]) { const p = new V3(x - XC, y, z - ZC), u = p.dot(ex), v = p.dot(ey); box.left = Math.min(box.left, u); box.right = Math.max(box.right, u); box.bottom = Math.min(box.bottom, v); box.top = Math.max(box.top, v); }
+      Object.assign(c, box); c.updateProjectionMatrix();
+      stage.scenery.add(createSite(stage)); },
+    onMode: m => { outdoors.visible = m !== 'studio'; },
     bindUI: api => { ui = api; updateLayers(); showPeople(); },
   };
 }
@@ -573,6 +579,7 @@ float egFh(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
 float egFn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
   return mix(mix(egFh(i), egFh(i + vec2(1.0, 0.0)), f.x), mix(egFh(i + vec2(0.0, 1.0)), egFh(i + vec2(1.0, 1.0)), f.x), f.y); }`;
 function createSite(stage) {
+  const FEET = Object.values(FOOT);
   // as fading() in thermae.js, with the centre moved east, where the rest of the monastery lies
   const fade = { egFadeC: { value: new THREE.Color(PAPER).convertLinearToSRGB() }, egFadeS: { value: new THREE.Color() }, egFadeR: { value: new THREE.Vector4(44, 84, 12, 1 / 22) } };
   stage.onPalette(p => fade.egFadeS.value.set(p.horizon).convertLinearToSRGB());
@@ -595,8 +602,8 @@ function createSite(stage) {
   const g = new THREE.Group(), mesh = (geo, m, cast) => { const o = new THREE.Mesh(geo, m); o.castShadow = !!cast; o.receiveShadow = true; g.add(o); };
   const noise = (x, z) => .5 + .25 * Math.sin(x * .31 + 1.7 * Math.sin(z * .23)) + .25 * Math.sin(z * .37 + 1.3 * Math.sin(x * .19 + 2));
   const axis = (a, b, f0, f1, edges) => { const s = new Set(edges); for (let v = a; v <= b; v += 10) s.add(v); for (let v = f0; v <= f1; v += 1.25) s.add(v); return [...s].sort((p, q) => p - q); };
-  const xs = axis(-200, 240, -50, 100, [-15, 0, 25, ...FOOT.flatMap(f => [f.x0, f.x0 + .3, f.x1 - .3, f.x1])]), zl = axis(-180, 220, -50, 70, [0, 1.2, 7.6, 11.2, ...FOOT.flatMap(f => [f.z0, f.z0 + .3, f.z1 - .3, f.z1])]), nx = xs.length, pos = [], col = [], idx = [], GRASS = new THREE.Color('#9aa86b'), DRY = new THREE.Color('#c9b98a'), EARTH = new THREE.Color('#cdbd9b'), c = new THREE.Color();
-  const under = (x, z) => (x > .1 && x < LEN - .1 && z > .1 && z < DEP - .1) || (x > A.x0 + .1 && x < .2 && z > A.z0 + .1 && z < A.z1 - .1) || FOOT.some(f => x > f.x0 + .1 && x < f.x1 - .1 && z > f.z0 + .1 && z < f.z1 - .1);   // under the building the ground is lower, so a section does not show it
+  const xs = axis(-200, 240, -50, 100, [-15, 0, 25, ...FEET.flatMap(f => [f.x0, f.x0 + .3, f.x1 - .3, f.x1])]), zl = axis(-180, 220, -50, 70, [0, 1.2, 7.6, 11.2, ...FEET.flatMap(f => [f.z0, f.z0 + .3, f.z1 - .3, f.z1])]), nx = xs.length, pos = [], col = [], idx = [], GRASS = new THREE.Color('#9aa86b'), DRY = new THREE.Color('#c9b98a'), EARTH = new THREE.Color('#cdbd9b'), c = new THREE.Color();
+  const under = (x, z) => (x > .1 && x < LEN - .1 && z > .1 && z < DEP - .1) || (x > A.x0 + .1 && x < .2 && z > A.z0 + .1 && z < A.z1 - .1) || FEET.some(f => x > f.x0 + .1 && x < f.x1 - .1 && z > f.z0 + .1 && z < f.z1 - .1);   // under the building the ground is lower, so a section does not show it
   for (const z of zl) for (const x of xs) {
     pos.push(x - XC, under(x, z) ? H.found - .3 : groundAt(x, z) + (noise(x * .6, z * .6) - .5) * 1.2 * smooth(-4, -20, z), z - ZC);
     c.copy(GRASS).lerp(DRY, .35 * noise(x * .5, z * .5)).lerp(EARTH, .75 * smooth(11, 12.5, z) * (1 - smooth(20, 27, z)) * smooth(-14, -8, x) * (1 - smooth(60, 70, x)));   // the trodden yard
@@ -608,7 +615,7 @@ function createSite(stage) {
   // trees on the hill and below the yard (scenery)
   const crown = [], trunk = [], flat = q => { const h = q.index ? q.toNonIndexed() : q; h.deleteAttribute('uv'); return h; };
   for (const [x, z, k] of [[-22, -12, 1], [-12, -17, 1.15], [-3, -14, .85], [6, -19, 1.1], [14, -14, .95], [23, -18, 1.15], [33, -14, .9], [43, -19, 1.1], [54, -14, 1], [66, -12, 1.1], [-30, -4, 1], [-34, 9, .9], [-18, -24, 1.1], [0, -27, 1], [18, -28, 1.1], [38, -29, 1],
-    [57, -27, 1.05], [-31, 27, .9], [72, 24, 1], [62, 36, 1.05], [44, 40, .9], [22, 42, 1], [80, 8, 1]]) {
+    [57, -27, 1.05], [-31, 27, .9], [91, 22, 1], [62, 36, 1.05], [44, 40, .9], [22, 42, 1], [90, 4, 1]]) {
     const y = groundAt(x, z), h = 5.6 * k;
     trunk.push(flat(new THREE.CylinderGeometry(.14 * k, .22 * k, h * .6, 7).translate(x - XC, y + h * .3, z - ZC)));
     for (let j = 0; j < 5; j++) {

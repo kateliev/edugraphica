@@ -215,12 +215,23 @@
       "text": "Roofs on arches and columns ran along the buildings. Under them the monks could go from house to house without getting wet, or sit in the shade in summer. In front of the abbot’s house there is a row of tiny rooms. Nobody is sure what they were for.",
       "note": "The archaeologists write about rows of porches, open to the yard. The lines of the walls follow the sketch plan. The arches, the columns and the roofs are a guess."
     },
-    "monastery": {
-      "name": "The monastery",
-      "text": "The scriptorium was part of a large monastery. Around it stood a church with three rounded arms, a tower, houses for the monks, stores and a holy spring. Here they are shown only as low walls, like a plan drawn on the ground.",
-      "spec": [["Area", "≈ 10,000 m²"], ["Dedicated to", "The Mother of God (probably)"]],
-      "fact": "A lead seal of Prince Boris I, who made Bulgaria Christian, was found at this place. Many scholars think he founded the monastery.",
-      "note": "The layout follows a sketch by “Cherno More” on Wikimedia Commons (CC BY-SA 4.0). It is not an exact survey, and a large part of the monastery is not excavated yet."
+    "stores": {
+      "name": "Storehouses",
+      "text": "A monastery fed many people, so it needed room for grain, wine, oil, firewood and tools. The wide room at the eastern end was probably a store. In the model there are big clay jars, barrels, sacks, a hand mill and a small forge.",
+      "spec": [
+        ["Size on the plan", "≈ 19 × 10 m"]
+      ],
+      "fact": "Archaeologists found a forge somewhere in the monastery, and in 2008 a bath and a latrine too. The sketch plans do not show where they were.",
+      "note": "The walls and the small square room are on the sketch plan, and its author calls the building warehouses. What was inside, the posts, the windows and the roof are a guess. The place of the forge is a guess too."
+    },
+    "enclosure": {
+      "name": "The wall around it",
+      "text": "A stone wall protected the monastery on the north and on the east. Nobody knows yet if it went all the way around: the digging has not reached the west and the south. The southern edge of the terrace is lost, because a road was cut there in modern times.",
+      "spec": [
+        ["Area of the monastery", "≈ 10,000 m²"],
+        ["Dedicated to", "The Mother of God (probably)"]
+      ],
+      "note": "The layout follows a sketch by “Cherno More” on Wikimedia Commons (CC BY-SA 4.0). It is not an exact survey, and a large part of the monastery is not excavated yet. The height of the wall and the gate are a guess. On the north the sketch has only a dashed line."
     }
   }
 }
