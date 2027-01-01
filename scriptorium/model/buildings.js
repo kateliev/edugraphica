@@ -13,8 +13,9 @@ import { V3 } from '../../assets/js/explorer/geometry.js';
 const TW = { x: 10.1, z: 20, r: 2.25 }, WELL = { x: 8.5, z: 28.9, yaw: .46 };   // tower; holy well
 const SCHOOL = { x0: -15.5, x1: -7.4, z0: 10.1, z1: 38.7, div: 14 };
 const ABBOT = { x0: 26.5, x1: 39.6, z0: -1.4, z1: 5.2, y2: 3.4 };
-export const FOOT = [ABBOT];   // where the hill would show through the floors: the ground is taken away there
-export const INSIDE = [[9, ABBOT.x0 + .7, ABBOT.x1 - .7, ABBOT.z0 + .7, ABBOT.z1 - .7], [12, TW.x, TW.z, 1.95], [9, SCHOOL.x0 + .6, SCHOOL.x1 - .6, SCHOOL.z0 + .6, SCHOOL.z1 - .6]];
+const CELLS = { x0: 41.2, x1: 61.05, z0: -3.35, z1: 4.05, y2: 3.3, front: 6.7 }, SX1 = 46;   // monks' dwellings; where their stairs end
+export const FOOT = [ABBOT, CELLS];   // where the hill would show through the floors: the ground is taken away there
+export const INSIDE = [[9, CELLS.x0 + .7, CELLS.x1 - .7, CELLS.z0 + .7, CELLS.z1 - .7], [9, ABBOT.x0 + .7, ABBOT.x1 - .7, ABBOT.z0 + .7, ABBOT.z1 - .7], [12, TW.x, TW.z, 1.95], [9, SCHOOL.x0 + .6, SCHOOL.x1 - .6, SCHOOL.z0 + .6, SCHOOL.z1 - .6]];
 const CH = { x: 43.2, z: 17.9, r: 2.1, f: .3 };   // church: middle of the dome, half the square under it, floor
 export const CHURCH_INSIDE = [[4.9, 34.9, 41.3, 14.6, 21.2], [7.3, CH.x - 2.2, CH.x + 2.2, CH.z - 2.2, CH.z + 2.2], [10, CH.x, CH.z, 1.95], [5.3, CH.x, CH.z - 3, 1.95], [5.3, CH.x, CH.z + 3, 1.95], [5.3, CH.x + 3, CH.z, 1.95]];
 
@@ -133,7 +134,7 @@ export function createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFr
     put(P, 'tile', 'roof', new THREE.CylinderGeometry(2.3 * Math.SQRT2, 2.85 * Math.SQRT2, .5, 4, 1).rotateY(Math.PI / 4).toNonIndexed().translate(X - XC, hs + .62, Z - ZC));
     roundWall(P, M, 'roof', X, Z, 2, .5, -22.5, 337.5, hs + .4, 9.9, [...Array(8)].map((_, i) => ({ a: i * 45, w: .5, y: 8, h: 1.1 })));
     sector(P, 'stone', 'roof', X, Z, 2.1, 2.42, 0, 360, 9.82, 9.98);
-    lathe(P, 'tileRound', 'roof', X, 9.9, Z, [[2.55, 0], [2.55, .1], [2.34, .5], [1.98, 1.02], [1.44, 1.48], [.76, 1.78], [0, 1.9]], 40);
+    lathe(P, 'tileRound', 'roof', X, 9.9, Z, [[2.55, 0], ...[...Array(15)].map((_, i) => [2.55 * Math.cos(i * Math.PI / 28), .1 + 1.85 * Math.sin(i * Math.PI / 28)])], 48);
     { const on = at(P, 'roof', X, 11.75, Z); on('iron', C(.05, .07, .3)); on('iron', B(.07, .9, .07, 0, .25)); on('iron', B(.07, .07, .56, 0, .8)); }
     // gallery: marble columns and a tiled roof round the west part
     {
@@ -260,12 +261,74 @@ export function createBuildings({ XC, ZC, put, box, at, B, C, prism, zs, W, inFr
     const yR = gable(P, 'x', x0 - .4, x1 + .4, zc, half, top);
     for (const x of [x0, x1 - t]) gableEnd(P, 'wall', 'x', x, x + t, zc, half, top, yR);
     // stairs, hearth, table; upstairs a bed, a desk and the abbot's chair
-    for (let i = 0; i < 13; i++) box(P, 'wood', 'base', 36.3 + i * .18, 0, z0 + t + .05, 36.5 + i * .18, .27 * (i + 1), z0 + t + 1);
+    { const q = [[38.7, 0], [36.3, 0]]; for (let i = 0; i < 12; i++) q.push([36.3 + i * .2, .283 * (i + 1)], [36.5 + i * .2, .283 * (i + 1)]); prism(P, 'wood', 'base', 'z', q, z0 + t + .05, z0 + t + 1); }
     { const on = at(P, 'base', x0 + t + .1, 0, zc); on('stone', B(1, .25, 1.6, .4)); on('stone', B(.5, 1.5, .3, .15, .25, -.8)); on('stone', B(.5, 1.5, .3, .15, .25, .8)); on('clay', B(.6, .3, 1.9, .2, 1.45)); for (const k of [-.2, 0, .2]) on('dark', new THREE.CylinderGeometry(.06, .06, .7, 8).rotateZ(Math.PI / 2).translate(.45, .32, k)); }
     { const on = at(P, 'base', 33.2, 0, zc - .3); on('wood', B(2.4, .06, .9, 0, .72)); for (const a of [-1, 1]) { on('wood', B(.09, .72, .7, a * 1)); on('wood', B(2.2, .05, .32, 0, .42, a * .8)); for (const b of [-1, 1]) on('wood', B(.06, .42, .28, b * .95, 0, a * .8)); } for (const X of [-.7, 0, .7]) { on('clay', C(.13, .07, .07, X, .78, .1)); on('clay', C(.04, .05, .1, X + .2, .78, -.15)); } on('clay', C(.07, .11, .26, .35, .78, -.05)); }
     { const on = at(P, 'upper', 38, y2, zc - 1); on('wood', B(1, .4, 2)); on('page', B(.94, .1, 1.9, 0, .4)); on('blue', B(.97, .05, 1.2, 0, .48, .35)); on('wood', B(1, .9, .07, 0, 0, -1)); }
     { const on = at(P, 'upper', 32.6, y2, zc + .3); on('wood', B(1.5, .05, .75, 0, .75)); for (const a of [-1, 1]) on('wood', B(.08, .75, .6, a * .65)); openBook(on, 0, .8, 0, 1); on('bronze', C(.03, .07, .24, .6, .8)); on('page', C(.02, .02, .16, .6, 1.04)); on('wood', B(.65, .45, .55, 0, 0, -.8)); on('wood', B(.65, .8, .07, 0, .45, -1.05)); on('red', B(.55, .05, .48, 0, .45, -.78)); }
     shell('x', x0, x1, zc, half, top, yR, groundAt(33, zc));
+  }
+
+  /* ============================== THE MONKS' DWELLINGS ==============================
+     The excavators describe a long building with a double arcade on its south side and compare it with houses that have
+     galleries one above the other. Cells on both floors, a gallery in front of each. */
+  {
+    const P = 'dwellings', { x0, x1, z0, z1, y2, front } = CELLS, t = .9, top = 6.4, o = { part: P }, zc = (z0 + z1) / 2, half = (z1 - z0) / 2, cuts = [45.1, 50, 54.6, 58.5];
+    const edge = [x0 + t, ...cuts, x1 - t], mid = [...Array(5)].map((_, i) => (edge[i] + edge[i + 1]) / 2), up = a => a.map(h => ({ ...h, y: h.y + y2 }));
+    const fr = mid.flatMap((x, i) => [i ? { at: x - .8, w: .95, y: .02, h: 1.75, arch: true } : null, { at: i ? x + .9 : x, w: .6, y: 1.3, h: .6, arch: true }]).filter(Boolean), bk = mid.map(x => ({ at: x, w: .6, y: 1.5, h: .6, arch: true }));
+    W(x0, z1 - t / 2, x1, z1 - t / 2, t, top, [...fr, ...up(fr)], o);
+    W(x0, z0 + t / 2, x1, z0 + t / 2, t, top, up(bk), o);
+    W(x0 + t / 2, z0 + t, x0 + t / 2, z1 - t, t, top, [], o); W(x1 - t / 2, z0 + t, x1 - t / 2, z1 - t, t, top, [], o);
+    for (const x of cuts) { for (const s of [-1, 1]) box(P, 'wall', 'base', x - .3, 0, s < 0 ? z0 + t : z1 - t - .4, x + .3, y2 - .3, s < 0 ? z0 + t + .4 : z1 - t); }
+    const inner = x => x === cuts[0] ? [{ at: zc + .8, w: .9, y: .02, h: 1.8 }] : [];   // the stairs stand before the first cell: its door is in the side wall
+    for (const x of cuts) { W(x, z0 + t, x, z1 - t, .2, y2 - .2, inner(x), { part: P, mat: 'wood', y0: 0 }); W(x, z0 + t, x, z1 - t, .2, top - .1, inner(x).map(h => ({ ...h, y: y2 + .02 })), { part: P, mat: 'wood', role: 'upper', y0: y2 }); }
+    box(P, 'floor', 'base', x0 + .3, -1, z0 + .3, x1 - .3, 0, z1 - .3); box(P, 'stone', 'base', x0, -.8, z1, x1, 0, front + .8);
+    for (let x = x0 + t + .3; x < x1 - t; x += 1.05) box(P, 'wood', 'upper', x, y2 - .3, z0 + .5, x + .2, y2 - .07, z1 - .5);
+    box(P, 'plank', 'upper', x0 + .5, y2 - .07, z0 + .5, x1 - .5, y2, z1 - .5);
+    const yR = gable(P, 'x', x0 - .35, x1 + .35, zc, half, top);
+    for (const x of [x0, x1 - t]) gableEnd(P, 'wall', 'x', x, x + t, zc, half, top, yR);
+    // the double arcade: wide stone arches below, a row of small ones above
+    const n = 6, bay = (x1 - x0) / n, m = 12, b2 = (x1 - x0) / m;
+    W(x0, front, x1, front, .7, y2 - .28, [...Array(n)].map((_, i) => ({ at: x0 + bay * (i + .5), w: bay - .75, y: 0, h: 1.5, arch: true, ry: 1.15 })), { ...o, y0: -.6 });
+    W(x0, front, x1, front, .4, 5.72, [...Array(m)].map((_, i) => ({ at: x0 + b2 * (i + .5), w: b2 - .34, y: y2 + .95, h: .62, arch: true, ry: .62 })), { ...o, role: 'upper', y0: y2 - .28 });
+    for (let x = x0 + .5; x < x1 - .3; x += 1.05) if (x > SX1) box(P, 'wood', 'upper', x, y2 - .25, z1 - .1, x + .18, y2 - .06, front - .2); else box(P, 'wood', 'upper', x, y2 - .25, z1 + 1, x + .18, y2 - .06, front - .2);
+    box(P, 'plank', 'upper', x0 + .02, y2 - .06, z1 + 1, x1 - .02, y2, front - .2); box(P, 'plank', 'upper', SX1, y2 - .06, z1 + .01, x1 - .02, y2, z1 + 1);
+    slab(P, 'tile', 'roof', [[x0 - .35, 6.3, z1 - .1], [x1 + .35, 6.3, z1 - .1], [x1 + .35, 5.62, front + .75], [x0 - .35, 5.62, front + .75]]);
+    for (let x = x0 + .2; x < x1; x += 1.6) prism(P, 'wood', 'roof', 'x', zs([[z1, 5.98], [front + .6, 5.42], [front + .6, 5.56], [z1, 6.12]]), x, x + .14);
+    // stairs along the house wall, and the rail round their opening
+    { const k = 15, a = x0 + .25, dx = (SX1 - a) / k; for (let i = 1; i <= k; i++) box(P, 'wood', 'base', a + (i - 1) * dx, i * y2 / k - .06, z1 + .06, a + i * dx + .04, i * y2 / k, z1 + .96);
+      for (const z of [z1 + .02, z1 + .92]) prism(P, 'wood', 'base', 'z', [[a - .1, 0], [a + .3, 0], [SX1, y2 - .4], [SX1, y2 - .02], [SX1 - .15, y2 - .02]], z, z + .07);
+      for (let x = a; x < SX1; x += .85) box(P, 'wood', 'upper', x, y2, z1 + 1, x + .07, y2 + .9, z1 + 1.07); box(P, 'wood', 'upper', a, y2 + .84, z1 + .99, SX1 - .7, y2 + .92, z1 + 1.08); }
+    // a cell: bed, chest, stool, a shelf with an icon and a book
+    for (const role of ['base', 'upper']) mid.forEach((x, i) => {
+      const y = role === 'base' ? 0 : y2, on = at(P, role, x, y, z0 + t), w = (edge[i + 1] - edge[i]) / 2;
+      const two = w > 2 ? [-1, 1] : [1];
+      for (const s of two) { const X = s * (w - .62); on('wood', B(.85, .36, 1.9, X, 0, 1.1)); on('straw', B(.8, .1, 1.82, X, .36, 1.1)); on(['leather', 'blue', 'green', 'ochre'][(i + (s > 0)) % 4], B(.83, .05, 1.2, X, .44, 1.4)); on('page', B(.5, .09, .3, X, .46, .36)); }
+      on('wood', B(.8, .42, .45, 0, 0, .3)); on('dark', B(.84, .05, .49, 0, .42, .3)); on('wood', B(.6, .04, .2, -.8, 1.45, .12)); on('ochre', B(.2, .28, .03, -.9, 1.49, .06)); on('red', B(.13, .2, .01, -.9, 1.53, .08)); closedBook(on, -.62, 1.49, .12, .14, .18, .05);
+      stool(on, 0, 1.5); on('clay', C(.07, .1, .22, .1, .47, .3));
+    });
+    shell('x', x0, x1, zc, half, top, yR); line([x0, 0, front], [x0, 5.5, front], [x1, 5.5, front], [x1, 0, front]); line([x0, y2, front], [x1, y2, front]); for (const x of [x0, x1]) line([x, 5.5, front], [x, top, z1]);
+  }
+
+  /* ============================== THE COVERED WALKS ============================== roofs on arches along the yard; the small cells are on the sketch, their use is unknown */
+  {
+    const P = 'walk', o = { part: P, y0: -.6 }, ax0 = 25.05, ax1 = 39.45, ax2 = CELLS.x0 - .02, z = CELLS.front, zf = 9.9;
+    const row = (a, b, n, w) => [...Array(n)].map((_, i) => ({ at: a + (b - a) * (i + .5) / n, w, y: 0, h: 1.3, arch: true, ry: .95 }));
+    // in front of the abbot's house: two rows of supports, small cells on the south side
+    box(P, 'stone', 'base', ax0, -.8, ABBOT.z1 - .02, ax2, 0, z + .6); box(P, 'stone', 'base', ax0, -.8, z + .6, ax1, -.01, zf + .5); box(P, 'stone', 'base', ax0, -.8, zf + .5, 29.4, -.1 + .03, zf + .9);
+    W(ax0, z, ax2, z, .5, 2.95, row(ax0, ax2, 6, 2), o);
+    for (const x of [25.4, 27.5]) column(P, 'stone', x, 0, zf, 2.42, .15); box(P, 'wood', 'roof', ax0, 2.42, zf - .13, 29.6, 2.64, zf + .13);
+    W(29.5, zf, ax1, zf, .4, 2.5, [30.8, 33.15, 35.5, 37.9].map(x => ({ at: x, w: .5, y: 1.2, h: .45, arch: true })), o);
+    W(29.5, 8.35, ax1, 8.35, .4, 2.7, [30.8, 33.15, 35.5, 37.9].map(x => ({ at: x, w: .8, y: 0, h: 1.65, arch: true })), o);
+    for (const x of [29.7, 32, 34.3, 36.7, 39.25]) W(x, 8.55, x, zf - .2, .35, 2.5, [], o);
+    for (const x of [30.8, 33.15, 35.5, 37.9]) { const on = at(P, 'base', x, 0, zf - .6); on('wood', B(.5, .4, .4, -.55)); on('clay', new THREE.LatheGeometry([[0, 0], [.13, 0], [.21, .11], [.22, .2], [.15, .33], [.1, .38], [.12, .42]].map(([a, b]) => new THREE.Vector2(a, b)), 16).translate(.55, 0, .05)); }
+    slab(P, 'tile', 'roof', [[ax0, 3.72, ABBOT.z1], [ax1 + .1, 3.72, ABBOT.z1], [ax1 + .1, 2.62, zf + .6], [ax0, 2.62, zf + .6]]);
+    slab(P, 'tile', 'roof', [[ax1, 3.56, ABBOT.z1], [ax2, 3.56, ABBOT.z1], [ax2, 3.02, z + .6], [ax1, 3.02, z + .6]]);
+    // in front of the antechamber
+    box(P, 'stone', 'base', -7.4, -.8, 7.58, .02, -.01, 11.95);
+    W(-7.4, 11.5, .02, 11.5, .6, 2.85, row(-7.4, .02, 3, 1.75), o);
+    slab(P, 'tile', 'roof', [[-7.5, 3.75, 7.6], [0, 3.75, 7.6], [0, 2.9, 12.1], [-7.5, 2.9, 12.1]]);
+    for (const [a, b, c, d, e] of [[ax0, ax1, zf, ABBOT.z1, 3.7], [-7.4, 0, 11.5, 7.6, 3.7]]) { line([a, 0, c], [a, 2.7, c], [b, 2.7, c], [b, 0, c]); for (const x of [a, b]) line([x, 2.7, c], [x, e, d]); line([a, e, d], [b, e, d]); }
   }
   return outline;
 }

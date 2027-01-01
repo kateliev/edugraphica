@@ -200,6 +200,21 @@
       "fact": "A lead seal of Prince Boris I was found in this monastery. When he gave up the throne in 889 he became a monk. Some historians think that he lived here, but nobody has proved it.",
       "note": "The walls are on the sketch plan, and so is the name of the building. We know of no report that confirms who lived in it. The floors, the windows, the roof and the furniture are a guess."
     },
+    "dwellings": {
+      "name": "Monks’ dwellings",
+      "text": "Here the monks slept, rested and prayed alone. The building was long and narrow, with a double row of arches on the south, towards the sun and the yard. In the model it has two floors of small rooms, called cells, and a gallery in front of each floor.",
+      "spec": [
+        ["Length on the plan", "≈ 20 m"],
+        ["Cells in the model", "10, a guess"]
+      ],
+      "fact": "Houses like this, with one gallery above the other, were built in Greek and Serbian monasteries too, but one or two hundred years later.",
+      "note": "The archaeologists describe the double arcade. The walls are on the sketch plan. The number of cells, the wooden walls between them, the stairs, the roof and the furniture are a guess."
+    },
+    "walk": {
+      "name": "Covered walks",
+      "text": "Roofs on arches and columns ran along the buildings. Under them the monks could go from house to house without getting wet, or sit in the shade in summer. In front of the abbot’s house there is a row of tiny rooms. Nobody is sure what they were for.",
+      "note": "The archaeologists write about rows of porches, open to the yard. The lines of the walls follow the sketch plan. The arches, the columns and the roofs are a guess."
+    },
     "monastery": {
       "name": "The monastery",
       "text": "The scriptorium was part of a large monastery. Around it stood a church with three rounded arms, a tower, houses for the monks, stores and a holy spring. Here they are shown only as low walls, like a plan drawn on the ground.",

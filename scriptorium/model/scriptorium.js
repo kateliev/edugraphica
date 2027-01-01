@@ -196,7 +196,7 @@ export function createScriptorium({ registry, M, t }) {
   /* ============================== THE WEST WING ============================== */
   const az0 = A.z0 + T / 2, az1 = A.z1 - T / 2, azc = (A.z0 + A.z1) / 2;
   W(A.x0, az0, 0, az0, T, H.annex, [{ at: -6.5, w: .8, y: 3.6, h: .8, arch: true }, { at: -12, w: .8, y: 3.6, h: .8, arch: true }]);
-  W(A.x0, az1, 0, az1, T, H.annex, [-12, -6.9, -4.6, -2.3].map(x => ({ at: x, w: .9, y: 1.1, h: 1.1, arch: true })));
+  W(A.x0, az1, 0, az1, T, H.annex, [...[-12, -4.6, -2.3].map(x => ({ at: x, w: .9, y: 1.1, h: 1.1, arch: true })), { at: -6.9, w: 1.3, y: 0, h: 2, arch: true }]);   // a door on the south (reported: a south-western entrance by the stairs)
   W(A.x0 + T / 2, A.z0 + T, A.x0 + T / 2, A.z1 - T, T, H.annex);
   W(A.div, A.z0 + T, A.div, A.z1 - T, T, H.annex, [{ at: 4.9, w: 1.4, h: 2, arch: true }]);   // the western entrance, 1.40 m
   box('antechamber', 'floor', 'base', A.div, H.found, A.z0 + T, 0, 0, A.z1 - T);
@@ -473,7 +473,7 @@ export function createScriptorium({ registry, M, t }) {
     for (const [x, z, yaw, c] of [[21.5, 5.2, 1.3, 0], [8.5, 5.9, -1.4, 1], [-4, 5.4, 2, 2], [bays[1] - 1.75, 2.3, -Math.PI / 2, 1], [bays[3] - 1.72, 2.1, -Math.PI / 2, 0], [bays[2] + .9, 8.9, Math.PI, 2]]) figure(0, x, 0, z, yaw, c);
     for (const X of [-.8, 0, .8]) figure(0, bays[1] + X, 0, DEP - T - 1.2 + .1 - .68, Math.PI, 2, true);   // pupils at the wax tablets
     figure(1, 7.4, up, 4.1, -2.6, 0); figure(1, 17, up, 7.3, .4, 1);
-    for (const [x, z, yaw, c] of [[29, 9, 1.2, 0], [30.1, 9.6, 1.8, 1], [11.4, 31.6, .6, 2], [2, 21, .5, 0], [-2, 14.5, -1, 1]]) figure(2, x, groundAt(x, z), z, yaw, c);
+    for (const [x, z, yaw, c] of [[28.4, 12.4, 1.2, 0], [29.5, 12.9, 1.8, 1], [52, 9.4, 2.6, 2], [50.9, 9.8, -2, 0], [11.4, 31.6, .6, 2], [2, 21, .5, 0], [-2, 14.5, -1, 1]]) figure(2, x, groundAt(x, z), z, yaw, c);
     for (const [x, z, yaw, c] of [[10.5, 5.4, -.5, 3], [11.4, 5.9, .3, 4], [-4.6, 4.8, -2.2, 4]]) figure(3, x, .05, z, yaw, c);
     const planes = [cutPlanes[0], new THREE.Plane(new V3(0, -1, 0), 1e5)];   // people are never cut through the waist
     lists.forEach((L, k) => { const to = [people, upstairs, outdoors, visitors][k]; for (const [l, c] of [[L.skin, '#c4946f'], [L.hair, '#4a3a2c'], ...L.cloth.map((l, i) => [l, COLS[i]])]) { if (!l.length) continue;
@@ -501,7 +501,7 @@ export function createScriptorium({ registry, M, t }) {
   }
   const [b1, b3] = [bays[1], bays[3]];
   const VIEW = {   // [plan x, y, plan z] of the eye and of the target
-    abbot: [[22, 17, 27], [33, 3, 2]], school: [[-36, 20, 54], [-11.4, 1.5, 25]], church: [[22, 15, 41], [42, 3.6, 17.5]], tower: [[-6, 15, 42], [9.5, 5.5, 20]], well: [[1, 5.5, 39], [8.3, 1.2, 28.6]],
+    dwellings: [[44, 17, 31], [51.5, 3, 2]], walk: [[24, 9, 24], [32.5, 1.5, 8]], abbot: [[22, 17, 27], [33, 3, 2]], school: [[-36, 20, 54], [-11.4, 1.5, 25]], church: [[22, 15, 41], [42, 3.6, 17.5]], tower: [[-6, 15, 42], [9.5, 5.5, 20]], well: [[1, 5.5, 39], [8.3, 1.2, 28.6]],
     hall: [[38, 13, 15], [11, 0, 5.6]], bays: [[24, 15, 20], [12.5, 0, 5]], antechamber: [[-11, 12, 17], [-4.4, .8, 4.4]], westRoom: [[-18, 10, 15], [-11.8, .3, 4.4]], upper: [[30, 21, 30], [11, 4, 5.6]],
     parchment: [[b1 + 1.2, 3.3, 7], [b1, .8, 1.6]], styli: [[b1 + .7, 2.5, 7.2], [b1, .75, 9.3]], inks: [[b3 + .6, 2.5, 7.3], [b3, .75, 9.3]], tables: [[pierX(1) + 2.4, 2.9, 7.1], [pierX(1), .8, 3.6]],
     binding: [[b3 + .6, 2.6, 4.6], [b3, .8, 1.9]], books: [[bays[4] - 1.6, 2.8, 6.2], [bays[4], .8, 1.2]], vaults: [[27, 11, 27], [12, 2.4, 6]], benches: [[bays[2] + 2, 4, 7.4], [bays[2], .2, 1.6]], monastery: [[62, 46, 66], [27, 0, 12]],
@@ -534,7 +534,7 @@ export function createScriptorium({ registry, M, t }) {
   ];
   // label spots: [plan x, height, plan z]
   const SPOT = {
-    church: [43.2, 11.2, 17.9], tower: [10.1, 12.6, 20], well: [8.5, 3.6, 28.9], abbot: [33, 8.6, 1.9], school: [-11.4, 6.4, 27],
+    church: [43.2, 11.2, 17.9], tower: [10.1, 12.6, 20], well: [8.5, 3.6, 28.9], abbot: [33, 8.6, 1.9], dwellings: [51, 8.4, .4], walk: [33, 3.2, 8.5], school: [-11.4, 6.4, 27],
     hall: [23, .4, ZC], bays: [bays[2], .8, 9.3], antechamber: [-4, 1, 5], westRoom: [-11.8, 1, 4.4], upper: [12.5, 5, ZC], parchment: [b1, 1.7, 1.6], styli: [b1, 1, 9.4], inks: [b3, 1, 9.4],
     tables: [pierX(1), 1.1, 3.5], binding: [b3, 1.1, 1.9], books: [bays[4], 1.8, 1.2], walls: [LEN, 3.4, DEP], vaults: [bays[2], 3.9, 9.2], benches: [bays[2], .7, 1.4], roof: [12.5, 10.3, ZC], monastery: [41, 1, 5],
   };

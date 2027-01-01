@@ -106,6 +106,17 @@ Built in `scriptorium/model/buildings.js` on the lines of the sketch. What the w
   (Bulgarian sketch: игуменарница); no report confirms it. On the 2019 sketch the house is smaller.
 - **Guesses**: everything else: two floors, wooden walls inside, the wide window, hearth, stairs, furniture.
 
+### Monks' dwellings and covered walks
+- **Known** (Popkonstantinov and Kostova 2008): north-east of the church an elongated building with a double arcade on its south front, like the
+  houses with superimposed galleries (doxata) in Greek and Serbian monasteries of the 11th–16th c.; repairs after 969 (a coin). "Porticoes in
+  two rows, open to a spacious courtyard" (Varna Heritage). Massive stone stairs joined the church to the buildings above it.
+- **From the sketch**: about 20 × 7.4 m with eight pilasters; a long wall 2.5 m in front of it; a narrow strip with small cells before the abbot's house; a wall before the antechamber.
+- **Our reading**: that the sketch's building 5 is the one the article describes; that the long wall carried the arcade.
+  "Double arcade" is built as two storeys of arches; it could also mean two rows, one behind the other.
+- **Guesses**: cells for two, wooden partitions, number of arches, height, roofs, stairs, furniture, what the small cells were for.
+- The large stone stairs are not built: our ground is almost flat here, and their place is not known to us.
+- The antechamber now has a door on the south: the article mentions stairs at the south-western entrance of the scriptorium.
+
 ## Licence of the plan
 
 The sketch is CC BY-SA 4.0. We measured wall positions from it and redrew the building; it is credited on the story

@@ -28,6 +28,8 @@ export const PARTS = [
   { id: 'tower', group: 'place', label: true },
   { id: 'well', group: 'place', label: true },
   { id: 'abbot', group: 'place', label: true },
+  { id: 'dwellings', group: 'place', label: true },
+  { id: 'walk', group: 'place', label: true },
   { id: 'school', group: 'place', label: true },
   { id: 'monastery', group: 'place', label: true },
 ];
