@@ -2,13 +2,17 @@
  *  PolyForm Noncommercial 1.0.0 — https://polyformproject.org/licenses/noncommercial/1.0.0
  *  Commercial use requires permission. See README for permitted uses. */
 // Edugraphica explorer — entry point (ported from the youngsails.org boat explorer). A page calls:
-//   startExplorer({ site: 'drazki', ns: 'ship', createModel, parts, groups, paints? })
+//   startExplorer({ site: 'drazki', ns: 'ship', createModel, parts, groups, paints?, places? })
 // Strings: /i18n/<lang>/common.json (UI words) and /<site>/i18n/<lang>/<ns>.json (title, overview,
 // groups, parts, controls). createModel({ registry, M, t }) must return:
 //   { root, waterline:{x0,x1,hb[]}, floorY, home:{pos,target,tallDrop?}, update(time, dt),
 //     onExplode?(), anchor?(id, v3), redraw?(), controls?[], stage?{}, motion?{}, shadowSize?,
 //     labelHidden?(id, state), onSelect?(id), viewOf?(id) → { pos, target }, onMode?(mode), bindUI?(ui), attach?(stage), explode?,
 //     overviewKey?() → key in M of the overview card to show (default 'overview'; ui.refreshOverview() repaints it) }
+//   places:    for a model of several buildings: a list of place ids; each part names its own with part.place. The list
+//              shows the places first, and the parts of a place once it is open; names and texts are in M.places, the words
+//              of the list in M.placeList. The model then also has placeView(id) → { pos, target }, and may have onPlace(id | null).
+//              labelHidden and anchor get place ids too. ui.fadePlaces(false) stops the other places from stepping back.
 //   explode:   false hides the Explode button (the model takes itself apart its own way).
 //   controls:  toolbar controls the model adds (ui.js → buildControls):
 //              { id, type:'range', min, max, step, value, label, format(v) → string, set(v) }
@@ -29,7 +33,7 @@ import { posterReady, posterDone } from './loader.js';
 import { displayFont } from './geometry.js';
 import { SURFACE_NOISE, SURFACE_RELIEF } from './surface.js';
 
-export async function startExplorer({ site, ns, createModel, parts, groups, paints = [] }) {
+export async function startExplorer({ site, ns, createModel, parts, groups, paints = [], places = null }) {
   const lang = pickLang(), glossLang = pickGloss(lang);
   document.documentElement.lang = lang;
   // Load the display font before the model draws names and decals onto canvases
@@ -60,7 +64,7 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
   stage.applyEnvI();   // the start palette's reflection strength, now that the model's materials are in the scene
   stage.onPalette(p => { SURFACE_RELIEF.value = p.relief; });   // how clearly the surface relief shows in this light
 
-  const ui = createUI({ stage, registry, model, state, S, W, M, G, parts, groups, paints, lang });
+  const ui = createUI({ stage, registry, model, state, S, W, M, G, parts, groups, paints, places, lang });
   const mo = { heave: .012, pitch: .01, roll: .018, ...model.motion };   // roll = about the length (x), pitch = about the beam (z)
 
   const clock = new THREE.Clock();
@@ -91,6 +95,8 @@ export async function startExplorer({ site, ns, createModel, parts, groups, pain
   precompile(renderer, scene, camera, shown);   // what the first frame shows
   frame();
   posterDone();
+  const open = new URLSearchParams(location.search).get('place');   // ?place=<id>: a link straight to one place
+  if (places?.includes(open)) ui.setPlace(open, true);
   // Then what is hidden now (studio floor, cutaway, people …), one hidden group at a time in idle moments
   // while the first view is on screen, so later switches do not stall and no single pause is long.
   // Groups that bring no new kind of material (the hidden smoke puffs) are skipped.

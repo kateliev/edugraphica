@@ -9,12 +9,15 @@ import * as THREE from 'three';
 import { UP } from './geometry.js';
 import { reapplySurfaceNoise } from './surface.js';
 
-// partsMeta: [{ id, group, off:[x,y,z], swing?, sub?, parent?, label?, split?, spread? }] — see <microsite>/model/parts.js
+// state.place / state.hoverPlace (a page with places, ui.js): the parts of the open place keep their colour and those of the
+// others step back; state.placeFade = false keeps them all. A part says where it belongs with place.
+// partsMeta: [{ id, group, place?, off:[x,y,z], swing?, sub?, parent?, label?, split?, spread? }] — see <microsite>/model/parts.js
 //   parent: id of the part this one is a detail of. Selecting the detail keeps the parent
 //           half-visible; selecting the parent keeps its details visible.
 //   split:  the part has a copy on each side (two guns, two boats): in the exploded view each direct
 //           child of its object moves on its own, and off[2] is how far it moves outward, to its own side.
 //   spread: how much of the radial spread (setSpread) the part takes (default 1; 0 = none).
+const NO_PLANES = [];
 export function createRegistry(partsMeta, state) {
   const PART = Object.fromEntries(partsMeta.map((p, i) => [p.id, { ...p, index: i }]));
   const partObjs = {}, partMats = {}, matCache = {}, pickables = [], explodables = [];
@@ -36,7 +39,7 @@ export function createRegistry(partsMeta, state) {
         const c = mt.clone();
         c.userData = { ...mt.userData, baseOpacity: mt.opacity, baseTransparent: mt.transparent, baseDepthWrite: mt.depthWrite, baseColor: mt.color?.clone(),
           baseEmissive: mt.emissive?.clone(), baseEmissiveIntensity: mt.emissiveIntensity };   // lamps and fires keep their own glow
-        if (c.userData.cut) c.clippingPlanes = cutMap?.[c.userData.cut] || [];
+        if (c.userData.cut) c.clippingPlanes = cutMap?.[c.userData.cut] || NO_PLANES;
         reapplySurfaceNoise(c);   // clone() drops the shader hook of surface noise
         cache.set(mt, c); (partMats[id] ||= []).push(c);
       }
@@ -99,10 +102,10 @@ export function createRegistry(partsMeta, state) {
     const sel = state.selected, hov = state.hover, selPart = sel && PART[sel];
     onGhost?.(!!(sel && state.ghost));
     for (const id in partMats) {
-      const P = PART[id], hl = id === sel || id === hov;
+      const P = PART[id], hl = id === sel || id === hov || (!!state.hoverPlace && P.place === state.hoverPlace);
       const keepParent = selPart?.parent === id;                    // a detail is selected: keep its parent half-visible
       const isChild = sel && P.parent === sel;                       // the parent is selected: keep its details
-      const fade = state.ghost && sel && !hl && !isChild;
+      const fade = state.ghost && !hl && (sel ? !isChild : !!state.place && state.placeFade !== false && P.place !== state.place);
       for (const m of partMats[id]) {
         if (m.userData.helper) { m.opacity = hl ? (id === hov && id !== sel ? .55 : .85) : 0; continue; }
         if (m.emissive) {
@@ -124,9 +127,13 @@ export function createRegistry(partsMeta, state) {
 
   // Cutaway: clip every material marked userData.cut = key with map[key] (a list of planes; the model
   // sets material.clipIntersection to choose "inside all planes" or "inside any"). null = whole model.
+  // Only materials whose list of planes changes are touched, so a model may call it at each step.
   function setCut(map) {
     cutMap = map || null;
-    for (const id in partMats) for (const m of partMats[id]) if (m.userData.cut) { m.clippingPlanes = cutMap?.[m.userData.cut] || []; m.needsUpdate = true; }
+    for (const id in partMats) for (const m of partMats[id]) if (m.userData.cut) {
+      const planes = cutMap?.[m.userData.cut] || NO_PLANES; if (m.clippingPlanes === planes) continue;
+      m.clippingPlanes = planes; m.needsUpdate = true;
+    }
   }
 
   return { PART, partObjs, partMats, pickables, reg, adopt, add, rebase, offsetOf, applyExplode, applyLook, paint, setCut, setGhost: (c, fn) => { pale = c ? new THREE.Color(c) : null; onGhost = fn || null; }, setPivot: p => { pivot = p; },

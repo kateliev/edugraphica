@@ -13,7 +13,7 @@ import { homeStep, FOLD_KEY } from './loader.js';
 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
-export function createUI({ stage, registry, model, state, S, W, M, G, parts, groups, paints, lang }) {
+export function createUI({ stage, registry, model, state, S, W, M, G, parts, groups, paints, places, lang }) {
   const { camera, controls, renderer } = stage;
   const canvas = renderer.domElement;
   const { PART, partObjs, pickables } = registry;
@@ -27,19 +27,36 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   const title = M.title || '';
   $('modelTitle').textContent = title;
   document.title = [M.pageTitle || title, t(S, 'site.name')].join(' · ');
-  $('partCount').textContent = t(S, 'ui.partsCount', { n: parts.length });
 
   /* ---------------- parts list ---------------- */
-  for (const g of groups) {
-    const h = document.createElement('div'); h.className = 'grp eyebrow-label'; h.textContent = t(M, `groups.${g}`); listEl.appendChild(h);
-    for (const p of parts.filter(p => p.group === g)) {
-      const b = document.createElement('button'); b.className = 'pbtn' + (p.sub ? ' sub' : ''); b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false');
-      b.textContent = name(p.id);
-      b.addEventListener('click', () => choose(p.id, true));
-      b.addEventListener('mouseenter', () => { state.hover = p.id; registry.applyLook(); });
-      b.addEventListener('mouseleave', () => { state.hover = null; registry.applyLook(); });
-      listEl.appendChild(b);
+  // Of a model with places (explorer.js) the list shows the places, or the parts of the open one under its name.
+  const partsNow = () => places && state.place ? parts.filter(p => p.place === state.place) : parts;
+  const placeText = id => M.places?.[id] || {}, L = key => t(M, `placeList.${key}`);
+  const row = (text, cls, onClick, hover) => {
+    const b = document.createElement('button'); b.className = `pbtn${cls}`; b.textContent = text;
+    b.addEventListener('click', onClick);
+    if (hover) { b.addEventListener('mouseenter', () => { hover(true); registry.applyLook(); }); b.addEventListener('mouseleave', () => { hover(false); registry.applyLook(); }); }
+    return listEl.appendChild(b);
+  };
+  const heading = text => { const h = document.createElement('div'); h.className = 'grp eyebrow-label'; h.textContent = text; listEl.appendChild(h); };
+  function renderList() {
+    listEl.replaceChildren(); state.hover = state.hoverPlace = null;
+    const top = places && !state.place;
+    if (top) for (const id of places) row(placeText(id).name, '', () => setPlace(id, true), on => { state.hoverPlace = on ? id : null; });
+    else {
+      if (places) row(`← ${L('all')}`, ' back', () => setPlace(null, true));
+      for (const g of groups) {
+        const own = partsNow().filter(p => p.group === g); if (!own.length) continue;
+        heading(t(M, `groups.${g}`));
+        for (const p of own) { const b = row(name(p.id), p.sub ? ' sub' : '', () => choose(p.id, true), on => { state.hover = on ? p.id : null; }); b.dataset.id = p.id; b.setAttribute('aria-pressed', 'false'); }
+      }
     }
+    $('partCount').textContent = top ? t(M, 'placeList.count', { n: places.length }) : t(S, 'ui.partsCount', { n: partsNow().length });
+    if (!places) return;
+    const title = top ? L('title') : placeText(state.place).name;
+    for (const el of [document.querySelector('#parts header h2'), folds.parts?.firstChild]) if (el) el.textContent = title;
+    const tab = document.querySelector('.sheet-toggles [data-sheet="parts"]'); if (tab) tab.textContent = top ? L('title') : t(S, 'ui.parts');
+    listEl.scrollTop = 0;
   }
   /* ---------------- phone sheets ----------------
      On phones the parts list and the info card are sheets of the same kind, standing on the bottom bar:
@@ -80,6 +97,7 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     b.firstChild.textContent = t(S, id === 'parts' ? 'ui.parts' : 'ui.info');
     set(folded.includes(id)); el.prepend(b); folds[id] = b;
   }
+  renderList();
 
   /* ---------------- info card ---------------- */
   const specHtml = (rows, cls = '') => rows?.length ? `<dl class="spec ${cls}">${rows.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '';
@@ -95,32 +113,64 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
       <p class="note ov-more">${esc(o.hint)}</p>
       <div class="row"><button class="btn primary" id="tour">${esc(t(S, 'ui.startTour'))}</button>
         ${o.link ? `<a class="btn" href="${esc(siteHref(o.link.href, lang))}">${esc(o.link.label)}</a>` : ''}</div>`;
-    $('tour').onclick = () => select(parts[0].id, true);
+    $('tour').onclick = () => places ? setPlace(places[0], true) : select(parts[0].id, true);
   }
-  function partCard(id) {
-    const p = PART[id], s = M.parts?.[id] || {};
+  function placeCard(id) {
+    const p = placeText(id);
     card.innerHTML = `
-      <div class="eyebrow"><span class="chip">${esc(t(M, `groups.${p.group}`))}</span><span class="count">${p.index + 1} / ${parts.length}</span></div>
+      <div class="eyebrow"><span class="chip">${esc(L('chip'))}</span><span class="count">${places.indexOf(id) + 1} / ${places.length}</span></div>
+      <h2>${esc(p.name)}</h2><div class="gloss" lang="${esc(G?._lang || '')}">${esc(G?.places?.[id]?.name || '')}</div>
+      <p>${esc(p.text)}</p>${specHtml(p.spec)}${factHtml(p.fact)}${p.note ? `<p class="note">${esc(p.note)}</p>` : ''}
+      <div class="row">
+        <button class="btn primary" id="enter">${esc(L('enter'))}</button>
+        <button class="btn" id="prev" aria-label="${esc(L('prev'))}">${esc(t(S, 'ui.prev'))}</button>
+        <button class="btn" id="next" aria-label="${esc(L('next'))}">${esc(t(S, 'ui.next'))}</button>
+        <button class="btn" id="close">${esc(L('all'))}</button>
+      </div>`;
+    $('enter').onclick = () => select(partsNow()[0].id, true);
+    $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('close').onclick = () => setPlace(null, true);
+  }
+  const homeCard = () => state.place ? placeCard(state.place) : overviewCard();
+  function partCard(id) {
+    const p = PART[id], s = M.parts?.[id] || {}, own = partsNow(), at = own.indexOf(parts[p.index]), first = places && at === 0, last = places && at === own.length - 1;   // the ends of a place lead out of it
+    card.innerHTML = `
+      <div class="eyebrow"><span class="chip">${esc(t(M, `groups.${p.group}`))}</span><span class="count">${at + 1} / ${own.length}</span></div>
       <h2>${esc(name(id))}</h2><div class="gloss" lang="${esc(G?._lang || '')}">${esc(gloss(id))}</div>
       <p>${esc(s.text)}</p>${specHtml(s.spec)}${factHtml(s.fact)}${s.note ? `<p class="note">${esc(s.note)}</p>` : ''}
       <div class="row">
-        <button class="btn" id="prev" aria-label="${esc(t(S, 'ui.prevAria'))}">${esc(t(S, 'ui.prev'))}</button>
+        <button class="btn" id="prev" aria-label="${esc(first ? placeText(state.place).name : t(S, 'ui.prevAria'))}">${esc(t(S, 'ui.prev'))}</button>
         <button class="btn" id="focus">${esc(t(S, 'ui.zoom'))}</button>
-        <button class="btn" id="next" aria-label="${esc(t(S, 'ui.nextAria'))}">${esc(t(S, 'ui.next'))}</button>
-        <button class="btn" id="close" aria-label="${esc(t(S, 'ui.overviewAria'))}">${esc(t(S, 'ui.overview'))}</button>
+        <button class="btn" id="next" aria-label="${esc(last ? L('next') : t(S, 'ui.nextAria'))}">${esc(last ? `${L('next')} →` : t(S, 'ui.next'))}</button>
+        <button class="btn" id="close" ${state.place ? `>${esc(placeText(state.place).name)}` : `aria-label="${esc(t(S, 'ui.overviewAria'))}">${esc(t(S, 'ui.overview'))}`}</button>
       </div>
       <label class="check"><input type="checkbox" id="ghost" ${state.ghost ? 'checked' : ''}> ${esc(t(S, 'ui.fade'))}</label>`;
     $('prev').onclick = () => step(-1); $('next').onclick = () => step(1);
     $('focus').onclick = () => focusOn(id); $('close').onclick = () => select(null);
     $('ghost').onchange = e => { state.ghost = e.target.checked; registry.applyLook(); };
   }
-  function step(d) { const i = state.selected ? PART[state.selected].index : -1; select(parts[(i + d + parts.length) % parts.length].id, true); }
+  const after = (list, now, d) => { const i = list.indexOf(now); return list[i < 0 ? (d > 0 ? 0 : list.length - 1) : (i + d + list.length) % list.length]; };
+  // to the next part; with places: between them while no part is chosen, from the last part to the next place, from the first back to the card of its own
+  function step(d) {
+    const ids = partsNow().map(p => p.id), end = ids[d > 0 ? ids.length - 1 : 0];
+    if (places && !state.selected) setPlace(after(places, state.place, d), true);
+    else if (places && state.selected === end) setPlace(d > 0 ? after(places, state.place, d) : state.place, true);
+    else select(after(ids, state.selected, d), true);
+  }
+  // open a place (null = all of them): its parts fill the list and the camera turns round it
+  function setPlace(id, focus) {
+    if (state.selected) { state.selected = null; model.onSelect?.(null); }
+    state.place = id; model.onPlace?.(id);
+    renderList(); folds.cardPanel.firstChild.textContent = id ? placeText(id).name : t(S, 'ui.info');
+    homeCard(); registry.applyLook();
+    if (focus) resetView();
+  }
   function select(id, focus) {
+    if (places && id && PART[id].place !== state.place) setPlace(PART[id].place, false);
     state.selected = id;
-    folds.cardPanel.firstChild.textContent = id ? name(id) : t(S, 'ui.info');
+    folds.cardPanel.firstChild.textContent = id ? name(id) : state.place ? placeText(state.place).name : t(S, 'ui.info');
     for (const b of listEl.querySelectorAll('.pbtn')) b.setAttribute('aria-pressed', String(b.dataset.id === id));
     if (id) { model.onSelect?.(id); partCard(id); listEl.querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest' }); if (focus) focusOn(id); }
-    else { model.onSelect?.(null); overviewCard(); }
+    else { model.onSelect?.(null); homeCard(); }
     registry.applyLook();
   }
 
@@ -140,13 +190,14 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     if (dir.y < .12) { dir.y = .25; dir.normalize(); }
     moveTo(c.clone().addScaledVector(dir, clamp(r / Math.sin(deg(camera.fov / 2)) / narrow * 1.05, controls.minDistance * 1.1, controls.maxDistance * .45)), c);
   }
-  // Home view, pulled back on tall narrow screens so the whole model fits between the header and the toolbar,
+  // Home view (with a place open: the view of that place), pulled back on tall narrow screens so the whole model fits between the header and the toolbar,
   // and on wide ones when the two columns leave less than half of the width free.
   function homeView() {
+    const home = state.place ? model.placeView(state.place) : model.home;
     const a = camera.aspect, rails = PHONE.matches ? 0 : 2 * Math.max(...Object.values(sheets).map(el => el.classList.contains('folded') ? 0 : el.offsetWidth));   // the model stands in the middle, so the wider side counts
     const k = homeStep(a, rails / canvas.clientWidth);   // in loader.js: the waiting picture is as large as this view
-    const tg = model.home.target.clone(); if (a < 1) tg.y -= (model.home.tallDrop ?? .75) * .2;   // small drop: the bars of a phone cover little
-    return { pos: tg.clone().add(model.home.pos.clone().sub(model.home.target).multiplyScalar(k)), target: tg };
+    const tg = home.target.clone(); if (a < 1) tg.y -= (home.tallDrop ?? .75) * .2;   // small drop: the bars of a phone cover little
+    return { pos: tg.clone().add(home.pos.clone().sub(home.target).multiplyScalar(k)), target: tg };
   }
   const resetView = () => { const h = homeView(); moveTo(h.pos, h.target); };
   function resize() {
@@ -225,12 +276,13 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   $('spin').onclick = e => { controls.autoRotate = !controls.autoRotate; press(e.currentTarget, controls.autoRotate); };
   $('reset').onclick = resetView;
   function setMode(m) {
-    state.mode = m; press($('sceneWater'), m === 'water'); press($('sceneStudio'), m === 'studio');
+    state.mode = m; if (!$('sceneWater')) return;   // a page without the two buttons: the model has scenes of its own (portable-engine)
+    press($('sceneWater'), m === 'water'); press($('sceneStudio'), m === 'studio');
     stage.setMode(m, getComputedStyle(document.documentElement).getPropertyValue('--stage').trim());
     if (m === 'studio') { model.root.position.set(0, 0, 0); model.root.rotation.set(0, 0, 0); }
     model.onMode?.(m);
   }
-  $('sceneWater').onclick = () => setMode('water'); $('sceneStudio').onclick = () => setMode('studio');
+  if ($('sceneWater')) { $('sceneWater').onclick = () => setMode('water'); $('sceneStudio').onclick = () => setMode('studio'); }
   const themeWatch = () => { if (state.mode === 'studio') setMode('studio'); };
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', themeWatch);
   new MutationObserver(themeWatch).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
@@ -254,22 +306,22 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
       b.onclick = () => { stage.setPalette(p.key); lk.querySelectorAll('button').forEach(x => press(x, x === b)); };
       lk.appendChild(b);
     }
-    document.querySelector('.toolbar .seg').after(lk);
+    const seg = document.querySelector('.toolbar .seg'); if (seg) seg.after(lk); else toolbarEl.prepend(lk);
   }
 
   /* ---------------- 3D labels ---------------- */
   labelsEl.hidden = true;
-  const labelItems = parts.filter(p => p.label).map(p => {
-    const el = document.createElement('button'); el.className = 'lbl'; el.innerHTML = `<i></i><span>${esc(name(p.id))}</span>`;
-    el.onclick = () => choose(p.id, true); labelsEl.appendChild(el);
-    return { id: p.id, el };
+  const labelItems = [...parts.filter(p => p.label), ...(places || []).map(id => ({ id, isPlace: true }))].map(p => {
+    const el = document.createElement('button'); el.className = 'lbl'; el.innerHTML = `<i></i><span>${esc(p.isPlace ? placeText(p.id).name : name(p.id))}</span>`;
+    el.onclick = () => p.isPlace ? visit(p.id) : choose(p.id, true); labelsEl.appendChild(el);
+    return { id: p.id, el, place: p.isPlace ? null : p.place };
   });
   const _box = new THREE.Box3(), _v = new THREE.Vector3();
   function updateLabels() {
     if (!state.labels) return;
     const w = canvas.clientWidth, h = canvas.clientHeight;
     for (const it of labelItems) {
-      const hidden = model.labelHidden?.(it.id, state);
+      const hidden = (places && it.place !== state.place && !(it.place === null && !state.place)) || model.labelHidden?.(it.id, state);
       if (!hidden && !model.anchor?.(it.id, _v)) { _box.makeEmpty(); for (const o of partObjs[it.id] || []) _box.expandByObject(o); _box.getCenter(_v); }
       if (!hidden) _v.project(camera);
       const vis = !hidden && _v.z < 1 && Math.abs(_v.x) < 1.1 && Math.abs(_v.y) < 1.1;
@@ -285,6 +337,10 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
   const clipped = (h) => [].concat(h.object.material).some(m => m.clippingPlanes?.length &&
     m.clippingPlanes[m.clipIntersection ? 'every' : 'some'](pl => pl.distanceToPoint(h.point) < 0));
   const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };   // a hidden group hides its meshes
+  // a click on another building opens that building first; its parts come with the next click
+  const elsewhere = id => places && id && PART[id].place !== state.place;
+  function visit(id) { setPlace(id, true); if (PHONE.matches) openSheet('cardPanel'); }
+  const clicked = id => elsewhere(id) ? visit(PART[id].place) : choose(id, false);
   function pick(ev) {
     const r = canvas.getBoundingClientRect();
     ndc.set(((ev.clientX - r.left) / r.width) * 2 - 1, -((ev.clientY - r.top) / r.height) * 2 + 1);
@@ -299,26 +355,28 @@ export function createUI({ stage, registry, model, state, S, W, M, G, parts, gro
     return null;
   }
   canvas.addEventListener('pointerdown', e => { downAt = [e.clientX, e.clientY]; });
-  canvas.addEventListener('pointerup', e => { if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) <= 6) choose(pick(e), false); });
+  canvas.addEventListener('pointerup', e => { if (downAt && Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) <= 6) clicked(pick(e)); });
   canvas.addEventListener('pointermove', e => { if (e.pointerType === 'mouse') pending = e; });
-  canvas.addEventListener('pointerleave', () => { state.hover = null; tip.style.opacity = 0; registry.applyLook(); });
+  canvas.addEventListener('pointerleave', () => { state.hover = state.hoverPlace = null; tip.style.opacity = 0; registry.applyLook(); });
   function processHover() {
     if (!pending) return; const e = pending; pending = null;
     if (e.buttons) { tip.style.opacity = 0; return; }
     const id = pick(e);
-    if (id !== state.hover) { state.hover = id; registry.applyLook(); }
+    const place = elsewhere(id) ? PART[id].place : null, part = place ? null : id;
+    if (part !== state.hover || place !== (state.hoverPlace || null)) { state.hover = part; state.hoverPlace = place; registry.applyLook(); }
     canvas.style.cursor = id ? 'pointer' : 'grab';
-    if (id) { const r = canvas.getBoundingClientRect(); tip.textContent = name(id); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1; }
+    if (id) { const r = canvas.getBoundingClientRect(); tip.textContent = place ? placeText(place).name : name(id); tip.style.left = (e.clientX - r.left) + 'px'; tip.style.top = (e.clientY - r.top) + 'px'; tip.style.opacity = 1; }
     else tip.style.opacity = 0;
   }
   addEventListener('keydown', e => {
     if (e.target.matches('input, select')) return;
-    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') { if (PHONE.matches && [toolbarEl, ...Object.values(sheets)].some(el => el.classList.contains('open'))) openSheet(null); else select(null); }
+    if (e.key === 'ArrowRight') step(1); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'Escape') { if (PHONE.matches && [toolbarEl, ...Object.values(sheets)].some(el => el.classList.contains('open'))) openSheet(null); else if (places && !state.selected && state.place) setPlace(null, true); else select(null); }
   });
 
   resize();
   overviewCard();
-  const api = { select, focusOn, resetView, setMode, updateLabels, processHover, tweenStep, controls: ctl, refreshControls, refreshOverview: () => { if (!state.selected) overviewCard(); } };
+  const api = { select, focusOn, resetView, setMode, updateLabels, processHover, tweenStep, controls: ctl, refreshControls, refreshOverview: () => { if (!state.selected) homeCard(); },
+    setPlace, fadePlaces: on => { state.placeFade = on; registry.applyLook(); } };
   model.bindUI?.(api);
   return api;
 }

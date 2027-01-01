@@ -51,6 +51,7 @@ body.explorer { overflow: hidden; }
 .pbtn:hover { background: var(--chip); }
 .pbtn[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .pbtn.sub { padding-left: 24px; }
+.pbtn.back { color: var(--ink-2); font-size: 13px; }   /* back to the list of places */
 
 /* info card */
 #card { padding: var(--pad); }
