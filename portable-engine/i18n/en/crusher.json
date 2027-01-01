@@ -82,7 +82,7 @@
     },
     "drum": {
       "name": "Sorting drum",
-      "text": "A slowly turning drum with a slight slope. The holes in its first part are small, in the next part larger, in the last part largest. Each stone falls out where it fits."
+      "text": "A slowly turning drum with a slight slope. The holes in its first part are small, in the next part larger, in the last part largest. Each stone falls out where it fits. A small belt from the breaker's shaft and a pair of gear wheels turn the drum."
     },
     "rawStone": {
       "name": "Stone from the quarry",

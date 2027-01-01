@@ -61,7 +61,7 @@
     "cutaway": "Cutaway",
     "cutawayTitle": "Opens the boiler and the cylinder to show the fire, the water and the steam",
     "road": "On the road",
-    "roadTitle": "Stops the engine and folds the chimney, ready for towing",
+    "roadTitle": "Stops the engine, folds the chimney and leaves the tub and the wedges behind",
     "place": "Place",
     "field": "In the field",
     "sea": "By the sea"
@@ -252,7 +252,7 @@
     },
     "rearWheels": {
       "name": "Rear wheels",
-      "text": "Big iron wheels carry the heavy firebox end. They are not joined to the engine: the steam does not turn them. The machine cannot drive itself, it has to be pulled.",
+      "text": "Big iron wheels carry the heavy firebox end. They are not joined to the engine: the steam does not turn them. The machine cannot drive itself, it has to be pulled. At work, wooden wedges hold them, because the belt pulls hard.",
       "spec": [
         [
           "Diameter",

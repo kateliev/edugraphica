@@ -11,7 +11,7 @@
 import * as THREE from 'three';
 import { V3 } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise } from '../../assets/js/explorer/surface.js';
-import { FLY, mesh, group, at, merge, box, slab, rod, discZ, pulley, belt, flow } from './machine.js';
+import { FLY, mesh, group, at, merge, box, slab, rod, discZ, pulley, belt, flow, chock } from './machine.js';
 
 // Part catalogue (structure only; names and texts are in portable-engine/i18n/<lang>/thresher.json); see parts.js
 const P = (id, group, off, label = true) => ({ id, group, off, spread: 0, label });
@@ -87,6 +87,8 @@ export function createThresher({ add, MAT, std, root }) {
     const w = group(mesh(merge(ring(r - .012, .045, .06), new THREE.CylinderGeometry(.085, .085, .2, 20).rotateX(Math.PI / 2), [...Array(10)].map((_, i) => at(new THREE.CylinderGeometry(.018, .026, r - .12, 8).translate(0, (r + .02) / 2, 0), 0, 0, 0, 0, 0, i / 10 * 2 * Math.PI))), frame), mesh(merge(ring(r, .05, .014), new THREE.CylinderGeometry(.045, .045, .24, 16).rotateX(Math.PI / 2)), MAT.iron)); w.position.set(U(u), r, z); return w; };
   put('wheels', ...[-1, 1].flatMap(k => [wheel(1.19, .5, k * .56), wheel(4.88, .44, k * .56)]),
     mesh(merge(rod([U(1.19), .5, -.66], [U(1.19), .5, .66], .03), rod([U(4.88), .44, -.66], [U(4.88), .44, .66], .03), b(1.08, 1.3, .5, .62, -.42, .42), b(4.77, 4.99, .44, .6, -.42, .42), [1.19, 4.88].map(u => [-.34, .34].map(z => b(u - .06, u + .06, .58, 1.0, z - .05, z + .05)))), frame));
+
+  put('wheels', ...[-1, 1].map(k => mesh(merge([[1.19, .5], [4.88, .44]].map(([u, r]) => [1, -1].map(d => chock(U(u), r, d, k * .56 - .07, k * .56 + .07)))), pale)));   // wedges: the belt must not pull it along
 
   const main = belt(FLY, { x: U(DRUM.u), y: DRUM.y, r: PR }, FLY.z, .125, true);   // crossed: the drum turns against the flywheel
   add(root, 'belt', main.o);

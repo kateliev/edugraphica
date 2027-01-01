@@ -58,6 +58,9 @@ We found no photo of a portable engine that drives a breaker or a mixer on a har
 
 - Everything inside: firebox, number and size of tubes, stays, water spaces, ports and slide valve follow usual practice of the time.
 - The way of the exhaust pipe (drawn inside the boiler), the pipe from the steam valve, the place of the feed pump's pipes.
+- The joints of the governor: two links, a bell crank and the rod to the steam chest follow the usual pattern of a Watt governor.
+- The wooden wedges at the wheels: usual practice, no source found yet.
+- The drive of the sorting drum (a small belt and two bevel gears), and how the mixer empties: the drum stops with its door down, held by a clutch that is not drawn.
 - The red and green paints. Graphite follows the museum model.
 - What the engine drove at the harbour is not known. The pages show usual work of such engines only.
 - The sizes of the four driven machines, their pulleys and so their speeds, the timber stands, the sorting drum, the wagon, the mould and the pit.

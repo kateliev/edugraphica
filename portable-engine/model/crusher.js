@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { V3 } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise } from '../../assets/js/explorer/surface.js';
-import { FLY, mesh, group, at, merge, box, slab, rod, discZ, belt, flow, rocks, heap } from './machine.js';
+import { FLY, mesh, group, at, merge, box, slab, rod, discZ, belt, flow, rocks, heap, pulley, bevel } from './machine.js';
 
 // Part catalogue (structure only; names and texts are in portable-engine/i18n/<lang>/crusher.json); see parts.js
 const P = (id, group, off, label = true) => ({ id, group, off, spread: 0, label });
@@ -19,6 +19,7 @@ export const PARTS = [
 ];
 
 const SX = -5.05, SY = 2.0, WR = .46;              // the crankshaft with its two flywheels; one of them carries the belt
+const CS = { x: -6.5, y: 1.278, z: .84, r: .24, small: .1, A: .15, B: .05 };   // the drum's drive: countershaft, its two pulleys, the bevel gears
 const DR = { x0: -6.75, y0: 1.25, x1: -8.95, y1: 1.0, r: .3 };   // sorting drum, from … to
 
 export function createCrusher({ add, MAT, std, root }) {
@@ -42,7 +43,7 @@ export function createCrusher({ add, MAT, std, root }) {
   /* ---- shaft, two flywheels ---- */
   const wheel = z => { const t = new THREE.LatheGeometry([[WR - .06, -.085], [WR, -.085], [WR, .085], [WR - .06, .085], [WR - .06, -.085]].map(p => new THREE.Vector2(...p)), 56).rotateX(Math.PI / 2);
     const arms = [...Array(5)].map((_, i) => at(new THREE.BoxGeometry(WR - .1, .07, .045).translate((WR + .02) / 2, 0, 0), 0, 0, 0, 0, 0, i / 5 * 2 * Math.PI)); return merge(t, arms, new THREE.CylinderGeometry(.09, .09, .2, 24).rotateX(Math.PI / 2)).translate(0, 0, z); };
-  const shaft = new THREE.Group(); shaft.position.set(SX, SY, 0); shaft.add(mesh(merge(wheel(FLY.z), wheel(-FLY.z)), MAT.iron), mesh(rod([0, 0, -.74], [0, 0, .74], .05, 24), MAT.steel)); put('wheels', shaft);
+  const shaft = new THREE.Group(); shaft.position.set(SX, SY, 0); shaft.add(mesh(merge(wheel(FLY.z), wheel(-FLY.z)), MAT.iron), mesh(rod([0, 0, -.74], [0, 0, .92], .05, 24), MAT.steel), mesh(pulley(CS.small, .1).translate(0, 0, CS.z), MAT.iron)); put('wheels', shaft);
 
   /* ---- timber stand, platform for the men who feed it, a ramp ---- */
   const leg = (x, z) => box(x - .08, x + .08, 0, .84, z - .08, z + .08), PL = { x0: -7.1, x1: -4.9, z0: -2.35, z1: -.85, y: 1.45 };
@@ -55,8 +56,13 @@ export function createCrusher({ add, MAT, std, root }) {
   const spin = new THREE.Group(); tilt.add(spin);
   const ringX = (x, r = DR.r, t = .008) => at(new THREE.TorusGeometry(r, t, 6, 40), x, 0, 0, 0, Math.PI / 2), net = (x0, x1, n, step) => [[...Array(n)].map((_, i) => { const a = i / n * 2 * Math.PI, c = Math.cos(a) * DR.r, s = Math.sin(a) * DR.r; return rod([x0, c, s], [x1, c, s], .006, 5); }), [...Array(Math.round((x1 - x0) / step) + 1)].map((_, i) => ringX(x0 + i * step, DR.r, .006))];
   spin.add(mesh(merge(net(.03, .75, 40, .045), net(.78, 1.45, 24, .085), net(1.48, len - .03, 14, .14)), MAT.steel), mesh(merge([0, .765, 1.465, len].map(x => ringX(x, DR.r + .012, .022)), rod([-.25, 0, 0], [len + .2, 0, 0], .025, 16), [.02, 1.465, len - .02].map(x => [0, 1, 2].map(i => at(box(-.012, .012, -DR.r, DR.r, -.018, .018), x, 0, 0, i * Math.PI / 3)))), MAT.iron));
-  put('drum', tilt);
-  put('drum', mesh(merge([[DR.x0 + .12, DR.y0], [DR.x1 - .12, DR.y1 - .02]].map(([x, y]) => [-.42, .42].map(z => rod([x, 0, z * 1.25], [x, y - .05, z * .16], .05, 8)).concat(box(x - .05, x + .05, y - .1, y - .02, -.16, .16)))), wood),
+  // its drive: a small belt from the crankshaft to a countershaft, and a pair of bevel gears
+  spin.add(mesh(at(bevel(CS.A, CS.B, 36), (CS.x - DR.x0) / Math.cos(tilt.rotation.z) + CS.B, 0, 0, 0, -Math.PI / 2), MAT.iron));
+  const counter = new THREE.Group(); counter.position.set(CS.x, CS.y, 0);
+  counter.add(mesh(merge(at(bevel(CS.B, CS.A, 12), 0, 0, CS.A, 0, Math.PI, Math.PI / 12), pulley(CS.r, .1, 5).translate(0, 0, CS.z)), MAT.iron), mesh(rod([0, 0, CS.A], [0, 0, CS.z + .08], .022, 16), MAT.steel));
+  put('drum', tilt); put('drum', counter);
+  put('drum', mesh(merge(box(CS.x - .05, CS.x + .05, 1.0, CS.y - .03, .35, .45), box(CS.x - .05, CS.x + .05, 0, CS.y - .03, .63, .73), box(CS.x - .16, CS.x + .16, -.02, .06, .6, .76)), wood), mesh(merge([.4, .68].map(z => [discZ(CS.x, CS.y, z - .05, z + .05, .045, 18), box(CS.x - .08, CS.x + .08, CS.y - .05, CS.y - .025, z - .05, z + .05)])), MAT.iron));
+  put('drum', mesh(merge([[DR.x0 + .08, DR.y0], [DR.x1 - .12, DR.y1 - .02]].map(([x, y]) => [-.42, .42].map(z => rod([x, 0, z * 1.25], [x, y - .05, z * .16], .05, 8)).concat(box(x - .05, x + .05, y - .1, y - .02, -.16, .16)))), wood),
     mesh(merge(slab(-6.05, 1.1, -6.74, .98, .02, -.24, .24), slab(-6.15, 1.0, -6.2, .9, .02, -.3, .3)), iron));
 
   /* ---- stones: large ones on the platform and behind it, three sizes of broken stone under the drum ---- */
@@ -65,6 +71,7 @@ export function createCrusher({ add, MAT, std, root }) {
   put('gravel', mesh(merge(heap(-7.12, .12, .5, .46, 420, .028), heap(-7.85, .12, .52, .5, 240, .048), heap(-8.75, .12, .62, .5, 130, .08)), rock));
 
   const main = belt(FLY, { x: SX, y: SY, r: WR }, FLY.z, .125, false, .05); add(root, 'belt', main.o);
+  const side = belt({ x: SX, y: SY, r: CS.small }, { x: CS.x, y: CS.y, r: CS.r }, CS.z, .075, false, .02); add(root, 'drum', side.o);
   const fx = group(); root.add(fx); const sg = s => { const g = new THREE.IcosahedronGeometry(s, 0); g.scale(1, .8, 1.15); return g; };
   const big = flow({ n: 7, geo: sg(.1), mat: rock, speed: .5, across: .3, stray: .01, paths: [[[-6.0, 1.58, -1.15], [-5.95, 1.95, -.7], [-5.9, 2.3, -.25], [-5.88, 2.16, -.05], [-5.9, 1.85, 0], [-5.95, 1.55, 0]]] });
   const small = flow({ n: 130, geo: sg(.035), mat: rock, speed: .55, across: .3, stray: .02, paths: [[[-6, 1.2], [-6.1, 1.1], [-6.8, 1.0], [-7.1, .98], [-7.15, .4]], [[-6, 1.2], [-6.1, 1.1], [-6.8, 1.0], [-7.85, .88], [-7.9, .42]], [[-6, 1.2], [-6.1, 1.1], [-6.8, 1.0], [-8.9, .74], [-9.05, .7], [-9.0, .25]]] });
@@ -76,9 +83,10 @@ export function createCrusher({ add, MAT, std, root }) {
     home: { pos: new V3(-19.7, 6.7, 25.2), target: new V3(-3, 1.75, -0.3), tallDrop: .4 },
     anchors: { belt: [-3.0, 2.5, .6], wheels: [SX, SY, .72], jaws: [-5.9, 2.15, 0], frame: [-5.6, 1.35, .4], drum: [-8.0, 1.3, .2], rawStone: [-6, 1.7, -1.6], gravel: [-8.75, .4, .4] },
     update(dt, { turn, exploded }) {
-      a += turn * FLY.r / WR; shaft.rotation.z = a; spin.rotation.x -= turn * .2; main.move(turn * FLY.r);
+      a += turn * FLY.r / WR; shaft.rotation.z = a; counter.rotation.z = a * CS.small / CS.r; spin.rotation.x = -a * CS.small / CS.r * CS.B / CS.A;
+      main.move(turn * FLY.r); side.move(turn * FLY.r / WR * CS.small);
       jaw.rotation.z = -.018 - .018 * Math.sin(a);
-      fx.visible = !exploded; if (turn) { const d = Math.min(turn * .14, .05); big.update(d); small.update(d); }
+      fx.visible = side.o.visible = !exploded; if (turn) { const d = Math.min(turn * .14, .05); big.update(d); small.update(d); }
     },
   };
 }

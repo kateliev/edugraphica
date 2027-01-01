@@ -17,7 +17,8 @@ export function noise(x, z) {
   return (hash(i, j) * (1 - a) + hash(i + 1, j) * a) * (1 - b) + (hash(i, j + 1) * (1 - a) + hash(i + 1, j + 1) * a) * b;
 }
 // The glade is an ellipse, longer along the belt's way (x). A driven machine gives its own, wider one, and may ask for a pit.
-let GLADE = { cx: .4, cz: -1.2, a: 8.6, b: 7 };
+const GLADE0 = { cx: .4, cz: -1.2, a: 8.6, b: 7 };
+let GLADE = GLADE0;
 let PIT = null;
 export const inPit = (x, z, m = 0) => PIT && x > PIT.x0 - m && x < PIT.x1 + m && z > PIT.z0 - m && z < PIT.z1 + m;
 export const edge = (x, z) => Math.hypot((x - GLADE.cx) / GLADE.a, (z - GLADE.cz) / GLADE.b);   // 1 on the rim
@@ -26,7 +27,7 @@ const WAY = x => x < 2.6 ? 0 : .085 * (x - 2.6) ** 2;
 const rutAt = (x, z) => { const d = Math.abs(Math.abs(z - WAY(x)) - .69 * Math.hypot(1, .17 * Math.max(0, x - 2.6))); return (1 - smooth(.04, .2, d)) * smooth(-1.6, -.4, x); };
 const height = (x, z) => inPit(x, z, .05) ? PIT.y : (noise(x / 3.4 + 5, z / 3.4) - .5) * .22 * smooth(2.6, 6, Math.hypot(x, z)) - .022 * rutAt(x, z) * smooth(2.9, 3.6, x);
 
-export function setPlace({ glade, pit } = {}) { if (glade) GLADE = glade; PIT = pit || null; }
+export function setPlace({ glade, pit } = {}) { GLADE = glade || GLADE0; PIT = pit || null; }
 
 // A ground that thins out towards the backdrop, in two coats: the plain one reaches far out, the one with relief ends
 // at the rim, as if only the middle were in focus. at(x, z) → [x, y, z]; paint(c, x, z, e) colours a point.

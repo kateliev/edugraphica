@@ -21,6 +21,7 @@ import * as THREE from 'three';
 import { mergeBufferGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V3, UP, clamp, rnd, canvasTex, displayFont, roundRect } from '../../assets/js/explorer/geometry.js';
 import { addSurfaceNoise } from '../../assets/js/explorer/surface.js';
+import { belt, chock } from './machine.js';
 import { createField, setPlace } from './field.js';
 import { createQuay } from './quay.js';
 
@@ -53,7 +54,7 @@ const REAR = { x: 2.62, r: .67, z: .72 }, FRONT = { x: .85, r: .53, z: .62 };
 const MAXRPM = 130;
 
 // machine: what the engine drives in the other chapters (createThresher, createPump; see machine.js). There the engine
-// is one part, 'engine', without cutaway and road mode, and the scene, the view and the other parts come from the machine.
+// is one part, 'engine', without cutaway and road mode (so nothing inside it is built), and the scene, the view and the other parts come from the machine.
 export function createEngine({ registry, M, t, machine }) {
   const { PART } = registry, add = machine ? (parent, id, o) => registry.add(parent, 'engine', o) : registry.add;
   const root = new THREE.Group();
@@ -94,7 +95,7 @@ export function createEngine({ registry, M, t, machine }) {
      GEOMETRY HELPERS
      ===================================================================== */
   const mesh = (g, m) => new THREE.Mesh(g, m);
-  const group = (...c) => { const g = new THREE.Group(); c.forEach(o => o && g.add(o)); return g; };
+  const group = (...c) => { const g = new THREE.Group(); c.flat(9).forEach(o => o && g.add(o)); return g; };
   const M4 = new THREE.Matrix4();
   const at = (g, x = 0, y = 0, z = 0, rx = 0, ry = 0, rz = 0) =>
     g.applyMatrix4(M4.compose(new V3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz)), new V3(1, 1, 1)));
@@ -194,9 +195,10 @@ export function createEngine({ registry, M, t, machine }) {
     return merge(gs);
   }
 
-  const nearSide = [], insideObjs = [], upper = [];   // what the cutaway hides, what it shows, the cylinder's upper half
+  const nearSide = [], insideObjs = [], upper = [], cutFaces = [], atWork = [];   // what the cutaway hides, what it shows, the cylinder's upper half; cut faces; things left behind on the road
   let waterObj = null;
   const near = o => { nearSide.push(o); return o; }, inside = o => { insideObjs.push(o); return o; };
+  const cut = (...faces) => { if (machine) return null; const m = mesh(merge(...faces), MAT.cut); cutFaces.push(m); return inside(m); };   // cut faces show in the cutaway only
   let plateTex, valveOut;
 
   /* =====================================================================
@@ -220,14 +222,14 @@ export function createEngine({ registry, M, t, machine }) {
       for (let y = .52; y < 1.2; y += .12) for (let x = 2.48; x < 2.9; x += .12) rows.push([x, y, side * FR, 0, 0, side]);
       return group(mesh(shell, MAT.paint), mesh(rivets(rows), MAT.paint));
     });
-    const c = merge(face(SB, FB0 + T, BY + BR - T, BY + BR), face(SB, FB0 + T, BY - BR, BY - BR + T), face(FB0, FB1, BY + FR - T, BY + FR),
+    const c = cut(face(SB, FB0 + T, BY + BR - T, BY + BR), face(SB, FB0 + T, BY - BR, BY - BR + T), face(FB0, FB1, BY + FR - T, BY + FR),
       face(FB0, FB0 + T, .4, BY - BR), face(FB0, FB0 + T, BY + BR, BY + FR), face(FB1 - T, FB1, .4, BY + FR), face(FB0, IN.x0 + T, .4, .435), face(IN.x1 - T, FB1, .4, .435));
-    halves[0].add(inside(mesh(c, MAT.cut)));
+    if (c) halves[0].add(c);
     near(halves[1]);
     add(root, 'barrel', group(...halves));
   }
   // Inner firebox (copper): the fire is inside it, water stands round it on every side but the bottom.
-  {
+  if (!machine) {
     const path = boxPath(IN.w, IN.top, IN.y0, .07), g = new THREE.Group();
     for (const side of [1, -1]) {
       const h = mesh(merge(plate(path, T, IN.x0, IN.x1, side), wall(path, IN.x0, IN.x0 + T, side), wall(path, IN.x1 - T, IN.x1, side)), MAT.copper);
@@ -236,13 +238,13 @@ export function createEngine({ registry, M, t, machine }) {
       const st = []; for (let x = 2.5; x < 2.9; x += .1) for (const z of [.07, .2, .3]) st.push(cylY(x, IN.top, BY + Math.sqrt(FR * FR - z * z) - T, side * z, .009, 8));
       const s = mesh(merge(st), MAT.iron); g.add(side < 0 ? near(s) : s);
     }
-    g.add(mesh(merge(face(IN.x0, IN.x1, IN.top - T, IN.top), face(IN.x0, IN.x0 + T, IN.y0, IN.top), face(IN.x1 - T, IN.x1, IN.y0, .9), face(IN.x1 - T, IN.x1, 1.14, IN.top),
-      face(IN.x1, FB1, .885, .9), face(IN.x1, FB1, 1.14, 1.155)), MAT.cut));
+    g.add(cut(face(IN.x0, IN.x1, IN.top - T, IN.top), face(IN.x0, IN.x0 + T, IN.y0, IN.top), face(IN.x1 - T, IN.x1, IN.y0, .9), face(IN.x1 - T, IN.x1, 1.14, IN.top),
+      face(IN.x1, FB1, .885, .9), face(IN.x1, FB1, 1.14, 1.155)));
     add(root, 'firebox', inside(g));
   }
   // Grate and fire.
   const fireMeshes = [];
-  {
+  if (!machine) {
     const bars = []; for (let z = -.36; z <= .361; z += .045) bars.push(box(IN.x0 + .02, IN.x1 - .02, .53, .56, z - .01, z + .01));
     const lump = (hot, n) => { const l = []; for (let i = 0; i < n; i++) { const s = .022 + rnd() * .022, g = new THREE.IcosahedronGeometry(s, 0);
       l.push(at(g, X(IN.x0 + .05 + rnd() * (IN.x1 - IN.x0 - .1)), .575 + rnd() * (hot ? .05 : .065), (rnd() - .5) * .7, rnd() * 3, rnd() * 3)); } return merge(l); };
@@ -251,7 +253,7 @@ export function createEngine({ registry, M, t, machine }) {
     add(root, 'fire', inside(g), { shadow: false });
   }
   // Fire tubes from the firebox to the smokebox, and the two tube plates they are fixed in.
-  {
+  if (!machine) {
     const rows = [], tube = (y, z) => { const g = new THREE.CylinderGeometry(.024, .024, IN.x0 - SB + .05, 14, 1, true); g.rotateZ(Math.PI / 2); return at(g, X((IN.x0 + SB) / 2), y, z); };
     for (let y = .95; y < 1.37; y += .068) for (let z = .036; z < .36; z += .07) if (Math.hypot(y - BY, z) < BR - .055) rows.push([y, z]);
     const g = new THREE.Group();
@@ -259,11 +261,11 @@ export function createEngine({ registry, M, t, machine }) {
       const ts = mesh(merge(rows.map(([y, z]) => tube(y, side * z))), MAT.tube), pl = mesh(wall(arcPath(BR - T), SB, SB + T, side), MAT.inside);
       if (side < 0) { near(ts); near(pl); } g.add(ts, pl);
     }
-    g.add(mesh(face(SB, SB + T, BY - BR, BY + BR), MAT.cut));
+    g.add(cut(face(SB, SB + T, BY - BR, BY + BR)));
     add(root, 'tubes', inside(g));
   }
   // Water: a sheet on the cut with the outline of the water space, and the surface behind it.
-  {
+  if (!machine) {
     const s = new THREE.Shape(), q = (xa, y, i) => (i ? s.lineTo(X(xa), y) : s.moveTo(X(xa), y));
     [[SB + T, WL], [FB1 - T, WL], [FB1 - T, 1.155], [IN.x1, 1.155], [IN.x1, IN.top], [IN.x0, IN.top], [IN.x0, .435], [FB0 + T, .435], [FB0 + T, BY - BR + T], [SB + T, BY - BR + T]].forEach(([x, y], i) => q(x, y, i));
     const sheet = new THREE.ShapeGeometry(s); sheet.translate(0, 0, .002);
@@ -282,7 +284,7 @@ export function createEngine({ registry, M, t, machine }) {
         mesh(rivets([...rivetRow(smokePath, .03, side), ...rivetRow(smokePath, SB, side)]), MAT.black));
       return g;
     });
-    halves[0].add(inside(mesh(merge(face(0, SB + .03, BY + SR - T, BY + SR), face(0, SB + .03, BY - SR, BY - SR + T), face(-.012, T, BY - SR, BY + SR)), MAT.cut)));
+    const c = cut(face(0, SB + .03, BY + SR - T, BY + SR), face(0, SB + .03, BY - SR, BY - SR + T), face(-.012, T, BY - SR, BY + SR)); if (c) halves[0].add(c);
     halves[0].add(mesh(merge([1.13, 1.42].map(y => box(-.085, -.07, y - .018, y + .018, .02, .37)), cylY(-.05, 1.06, 1.49, .375, .016, 12)), MAT.iron));   // hinge straps and hinge pin
     halves[1].add(mesh(merge(cylX(-.13, -.06, BY, -.03, .018), at(new THREE.TorusGeometry(.06, .01, 8, 24), X(-.13), BY, -.03, 0, Math.PI / 2)), MAT.steel));   // closing wheel
     near(halves[1]);
@@ -295,7 +297,7 @@ export function createEngine({ registry, M, t, machine }) {
     const pipeGeo = at(new THREE.LatheGeometry([[.165, 0], [.165, .025], [.125, .03], [.12, 1.3], [.145, 1.305], [.145, 1.335], [.12, 1.34], [.125, 1.42], [.2, 2.0], [.215, 2.005], [.215, 2.05], [.18, 2.05], [.108, 1.35], [.108, 0]].map(([r, y]) => new THREE.Vector2(r, y)), 40), .21 - HINGE.x, 0, 0);
     stack.add(mesh(pipeGeo, MAT.black), mesh(merge(bolts(ring(8, a => [XO + .21 - HINGE.x + .148 * Math.cos(a), .03, .148 * Math.sin(a)], .39), .012, 'y', .014)), MAT.iron));
     stack.position.set(X(HINGE.x), HINGE.y, 0);
-    const nearFoot = near(mesh(foot(-1), MAT.black)), g = group(mesh(foot(1), MAT.shell), nearFoot, stack, inside(mesh(merge(face(.085, .101, BY + SR, HINGE.y), face(.319, .335, BY + SR, HINGE.y)), MAT.cut)));
+    const nearFoot = near(mesh(foot(-1), MAT.black)), g = group(mesh(foot(1), MAT.shell), nearFoot, stack, cut(face(.085, .101, BY + SR, HINGE.y), face(.319, .335, BY + SR, HINGE.y)));
     g.add(mesh(merge(cylZ(HINGE.x, HINGE.y, -.06, .06, .016), box(HINGE.x - .05, HINGE.x + .01, HINGE.y - .03, HINGE.y, -.05, .05)), MAT.iron));
     // the fork the folded chimney lies in
     const fy = HINGE.y + .15, arch = at(new THREE.TorusGeometry(.13, .011, 8, 20, Math.PI), X(1.84), fy, 0, 0, Math.PI / 2, Math.PI);
@@ -344,7 +346,7 @@ export function createEngine({ registry, M, t, machine }) {
     const covers = s => [BL.x0 - .015, BL.x1 + .015].map(x => at(dims(s), X(x), CY, 0));
     const coverBolts = s => [BL.x0 - .034, BL.x1 + .034].flatMap(x => bolts([...Array(5)].map((_, i) => { const a = (i + .5) / 5 * Math.PI; return [x, CY + s * .125 * Math.sin(a), .125 * Math.cos(a)]; }), .011));
     const gland = merge(cylX(2.2, 2.27, CY, 0, .045), cylX(2.19, 2.2, CY, 0, .06), cylX(2.22, 2.29, CY, VZ, .024), cylX(2.79, 2.86, CY, VZ, .02));
-    const low = group(mesh(merge(lo, covers(-1)), MAT.paint), mesh(hollow, MAT.inside), inside(mesh(cutFace, MAT.cut)),
+    const low = group(mesh(merge(lo, covers(-1)), MAT.paint), machine ? null : mesh(hollow, MAT.inside), cut(cutFace),
       mesh(merge(coverBolts(-1), bolts([2.27, 2.4, 2.54, 2.68, 2.81].flatMap(x => [[x, 1.78, BL.z0 - .015], [x, 1.78, BL.z1 - .002]]), .012, 'y'), cylX(2.19, 2.27, CY, 0, .05)), MAT.iron), mesh(gland, MAT.brass));
     add(root, 'cylinder', low);
     // upper half: the block's domed top, and the cover of the valve chest with the maker's plate
@@ -365,17 +367,15 @@ export function createEngine({ registry, M, t, machine }) {
   }
   // Steam in the cylinder and the chest: coloured by what the valve lets in and out.
   const steamBox = (x0, x1) => { const g = new THREE.CylinderGeometry(BORE.r - .002, BORE.r - .002, 1, 32, 1, false, Math.PI, Math.PI); g.rotateZ(Math.PI / 2); g.translate(.5, 0, 0); const m = mesh(g, MAT.steam.clone()); m.position.set(X(x0), CY, 0); m.scale.x = x1 - x0; return m; };
-  const steamF = steamBox(BORE.x0, 2.5), steamB = steamBox(2.58, BORE.x1);
-  const steamC = mesh(box(CH.x0 + .002, CH.x1 - .002, CY - .05, CY - .003, CH.z0 + .002, CH.z1 - .002), MAT.steam.clone());
-  const steamE = mesh(box(2.5, 2.58, CY - .05, CY - .003, .137, .215), MAT.steam.clone());
-  add(root, 'cylinder', inside(group(steamF, steamB, steamC, steamE)), { shadow: false });
+  const steam = machine ? null : { F: steamBox(BORE.x0, 2.5), B: steamBox(2.58, BORE.x1), C: mesh(box(CH.x0 + .002, CH.x1 - .002, CY - .05, CY - .003, CH.z0 + .002, CH.z1 - .002), MAT.steam.clone()), E: mesh(box(2.5, 2.58, CY - .05, CY - .003, .137, .215), MAT.steam.clone()) };
+  const steamObj = steam && add(root, 'cylinder', group(steam.F, steam.B, steam.C, steam.E), { shadow: false });
 
   // Piston with its rings and rod; crosshead between the two slide bars.
   const piston = new THREE.Group(), cross = new THREE.Group();
   {
     const w = .08, at0 = (x0, x1, r, s = 36) => { const g = new THREE.CylinderGeometry(r, r, x1 - x0, s); g.rotateZ(Math.PI / 2); g.translate((x0 + x1) / 2, 0, 0); return g; };
-    piston.add(mesh(merge(at0(-w / 2, w / 2, .11)), MAT.iron), mesh(merge([-.022, .022].map(x => at0(x - .007, x + .007, .1135)), at0(-PIST, -w / 2, .019, 20), at0(w / 2, w / 2 + .02, .026, 6)), MAT.steel));
-    add(root, 'piston', inside(group(piston)));
+    if (!machine) piston.add(mesh(merge(at0(-w / 2, w / 2, .11)), MAT.iron), mesh(merge([-.022, .022].map(x => at0(x - .007, x + .007, .1135)), at0(-PIST, -w / 2, .019, 20), at0(w / 2, w / 2 + .02, .026, 6)), MAT.steel));
+    if (!machine) add(root, 'piston', inside(group(piston)));
     cross.add(mesh(merge(new THREE.BoxGeometry(.13, .1, .05), new THREE.BoxGeometry(.15, .022, .075).translate(0, .055, 0), new THREE.BoxGeometry(.15, .022, .075).translate(0, -.055, 0), at0(.05, .17, .03, 20)), MAT.iron),
       mesh(merge(new THREE.CylinderGeometry(.022, .022, .11, 18).rotateX(Math.PI / 2), at0(.05, .3, .0188, 20)), MAT.steel));   // the rod again, for when the piston is hidden
     const bars = [1, -1].map(s => box(1.74, 2.25, CY + s * .081 - .014, CY + s * .081 + .014, -.035, .035));
@@ -423,9 +423,9 @@ export function createEngine({ registry, M, t, machine }) {
     const z0 = CH.z0 - VZ + .001, sh = new THREE.Shape([[-.095, z0], [-.055, z0], [-.055, z0 + .03], [.055, z0 + .03], [.055, z0], [.095, z0], [.095, z0 + .03], [.075, z0 + .058], [-.075, z0 + .058], [-.095, z0 + .03]].map(([x, z]) => new THREE.Vector2(x, -z)));
     const ext = (y0, h) => new THREE.ExtrudeGeometry(sh, { depth: h, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, y0, 0);
     const capG = new THREE.ShapeGeometry(sh).rotateX(-Math.PI / 2).translate(0, .001, 0), capM = MAT.brass;
-    valveIn.add(mesh(merge(ext(-.05, .05), capG), capM), mesh(new THREE.CylinderGeometry(.009, .009, .46, 12).rotateZ(Math.PI / 2).translate(.03, 0, .012), MAT.steel));
+    if (!machine) valveIn.add(mesh(merge(ext(-.05, .05), capG), capM), mesh(new THREE.CylinderGeometry(.009, .009, .46, 12).rotateZ(Math.PI / 2).translate(.03, 0, .012), MAT.steel));
     valveIn.position.set(X(VX), CY, VZ);
-    add(root, 'valve', inside(group(valveIn)));
+    if (!machine) add(root, 'valve', inside(group(valveIn)));
   }
   // Saddle on the barrel and the two crankshaft bearings.
   {
@@ -443,7 +443,7 @@ export function createEngine({ registry, M, t, machine }) {
     add(root, 'bearings', g);
   }
   // Exhaust: the used steam goes forward through the steam space and up the chimney through a narrow nozzle.
-  {
+  if (!machine) {
     const g = mesh(merge(pipe([[2.54, 1.74, .1], [2.53, 1.66, .08], [2.4, 1.625, .07], [1.9, 1.625, .07], [.9, 1.625, .07], [.5, 1.625, .07]], .03, 60), pipe([[.5, 1.625, .07], [.38, 1.62, .06], [.24, 1.57, .03], [.21, 1.6, .01], [.21, 1.7, 0]], .03, 40), cylY(.21, 1.68, 1.78, 0, .034, 20, .02)), MAT.copper);
     add(root, 'exhaust', inside(g));
   }
@@ -460,24 +460,27 @@ export function createEngine({ registry, M, t, machine }) {
       mesh(pipe([[3.08, 1.58, .22], [3.08, 1.72, .22], [3.04, 1.86, .225], [2.93, 1.9, .225], [2.8, 1.9, .225]], .02, 36), MAT.copper)));
   }
   // Governor: a belt from the crankshaft spins two balls; the faster they fly, the more they throttle the steam.
-  const gov = new THREE.Group(), arms = [], GX = 2.06, GZ = .33, GP = { y: 1.76, r: .06 }, sleeve = new THREE.Group();
+  const gov = new THREE.Group(), arms = [], GX = 2.06, GZ = .33, GP = { y: 1.76, r: .06 }, sleeve = new THREE.Group(), links = [], GL = .11;   // GL = from the arm's joint to the link, and the link's length
+  const crank = new THREE.Group(), throttle = new THREE.Group(), BC = { x: GX + .15, y: 2.03, a: .15, b: .1 }; let govBelt;
   {
     const foot = BY + Math.sqrt(BR * BR - GZ * GZ);
     const st = merge(cylY(GX, foot - .02, foot + .035, GZ, .055, 20, .04), cylY(GX, foot, 1.98, GZ, .022, 16, .016), box(GX - .035, GX + .035, GP.y - .035, GP.y + .035, GZ - .03, GZ + .03));
     gov.position.set(X(GX), 2.2, GZ);
     gov.add(mesh(merge(new THREE.CylinderGeometry(.008, .008, .26, 12).translate(0, -.1, 0), new THREE.CylinderGeometry(.02, .02, .03, 12).translate(0, .02, 0), new THREE.SphereGeometry(.014, 10, 8).translate(0, .045, 0)), MAT.steel));
     for (const s of [1, -1]) {
-      const a = new THREE.Group(); a.add(mesh(new THREE.CylinderGeometry(.006, .006, .15, 8).translate(0, -.075, 0), MAT.steel), mesh(new THREE.SphereGeometry(.034, 20, 14).translate(0, -.16, 0), MAT.brass));
+      const a = new THREE.Group(); a.add(mesh(new THREE.CylinderGeometry(.006, .006, .15, 8).translate(0, -.075, 0), MAT.steel), mesh(new THREE.SphereGeometry(.029, 20, 14).translate(0, -.16, 0), MAT.brass), mesh(new THREE.CylinderGeometry(.009, .009, .02, 10).rotateX(Math.PI / 2).translate(0, -GL, 0), MAT.iron));
       a.position.set(s * .016, .02, 0); a.userData.s = s; gov.add(a); arms.push(a);
+      const l = new THREE.Group(); l.add(mesh(new THREE.CylinderGeometry(.005, .005, GL, 8).translate(0, -GL / 2, 0), MAT.steel)); l.userData.s = s; gov.add(l); links.push(l);   // from the arm down to the sleeve
     }
-    sleeve.add(mesh(new THREE.CylinderGeometry(.02, .024, .035, 16), MAT.brass)); gov.add(sleeve);
-    // belt round the two pulleys
-    const d = Math.hypot(GX - CRX, GP.y - CY), base = Math.atan2(GP.y - CY, GX - CRX), k = Math.acos((.07 - GP.r) / d), pts = [];
-    for (let i = 0; i <= 16; i++) { const a = base + k + (2 * Math.PI - 2 * k) * i / 16; pts.push([CRX + .072 * Math.cos(a), CY + .072 * Math.sin(a)]); }
-    for (let i = 0; i <= 16; i++) { const a = base - k + 2 * k * i / 16; pts.push([GX + (GP.r + .002) * Math.cos(a), GP.y + (GP.r + .002) * Math.sin(a)]); }
-    const belt = quads(pts.map(([x, y], i) => { const [x2, y2] = pts[(i + 1) % pts.length], n = [y2 - y, x - x2, 0]; return { p: [[X(x), y, .37], [X(x2), y2, .37], [X(x2), y2, .4], [X(x), y, .4]], n: Array(4).fill(n) }; }));
-    const link = pipe([[GX, 1.97, GZ - .02], [GX + .1, 1.93, GZ], [GX + .2, 1.92, .3], [BL.x0 + .01, 1.91, .29]], .007, 24);   // to the throttle in the steam chest
-    add(root, 'governor', group(mesh(st, MAT.paint), gov, mesh(merge(cylZ(GX, GP.y, .36, .41, GP.r, 28), cylZ(GX, GP.y, GZ, .36, .01, 10), link), MAT.iron), mesh(belt, MAT.leather)));
+    const sl = (r, y0, y1) => new THREE.CylinderGeometry(r, r, y1 - y0, 20).translate(0, (y0 + y1) / 2, 0);
+    sleeve.add(mesh(merge(sl(.024, .002, .012), sl(.015, -.014, .002), sl(.024, -.022, -.014)), MAT.brass)); gov.add(sleeve);   // the groove holds the lever's fork
+    // the bell crank: its fork follows the sleeve, its lower arm draws the throttle rod out of the steam chest
+    crank.position.set(X(BC.x), BC.y, GZ); crank.add(mesh(merge(new THREE.BoxGeometry(BC.a - .02, .01, .01).translate(-(BC.a + .02) / 2, 0, 0), [1, -1].map(s => new THREE.BoxGeometry(.034, .007, .006).translate(-BC.a, 0, s * .018)), new THREE.BoxGeometry(.006, .009, .042).translate(-BC.a + .018, 0, 0),
+      new THREE.CylinderGeometry(.013, .013, .05, 14).rotateX(Math.PI / 2).translate(0, 0, -.008), new THREE.BoxGeometry(.011, BC.b, .009).translate(0, -BC.b / 2, -.028), new THREE.CylinderGeometry(.009, .009, .016, 10).rotateX(Math.PI / 2).translate(0, -BC.b, -.028)), MAT.steel));
+    throttle.add(mesh(new THREE.CylinderGeometry(.006, .006, .13, 10).rotateZ(Math.PI / 2).translate(.065, 0, 0), MAT.steel));
+    govBelt = belt({ x: X(CRX), y: CY, r: .072 }, { x: X(GX), y: GP.y, r: GP.r + .002 }, .385, .03, false, .004);
+    const bracket = merge(pipe([[GX, 1.93, GZ], [GX + .08, 1.95, GZ], [BC.x - .01, 1.985, GZ], [BC.x, BC.y, GZ]], .008, 20), cylX(BL.x0 - .03, BL.x0 + .005, BC.y - BC.b, GZ - .028, .013, 14));
+    add(root, 'governor', group(mesh(st, MAT.paint), gov, mesh(merge(cylZ(GX, GP.y, .36, .41, GP.r, 28), cylZ(GX, GP.y, GZ, .36, .01, 10), bracket), MAT.iron), crank, throttle, govBelt.o));
   }
   // Safety valve: two spring columns on the cylinder top.
   {
@@ -514,7 +517,7 @@ export function createEngine({ registry, M, t, machine }) {
     const hoop = (y, r) => at(new THREE.CylinderGeometry(r, r, .035, 44, 1, true), X(tx), y, tz);
     const surf = at(new THREE.CircleGeometry(.31, 36).rotateX(-Math.PI / 2), X(tx), .5, tz);
     const hose = pipe([[CRX, 1.13, PZ], [CRX, .95, PZ - .04], [CRX - .02, .82, -.95], [.7, .82, -1.25], [.62, .7, -1.38], [.6, .3, -1.42]], .02, 60);
-    add(root, 'tub', group(mesh(merge(staves), MAT.wood), mesh(merge(hoop(.13, .347), hoop(.48, .363)), MAT.iron), mesh(surf, new THREE.MeshStandardMaterial({ color: '#2c5a6c', roughness: .08, metalness: .1 })), near(mesh(hose, MAT.leather))));
+    atWork.push(add(root, 'tub', group(mesh(merge(staves), MAT.wood), mesh(merge(hoop(.13, .347), hoop(.48, .363)), MAT.iron), mesh(surf, new THREE.MeshStandardMaterial({ color: '#2c5a6c', roughness: .08, metalness: .1 })), near(mesh(hose, MAT.leather)))));
   }
 
   /* =====================================================================
@@ -527,6 +530,8 @@ export function createEngine({ registry, M, t, machine }) {
       add(root, id, group(one(1), one(-1)));
     };
     wheels('rearWheels', REAR, 12, .15); wheels('frontWheels', FRONT, 10, .13);
+    // wooden wedges before and behind the rear wheels: the belt pulls hard
+    atWork.push(add(root, 'rearWheels', group([1, -1].map(s => { const c = mesh(merge([1, -1].map(d => chock(X(REAR.x), REAR.r, d, s * REAR.z - .08, s * REAR.z + .08))), MAT.wood); return s < 0 ? near(c) : c; }))));
     // rear axle brackets on the firebox sides; front axle under its turntable
     for (const s of [1, -1]) { const b = mesh(merge(cylZ(REAR.x, REAR.r, s > 0 ? FR : -REAR.z, s > 0 ? REAR.z : -FR, .035), box(REAR.x - .12, REAR.x + .12, REAR.r - .12, REAR.r + .14, s > 0 ? FR : -FR - .025, s > 0 ? FR + .025 : -FR), cylZ(REAR.x, REAR.r, s > 0 ? FR : -FR - .07, s > 0 ? FR + .07 : -FR, .07),
       bolts([[-.09, -.09], [.09, -.09], [-.09, .11], [.09, .11]].map(([a, c]) => [REAR.x + a, REAR.r + c, s * (FR + .03)]), .014, 'z')), MAT.paint); add(root, 'forecarriage', s < 0 ? near(b) : b); }
@@ -549,15 +554,17 @@ export function createEngine({ registry, M, t, machine }) {
     const q = puffs[puffI = (puffI + 1) % puffs.length];
     q.s.position.copy(p); q.v.copy(v); q.life = 0; q.max = life; q.base = size; q.grow = grow; q.op = op; q.s.material.color.set(color); q.s.visible = true; q.s.scale.setScalar(size);
   }
-  const fireLight = new THREE.PointLight('#ff8a3a', 0, 2.2, 1.6); fireLight.position.set(X(2.67), .8, -.1); root.add(fireLight);   // always in the scene, so the cutaway builds no new shaders
-  const cutLight = new THREE.PointLight('#fff1dc', 0, 6, 1.4); cutLight.position.set(X(1.5), 1.9, -2.2); root.add(cutLight);
+  // Two lamps for the cutaway: always in its scene, so that opening it builds no new shaders. A lamp costs every
+  // material something even when it is dark, so the other chapters have none.
+  const lamp = (c, reach, decay, ...at) => { if (machine) return null; const l = new THREE.PointLight(c, 0, reach, decay); l.position.set(...at); root.add(l); return l; };
+  const fireLight = lamp('#ff8a3a', 2.2, 1.6, X(2.67), .8, -.1), cutLight = lamp('#fff1dc', 6, 1.4, X(1.5), 1.9, -2.2);
 
   /* =====================================================================
      MOTION AND CONTROLS
      ===================================================================== */
   let theta = .7, omega = 0, rpm = 0, cutaway = false, exploded = false, fold = 0, foldTo = 0, beat = 0, smokeAcc = 0, flameAcc = 0, ui = null, stage = null, quick = false;
   const LIVE = new THREE.Color('#e8540c'), SPENT = new THREE.Color('#2f78b8'), SHUT = new THREE.Color('#e8a820');   // steam let in, let out, and shut in to expand
-  const govA = { v: .25 };
+  const govA = { v: .4 };
   // theta 0 = crank towards the cylinder. The wheel turns so that its top runs towards the chimney.
   const slide = th => -ECC * Math.sin(th + ADV);                                 // valve travel from its middle place
   function pose() {
@@ -570,27 +577,30 @@ export function createEngine({ registry, M, t, machine }) {
     valveOut.position.x = valveIn.position.x = X(VX) + v;
     // steam spaces in front of (chimney side) and behind the piston
     const pc = CRX + xc + PIST, a = pc - .041, b = pc + .041;
-    steamF.scale.x = Math.max(a - BORE.x0, .001); steamB.position.x = X(b); steamB.scale.x = Math.max(BORE.x1 - b, .001);
-    const phase = s => s * v > LAP ? LIVE : s * v < 0 ? SPENT : SHUT;            // s = +1: front end, opened by the valve moving back
-    steamF.material.color.copy(phase(1)); steamB.material.color.copy(phase(-1));
-    steamC.material.color.copy(LIVE); steamE.material.color.copy(SPENT); steamE.position.x = 0;
+    if (steam) {
+      const { F, B, C, E } = steam; F.scale.x = Math.max(a - BORE.x0, .001); B.position.x = X(b); B.scale.x = Math.max(BORE.x1 - b, .001);
+      const phase = s => s * v > LAP ? LIVE : s * v < 0 ? SPENT : SHUT;            // s = +1: front end, opened by the valve moving back
+      F.material.color.copy(phase(1)); B.material.color.copy(phase(-1)); C.material.color.copy(LIVE); E.material.color.copy(SPENT);
+    }
     const pa = theta, cy = CY + .045 * Math.sin(pa), cx = X(CRX) + .045 * Math.cos(pa);   // pump
     pumpRod.position.set(cx, cy, PZ); const top = cy - Math.sqrt(.36 * .36 - .045 * .045 * Math.cos(pa) ** 2); pumpRod.rotation.z = Math.asin((X(CRX) - cx) / .36); plunger.position.set(X(CRX), top, PZ);
     for (const g of arms) g.rotation.z = g.userData.s * govA.v;
-    sleeve.position.y = .02 - .3 * Math.cos(govA.v) + .09; gov.rotation.y = theta * 1.17;
+    for (const l of links) { const s = l.userData.s; l.position.set(s * (.016 + GL * Math.sin(govA.v)), .02 - GL * Math.cos(govA.v), 0); l.rotation.z = -s * govA.v; }
+    sleeve.position.y = .02 - 2 * GL * Math.cos(govA.v); gov.rotation.y = theta * 1.17;
+    const up = Math.asin(clamp((2.2 + sleeve.position.y - .006 - BC.y) / BC.a, -1, 1)); crank.rotation.z = -up;
+    throttle.position.set(X(BC.x) - BC.b * Math.sin(up), BC.y - BC.b * Math.cos(up), GZ - .028);
   }
   function showInside() {
-    for (const o of insideObjs) o.visible = cutaway || (exploded && !machine);
+    for (const o of insideObjs) o.visible = cutaway || exploded;
     for (const o of nearSide) o.visible = !cutaway;
     for (const o of upper) o.visible = !cutaway;
     for (const m of cutFaces) m.visible = cutaway;
-    if (waterObj) waterObj.visible = cutaway;
+    for (const o of [waterObj, steamObj]) if (o) o.visible = cutaway;   // the steam's colours belong to the closed cylinder
   }
-  const cutFaces = []; root.traverse(o => { if (o.isMesh && o.userData.part && o.material.color?.getHexString() === MAT.cut.color.getHexString()) cutFaces.push(o); });
   const driven = machine?.({ add: registry.add, MAT, std, emit, root });
   function setCutaway(on) {
     cutaway = on; showInside();
-    fireLight.intensity = on ? .6 : 0; cutLight.intensity = on ? .55 : 0;
+    if (cutLight) { fireLight.intensity = on ? .6 : 0; cutLight.intensity = on ? .55 : 0; }
     if (on && ui && !quick && stage.camera.position.z > -1.5) ui.focusOn('cutaway');   // the cut is on the side away from the flywheel: walk round to it
   }
   const fmt = (k, v) => t(M, k, v);
@@ -606,7 +616,7 @@ export function createEngine({ registry, M, t, machine }) {
     { id: 'speed', type: 'range', bar: true, min: 0, max: MAXRPM, step: 5, value: driven?.speed ?? 45, label: 'controls.speed', format: v => v ? fmt('controls.speedFmt', { n: v }) : fmt('controls.stopped'),
       set: v => { rpm = v; if (v && foldTo) ui?.controls.road?.set(false); } },
     { id: 'cutaway', type: 'toggle', bar: true, label: 'controls.cutaway', title: 'controls.cutawayTitle', value: false, set: setCutaway },
-    { id: 'road', type: 'toggle', label: 'controls.road', title: 'controls.roadTitle', value: false, set: on => { foldTo = on ? 1 : 0; if (on) ui?.controls.speed.set(0); } },
+    { id: 'road', type: 'toggle', label: 'controls.road', title: 'controls.roadTitle', value: false, set: on => { foldTo = on ? 1 : 0; for (const o of atWork) o.visible = !on; if (on) ui?.controls.speed.set(0); } },
   ].filter(c => !machine || c.id === 'speed' || c.id === 'place');
 
   const _v = new V3(), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -617,14 +627,14 @@ export function createEngine({ registry, M, t, machine }) {
     omega += (goal - omega) * Math.min(1, dt * .9); if (!goal && omega < .05) omega = 0;   // the heavy wheel takes its time
     theta += omega * dt; if (calm) theta = .7;
     const k = omega / (MAXRPM / 60 * Math.PI * 2);
-    govA.v += (.22 + .75 * k - govA.v) * Math.min(1, dt * 4 || 1);
+    govA.v += (.4 + .57 * k - govA.v) * Math.min(1, dt * 4 || 1);
     fold = calm ? foldTo : fold + clamp(foldTo - fold, -dt * .5, dt * .5);
     if (!fold || omega < .6) stack.rotation.z = -Math.PI / 2 * (fold * fold * (3 - 2 * fold));
     needle.rotation.x = (-135 + 22.5 * 6.2) * Math.PI / 180;
     handWheel.rotation.x = 0; handWheel.children[0].rotation.z = rpm * .03;
-    pose();
-    emberMat ||= fireMeshes[0].material;
-    if (state?.selected !== 'fire' && state?.hover !== 'fire') emberMat.emissiveIntensity = .5 + k * .3 + Math.sin(time * 11) * .06 + Math.sin(time * 6.3) * .06;
+    pose(); if (!calm) govBelt.move(omega * dt * .072);
+    emberMat ||= fireMeshes[0]?.material;
+    if (emberMat && state?.selected !== 'fire' && state?.hover !== 'fire') emberMat.emissiveIntensity = .5 + k * .3 + Math.sin(time * 11) * .06 + Math.sin(time * 6.3) * .06;
     if (cutaway) fireLight.intensity = .6 + Math.sin(time * 9) * .07 + Math.sin(time * 5.1) * .07;
     place?.tick(stage.camera, stage.controls.target, time); driven?.update(dt, { k, turn: calm ? 0 : omega * dt, exploded });
     if (!dt) return;
@@ -675,9 +685,10 @@ export function createEngine({ registry, M, t, machine }) {
     shadowSize: driven?.shadowSize || 8.5,
     motion: { heave: 0, roll: 0, pitch: 0 },
     controls, update, anchor, viewOf,
-    labelHidden: (id, s) => (PART[id]?.inside && !cutaway && !(s.explode > .02 && id !== 'water')) || (PART[id]?.near && cutaway),
+    labelHidden: (id, s) => (id === 'tub' && foldTo) || (PART[id]?.inside && !cutaway && !(s.explode > .02 && id !== 'water')) || (PART[id]?.near && cutaway),
     onSelect: id => {   // a part inside opens the cutaway, a part on the side it takes away closes it
       if (!id || !ui) return; quick = true;
+      if (id === 'tub' && foldTo) ui.controls.road.set(false);
       if (PART[id]?.inside && !cutaway && !(exploded && id !== 'water')) ui.controls.cutaway.set(true); else if (PART[id]?.near && cutaway) ui.controls.cutaway.set(false);
       quick = false;
     },

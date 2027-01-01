@@ -35,6 +35,23 @@ export function pulley(r, w, arms = 4) {
   return merge(tube(r, w), new THREE.CylinderGeometry(.045, .045, w * 1.1, 20).rotateX(Math.PI / 2), r > .09 ? [...Array(arms)].map((_, i) => at(new THREE.BoxGeometry(r - .02, .03, .022).translate((r - .02) / 2, 0, 0), 0, 0, 0, 0, 0, i / arms * 2 * Math.PI)) : []);
 }
 
+// A wooden wedge against a wheel of radius r that stands on the ground at x; side = +1 or -1 along x.
+export function chock(x, r, side, z0, z1) {
+  const a = .38, t = Math.tan(a), y = x0 => r * (1 - Math.cos(a)) + t * (x0 - r * Math.sin(a)), e = r * .85;   // its slope touches the tyre
+  const s = new THREE.Shape([[r * Math.sin(a) - r * (1 - Math.cos(a)) / t, -.03], [e, -.03], [e, y(e)], [r * Math.sin(a) - r * (1 - Math.cos(a)) / t, 0]].map(p => new THREE.Vector2(...p)));
+  const g = new THREE.ExtrudeGeometry(s, { depth: z1 - z0, bevelEnabled: false }).translate(0, 0, -(z1 - z0) / 2);
+  return at(g, x, 0, (z0 + z1) / 2, 0, side < 0 ? Math.PI : 0);
+}
+// A bevel gear wheel about the z axis, its teeth towards the point (0, 0, h) where the two axes meet.
+export function bevel(r, h, n) {
+  const l = Math.hypot(r, h), f = .24, c = h / l, k = r / l, gs = [new THREE.CylinderGeometry(r * (1 - f) - .006 * c, r - .006 * c, h * f, 40).rotateX(Math.PI / 2).translate(0, 0, h * f / 2), new THREE.CylinderGeometry(r * .99, r * .99, .016, 40).rotateX(Math.PI / 2).translate(0, 0, -.007)];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * 2 * Math.PI, C = Math.cos(a), S = Math.sin(a), m = 1 - f / 2, along = new V3(-k * C, -k * S, c), up = new V3(c * C, c * S, k), side = new V3().crossVectors(up, along);
+    gs.push(new THREE.BoxGeometry(Math.PI * r * m / n, .016, l * f).applyMatrix4(new THREE.Matrix4().makeBasis(side, up, along).setPosition(r * m * C, r * m * S, h * f / 2)));
+  }
+  return merge(gs);
+}
+
 // Broken stones in one mesh: n of them, where(i) → [x, y, z, size]
 export function rocks(n, where) {
   let seed = 31; const r = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
